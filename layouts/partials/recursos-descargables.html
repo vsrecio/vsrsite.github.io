@@ -14,12 +14,12 @@
             <div class="gc h-100 d-flex flex-column justify-content-between p-4" style="background: var(--sf); border: 1px solid var(--bd); border-radius: 16px;">
                 <div>
                     {{ if .image }}
-                    <div class="mb-4 overflow-hidden" style="border-radius:12px; border:1px solid var(--bd);">
-                        <img src="{{ .image | relURL }}" class="w-100" alt="Portada de {{ .title }}" style="aspect-ratio: 16/10; object-fit: cover;">
+                    <div class="mb-4 overflow-hidden d-flex justify-content-center p-3" style="border-radius:12px; border:1px solid var(--bd); background:var(--bg2);">
+                        <img src="{{ .image | relURL }}" alt="Portada de {{ .title }}" style="height:240px; width:auto; max-width:100%; object-fit:contain; border-radius:6px;">
                     </div>
                     {{ end }}
                     
-                    <h3 class="fs-5 fw-bold mb-2" style="font-family: 'Space Grotesk', sans-serif; color: var(--tx);">{{ .title }}</h3>
+                    <h3 class="fs-5 fw-bold mb-2" style="color: var(--tx);">{{ .title }}</h3>
                     <p style="font-size:.875rem; color:var(--tx2); line-height:1.6;" class="mb-4">
                         {{ .description }}
                     </p>
@@ -27,12 +27,18 @@
                 
                 <div>
                     <div class="d-flex align-items-center justify-content-between mb-3" style="font-size: .75rem; color: var(--tx3); text-transform: uppercase; font-weight: 700; letter-spacing: .05em;">
-                        <span>Formato: <strong>PDF</strong></span>
+                        <span>E-book</span>
                         <span>{{ .meta }}</span>
                     </div>
+                    {{ if hasPrefix .url "http" }}
+                    <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="bgrd btn w-100 py-3 fw-bold text-center d-flex align-items-center justify-content-center gap-2">
+                        <i class="fas fa-book-open fa-sm"></i> Ver en Leanpub ↗
+                    </a>
+                    {{ else }}
                     <a href="{{ .url | relURL }}" class="bgrd btn w-100 py-3 fw-bold text-center d-flex align-items-center justify-content-center gap-2" download>
                         <i class="fas fa-book-open fa-sm"></i> Descargar E-book
                     </a>
+                    {{ end }}
                 </div>
             </div>
         </div>
@@ -57,8 +63,8 @@
             <div class="gc h-100 d-flex flex-column justify-content-between p-4" style="background: var(--sf); border: 1px solid var(--bd); border-radius: 16px;">
                 <div>
                     {{ if .image }}
-                    <div class="mb-4 overflow-hidden" style="border-radius:12px; border:1px solid var(--bd);">
-                        <img src="{{ .image | relURL }}" class="w-100" alt="Portada de {{ .title }}" style="aspect-ratio: 16/10; object-fit: cover;">
+                    <div class="mb-4 overflow-hidden d-flex justify-content-center p-3" style="border-radius:12px; border:1px solid var(--bd); background:var(--bg2);">
+                        <img src="{{ .image | relURL }}" alt="Portada de {{ .title }}" style="height:240px; width:auto; max-width:100%; object-fit:contain; border-radius:6px;">
                     </div>
                     {{ end }}
                     

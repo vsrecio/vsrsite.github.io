@@ -1,0 +1,1338 @@
+<!doctype html>
+<html lang="en" id="htmlRoot" class="lm">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <title>Docker para IA: Modelos, Agentes y Sandboxes</title>
+
+<meta name="description" content="Programa práctico para diseñar, ejecutar, asegurar y distribuir aplicaciones y agentes de IA utilizando el ecosistema moderno de Docker: Docker Model Runner, Docker MCP Catalog &amp; Gateway, Docker Agent (cagent) y Docker Sandboxes (sbx).">
+  
+
+
+<link rel="canonical" href="https://vsr.lat/cursos/docker-ai/">
+
+
+<link rel="alternate" hreflang="en" href="https://vsr.lat/cursos/docker-ai/">
+
+
+
+<link rel="alternate" hreflang="x-default" href="https://vsr.lat/cursos/docker-ai/">
+
+
+
+
+
+
+
+
+
+
+
+
+<meta property="og:title" content="Docker para IA: Modelos, Agentes y Sandboxes">
+<meta property="og:description" content="Programa práctico para diseñar, ejecutar, asegurar y distribuir aplicaciones y agentes de IA utilizando el ecosistema moderno de Docker: Docker Model Runner, Docker MCP Catalog &amp; Gateway, Docker Agent (cagent) y Docker Sandboxes (sbx).">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://vsr.lat/cursos/docker-ai/">
+    
+      
+        <meta property="og:image" content="https://vsr.lat/images/logo.svg">
+    
+    
+      
+        
+      
+        <meta property="og:image" content="https://vsr.lat/images/site-feature-image_hu_e46422c5f4f06e8f.png">
+    
+  <meta property="article:section" content="cursos">
+  
+    <meta property="article:published_time" content="2026-12-09T18:10:00-04:00">
+  
+  
+    <meta property="article:modified_time" content="2026-12-09T18:10:48-04:00">
+  
+  <meta property="og:site_name" content="Victor S. Recio">
+
+
+
+
+
+
+
+
+
+
+
+    
+      
+      <meta name="twitter:card" content="summary_large_image">
+      <meta name="twitter:image" content="https://vsr.lat/images/logo.svg">
+    <meta name="twitter:title" content="Docker para IA: Modelos, Agentes y Sandboxes">
+<meta name="twitter:description" content="Programa práctico para diseñar, ejecutar, asegurar y distribuir aplicaciones y agentes de IA utilizando el ecosistema moderno de Docker: Docker Model Runner, Docker MCP Catalog &amp; Gateway, Docker Agent (cagent) y Docker Sandboxes (sbx).">
+
+
+
+
+
+
+  
+
+
+
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Docker para IA: Modelos, Agentes y Sandboxes",
+  "datePublished": "2026-12-09T18:10:00-04:00",
+  "dateModified": "2026-12-09T18:10:48-04:00",
+  "mainEntityOfPage": "https://vsr.lat/",
+  "publisher": {
+    "@type": "Organization",
+    
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://vsr.lat/images/logo.svg"
+    },
+    "name": "Victor S. Recio"
+  },
+  "wordcount" :  93 ,
+  "description": "Programa práctico para diseñar, ejecutar, asegurar y distribuir aplicaciones y agentes de IA utilizando el ecosistema moderno de Docker: Docker Model Runner, Docker MCP Catalog \u0026amp; Gateway, Docker Agent (cagent) y Docker Sandboxes (sbx).",
+  "keywords":  null 
+}
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+    
+<link rel="icon" type="image/svg+xml" href="https://vsr.lat/favicon.svg">
+<link rel="icon" type="image/png" href="https://vsr.lat/favicon.png">
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/aos.css">
+    <link rel="stylesheet" href="/css/swiper-bundle.min.css">
+    <link rel="stylesheet" href="/css/all.min.css">
+    <link rel="stylesheet" href="/css/magnific-popup.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="d-flex flex-column min-vh-100"><style>
+   .logo-dark-theme { display: inline-block; }
+   .logo-light-theme { display: none; }
+   .lm .logo-dark-theme { display: none !important; }
+   .lm .logo-light-theme { display: inline-block !important; }
+</style>
+
+
+<nav id="nbar">
+   <div class="container">
+      <div class="d-flex align-items-center justify-content-between w-100">
+         
+         <a href="/" class="d-flex align-items-center gap-2" style="font-size:1.05rem;font-weight:700;letter-spacing:-0.02em;color:var(--tx)">
+            <img src="/images/logo-white.png" alt="Logo Víctor S. Recio" width="30" height="30" class="logo-dark-theme">
+            <img src="/images/logo-original.png" alt="Logo Víctor S. Recio" width="30" height="30" class="logo-light-theme" style="display:none;">
+            <span>Victor S. Recio</span>
+         </a>
+
+         
+         <div class="d-none d-lg-flex align-items-center gap-1 mx-auto">
+            <a href="/" class="nav-link">Inicio</a>
+            <a href="/writing/" class="nav-link">Artículos</a>
+            <a href="/cursos/" class="nav-link">Cursos</a>
+            <a href="/resources/" class="nav-link">Recursos</a>
+            <a href="/about/" class="nav-link">Sobre mí</a>
+            </div>
+
+         
+         <div class="d-flex align-items-center gap-2">
+            <button class="boc d-flex align-items-center justify-content-center" id="thbtn" style="width:36px;height:36px;padding:0;border-radius:6px" aria-label="Cambiar tema">
+               <i class="fa-solid fa-sun fa-sm" id="suni"></i>
+               <i class="fa-solid fa-moon fa-sm" id="mooni" style="display:none"></i>
+            </button>
+
+            <a href="https://www.skool.com/cloud-native-architecture-5401" target="_blank" rel="noopener noreferrer" class="boc px-3 py-2 d-none d-sm-flex align-items-center gap-2" style="font-size:0.85rem;">
+               <i class="fa-solid fa-users fa-sm"></i> Skool
+            </a>
+            <a href="mailto:hola@vsr.lat" class="bgrd btn px-3 py-2 d-none d-sm-flex align-items-center gap-2" style="font-size:0.85rem;">
+               <i class="fa-solid fa-envelope fa-sm"></i> Contacto
+            </a>
+
+            
+            <button class="boc d-lg-none px-2 py-2" id="mbtog" style="border-radius:6px" aria-label="Abrir menú">
+               <i class="fa-solid fa-bars" id="barIcon"></i>
+               <i class="fa-solid fa-xmark" id="xIcon" style="display:none"></i>
+            </button>
+         </div>
+      </div>
+   </div>
+</nav>
+
+
+<div id="mbmenu">
+   <a href="/" class="nav-link d-block py-3 border-bottom" style="border-color:var(--bd)!important">Inicio</a>
+   <a href="/writing/" class="nav-link d-block py-3 border-bottom" style="border-color:var(--bd)!important">Artículos</a>
+   <a href="/cursos/" class="nav-link d-block py-3 border-bottom" style="border-color:var(--bd)!important">Cursos</a>
+   <a href="/resources/" class="nav-link d-block py-3 border-bottom" style="border-color:var(--bd)!important">Recursos</a>
+   <a href="/about/" class="nav-link d-block py-3 border-bottom" style="border-color:var(--bd)!important">Sobre mí</a>
+   <div class="d-flex gap-2 mt-3">
+      <a href="https://www.skool.com/cloud-native-architecture-5401" target="_blank" rel="noopener noreferrer" class="boc flex-fill py-2 btn text-center d-flex align-items-center justify-content-center gap-2">
+         <i class="fa-solid fa-users fa-sm"></i> Skool
+      </a>
+      <a href="mailto:hola@vsr.lat" class="bgrd flex-fill py-2 btn d-flex align-items-center justify-content-center gap-2">
+         <i class="fa-solid fa-envelope fa-sm"></i> Contacto
+      </a>
+   </div>
+</div>
+<div id="content" class="flex-grow-1">
+
+<section class="ed-section" style="background: var(--bg); padding-top: 2.5rem;">
+  <div class="container ed-container">
+    
+    <nav aria-label="breadcrumb" class="mb-4">
+      <ol class="breadcrumb mb-0 font-mono" style="font-size: 0.78rem; color: var(--tx3);">
+        <li class="breadcrumb-item"><a href="/" style="color: var(--tx2); text-decoration: none;">Inicio</a></li>
+        <li class="breadcrumb-item"><a href="/cursos/" style="color: var(--tx2); text-decoration: none;">Cursos</a></li>
+        <li class="breadcrumb-item active" aria-current="page" style="color: var(--tx3);">Docker para IA: Modelos, Agentes y Sandboxes</li>
+      </ol>
+    </nav>
+
+    
+    <div class="mb-4 pb-4" style="border-bottom: 1px solid var(--bd);">
+      <span class="slbl mb-3">Programa Técnico</span>
+      <h1 class="fw-bold mb-3" style="font-size: clamp(2rem, 4vw, 2.85rem); letter-spacing: -0.025em; line-height: 1.12; color: var(--tx);">
+        Docker para IA: Modelos, Agentes y Sandboxes
+      </h1>
+      
+      <p class="mb-3" style="font-size: 1.05rem; line-height: 1.65; color: var(--tx2); max-width: 780px;">
+        Programa práctico para diseñar, ejecutar, asegurar y distribuir aplicaciones y agentes de IA utilizando el ecosistema moderno de <strong>Docker</strong>: <strong>Docker Model Runner</strong>, <strong>Docker MCP Catalog &amp; Gateway</strong>, <strong>Docker Agent (<code>cagent</code>)</strong> y <strong>Docker Sandboxes (<code>sbx</code>)</strong>.
+      </p>
+      
+      <div class="d-flex flex-wrap gap-2">
+        <span class="ed-pill"><i class="fa-solid fa-layer-group me-1" style="color:var(--g-blue-fg);"></i> 10 Módulos (&#43;50 Tópicos)</span>
+        <span class="ed-pill"><i class="fa-regular fa-clock me-1" style="color:var(--g-green-fg);"></i> 30&#43; horas</span>
+        <span class="ed-pill"><i class="fa-solid fa-signal me-1" style="color:var(--g-purple-fg);"></i> Intermedio a Avanzado</span>
+        <span class="ed-pill"><i class="fa-solid fa-globe me-1" style="color:var(--g-amber-fg);"></i> Español</span>
+      </div>
+    </div>
+
+    <div class="row g-4 align-items-start">
+      
+      <div class="col-lg-8">
+        
+        <figure class="mb-4 overflow-hidden" style="border-radius: 16px; border: 1px solid var(--bd); background: var(--bg2);">
+          <img class="img-fluid w-100" src="/images/docker-ai-course.png" alt="Imagen del curso Docker para IA: Modelos, Agentes y Sandboxes" style="max-height: 380px; object-fit: cover;">
+        </figure>
+        
+
+        
+        <div class="ed-card mb-4">
+          <span class="slbl mb-2">Visión General</span>
+          <h2 class="h5 fw-bold mb-3" style="color: var(--tx);">Acerca de este programa</h2>
+          <div style="font-size: 0.95rem; line-height: 1.75; color: var(--tx2);">
+            <p>Este programa está diseñado para ingenieros de plataforma, arquitectos cloud y desarrolladores que quieren llevar modelos y agentes de IA desde el entorno local hasta producción con estándares de seguridad, portabilidad y confiabilidad <strong>Cloud Native</strong>.</p>
+<p>A lo largo de 10 módulos prácticos trabajarás con las herramientas más recientes del ecosistema <strong>Docker</strong> para IA: servirás LLMs locales como artefactos OCI con <strong>Docker Model Runner</strong>, conectarás herramientas de forma gobernada con <strong>Docker MCP Catalog &amp; Gateway</strong>, construirás agentes declarativos con <strong>Docker Agent (<code>cagent</code>)</strong> y aislarás la ejecución de código no confiable mediante <strong>Docker Sandboxes (<code>sbx</code>)</strong>.</p>
+
+          </div>
+        </div>
+
+        
+        
+        <div class="mt-4">
+          <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+            <div>
+              <span class="slbl mb-1">Currículo</span>
+              <h2 class="h4 fw-bold mb-0" style="color: var(--tx);">Temario completo (10 módulos)</h2>
+            </div>
+            <button type="button" id="toggleAllModules" class="boc btn btn-sm px-3 py-1 font-mono" style="font-size: 0.76rem;">
+              Expandir todos
+            </button>
+          </div>
+
+          <div class="accordion d-flex flex-column gap-2" id="accordionTemario">
+            
+            
+            
+            
+            
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+            <div class="bento-tile p-0 overflow-hidden" style="border-radius: 14px;">
+              <h3 class="accordion-header mb-0" id="heading-0">
+                <button class="accordion-button collapsed bg-transparent shadow-none px-4 py-3 d-flex align-items-center gap-3" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-0" aria-expanded="false" aria-controls="collapse-0" style="color: var(--tx);">
+                  <span class="font-mono fw-bold px-2 py-1 flex-shrink-0" style="font-size: 0.75rem; border-radius: 8px; background: var(--g-blue-bg); color: var(--g-blue-fg);">
+                    01
+                  </span>
+                  <span class="fw-bold flex-grow-1" style="font-size: 0.96rem; color: var(--tx);">
+                    Fundamentos de Contenedores para Cargas de IA
+                  </span>
+                  <span class="font-mono d-none d-sm-inline-block me-2" style="font-size: 0.72rem; color: var(--tx3);">
+                    3 temas
+                  </span>
+                </button>
+              </h3>
+
+              <div id="collapse-0" class="accordion-collapse collapse" aria-labelledby="heading-0">
+                <div class="px-4 pb-4 pt-2" style="border-top: 1px solid var(--bd);">
+                  
+                  <p class="mb-3" style="font-size: 0.86rem; color: var(--tx2); line-height: 1.55;">
+                    <strong style="color: var(--tx);">Objetivo:</strong> Comprender cómo los principios de reproducibilidad, aislamiento y empaquetado OCI de Docker resuelven los retos operativos de las aplicaciones basadas en LLMs y agentes.
+                  </p>
+                  
+
+                  <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Diferencias operativas entre microservicios tradicionales y cargas con LLMs</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>El rol de los artefactos OCI para distribuir modelos, prompts y agentes</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Visión integral del stack de IA de Docker: DMR, Compose, MCP, <code>cagent</code> y Sandboxes</span>
+                    </li>
+                    
+                  </ul>
+
+                  
+                  <div class="d-flex flex-wrap gap-2 mt-3 pt-3" style="border-top: 1px dashed var(--bd);">
+                    <span class="ed-pill" style="font-size: 0.72rem;"><i class="fa-solid fa-display me-1" style="color:var(--g-purple-fg);"></i> Slides incluidos</span>
+                    <span class="ed-pill" style="font-size: 0.72rem;"><i class="fa-regular fa-file-pdf me-1" style="color:var(--g-amber-fg);"></i> Material PDF</span>
+                  </div>
+                  
+                </div>
+              </div>
+            </div>
+            
+            
+            
+            
+            
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+            <div class="bento-tile p-0 overflow-hidden" style="border-radius: 14px;">
+              <h3 class="accordion-header mb-0" id="heading-1">
+                <button class="accordion-button collapsed bg-transparent shadow-none px-4 py-3 d-flex align-items-center gap-3" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-1" aria-expanded="false" aria-controls="collapse-1" style="color: var(--tx);">
+                  <span class="font-mono fw-bold px-2 py-1 flex-shrink-0" style="font-size: 0.75rem; border-radius: 8px; background: var(--g-blue-bg); color: var(--g-blue-fg);">
+                    02
+                  </span>
+                  <span class="fw-bold flex-grow-1" style="font-size: 0.96rem; color: var(--tx);">
+                    Docker Model Runner (DMR): LLMs Locales como Artefactos OCI
+                  </span>
+                  <span class="font-mono d-none d-sm-inline-block me-2" style="font-size: 0.72rem; color: var(--tx3);">
+                    5 temas
+                  </span>
+                </button>
+              </h3>
+
+              <div id="collapse-1" class="accordion-collapse collapse" aria-labelledby="heading-1">
+                <div class="px-4 pb-4 pt-2" style="border-top: 1px solid var(--bd);">
+                  
+                  <p class="mb-3" style="font-size: 0.86rem; color: var(--tx2); line-height: 1.55;">
+                    <strong style="color: var(--tx);">Objetivo:</strong> Ejecutar, empaquetar y servir modelos de lenguaje localmente con la misma fluidez que un contenedor usando `docker model`.
+                  </p>
+                  
+
+                  <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Arquitectura de <strong>Docker Model Runner</strong> en Docker Desktop y Docker Engine</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Comandos esenciales de la CLI: <code>docker model pull</code>, <code>run</code>, <code>list</code> y <code>package</code></span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Descarga de modelos desde Docker Hub, registros OCI y Hugging Face</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Empaquetado de pesos <strong>GGUF</strong> y <strong>Safetensors</strong> como artefactos OCI</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Exposición de APIs compatibles con OpenAI y Ollama usando <code>llama.cpp</code>, <code>vLLM</code> y <code>Diffusers</code></span>
+                    </li>
+                    
+                  </ul>
+
+                  
+                  <div class="d-flex flex-wrap gap-2 mt-3 pt-3" style="border-top: 1px dashed var(--bd);">
+                    <span class="ed-pill" style="font-size: 0.72rem;"><i class="fa-solid fa-display me-1" style="color:var(--g-purple-fg);"></i> Slides incluidos</span>
+                    <span class="ed-pill" style="font-size: 0.72rem;"><i class="fa-regular fa-file-pdf me-1" style="color:var(--g-amber-fg);"></i> Material PDF</span>
+                  </div>
+                  
+                </div>
+              </div>
+            </div>
+            
+            
+            
+            
+            
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+            <div class="bento-tile p-0 overflow-hidden" style="border-radius: 14px;">
+              <h3 class="accordion-header mb-0" id="heading-2">
+                <button class="accordion-button collapsed bg-transparent shadow-none px-4 py-3 d-flex align-items-center gap-3" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-2" aria-expanded="false" aria-controls="collapse-2" style="color: var(--tx);">
+                  <span class="font-mono fw-bold px-2 py-1 flex-shrink-0" style="font-size: 0.75rem; border-radius: 8px; background: var(--g-blue-bg); color: var(--g-blue-fg);">
+                    03
+                  </span>
+                  <span class="fw-bold flex-grow-1" style="font-size: 0.96rem; color: var(--tx);">
+                    Docker Compose para Aplicaciones de IA
+                  </span>
+                  <span class="font-mono d-none d-sm-inline-block me-2" style="font-size: 0.72rem; color: var(--tx3);">
+                    4 temas
+                  </span>
+                </button>
+              </h3>
+
+              <div id="collapse-2" class="accordion-collapse collapse" aria-labelledby="heading-2">
+                <div class="px-4 pb-4 pt-2" style="border-top: 1px solid var(--bd);">
+                  
+                  <p class="mb-3" style="font-size: 0.86rem; color: var(--tx2); line-height: 1.55;">
+                    <strong style="color: var(--tx);">Objetivo:</strong> Orquestar aplicaciones completas de IA (frontend, API, base vectorial y LLM) de forma declarativa en un único `compose.yaml`.
+                  </p>
+                  
+
+                  <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Uso de la sección <code>models</code> en <strong>Docker Compose</strong> para declarar dependencias de LLMs</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Inyección automática de endpoints y configuración hacia los servicios</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Construcción de un flujo RAG local con base de datos vectorial y Docker Model Runner</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Configuración de aceleración por GPU y perfiles para entornos CPU/GPU</span>
+                    </li>
+                    
+                  </ul>
+
+                  
+                  <div class="d-flex flex-wrap gap-2 mt-3 pt-3" style="border-top: 1px dashed var(--bd);">
+                    <span class="ed-pill" style="font-size: 0.72rem;"><i class="fa-solid fa-display me-1" style="color:var(--g-purple-fg);"></i> Slides incluidos</span>
+                    <span class="ed-pill" style="font-size: 0.72rem;"><i class="fa-regular fa-file-pdf me-1" style="color:var(--g-amber-fg);"></i> Material PDF</span>
+                  </div>
+                  
+                </div>
+              </div>
+            </div>
+            
+            
+            
+            
+            
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+            <div class="bento-tile p-0 overflow-hidden" style="border-radius: 14px;">
+              <h3 class="accordion-header mb-0" id="heading-3">
+                <button class="accordion-button collapsed bg-transparent shadow-none px-4 py-3 d-flex align-items-center gap-3" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-3" aria-expanded="false" aria-controls="collapse-3" style="color: var(--tx);">
+                  <span class="font-mono fw-bold px-2 py-1 flex-shrink-0" style="font-size: 0.75rem; border-radius: 8px; background: var(--g-blue-bg); color: var(--g-blue-fg);">
+                    04
+                  </span>
+                  <span class="fw-bold flex-grow-1" style="font-size: 0.96rem; color: var(--tx);">
+                    Model Context Protocol (MCP) y Docker MCP Catalog &amp; Toolkit
+                  </span>
+                  <span class="font-mono d-none d-sm-inline-block me-2" style="font-size: 0.72rem; color: var(--tx3);">
+                    4 temas
+                  </span>
+                </button>
+              </h3>
+
+              <div id="collapse-3" class="accordion-collapse collapse" aria-labelledby="heading-3">
+                <div class="px-4 pb-4 pt-2" style="border-top: 1px solid var(--bd);">
+                  
+                  <p class="mb-3" style="font-size: 0.86rem; color: var(--tx2); line-height: 1.55;">
+                    <strong style="color: var(--tx);">Objetivo:</strong> Conectar modelos y agentes con herramientas reales de forma estandarizada, segura y sin configuraciones frágiles en el host.
+                  </p>
+                  
+
+                  <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Fundamentos del <strong>Model Context Protocol (MCP)</strong>: hosts, clientes, servidores y tools</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Explorando el <strong>Docker MCP Catalog</strong>: servidores MCP empaquetados como contenedores</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Gestión de herramientas y credenciales con <strong>Docker MCP Toolkit</strong></span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Integración con clientes modernos (VS Code, Cursor, Claude y agentes propios)</span>
+                    </li>
+                    
+                  </ul>
+
+                  
+                  <div class="d-flex flex-wrap gap-2 mt-3 pt-3" style="border-top: 1px dashed var(--bd);">
+                    <span class="ed-pill" style="font-size: 0.72rem;"><i class="fa-solid fa-display me-1" style="color:var(--g-purple-fg);"></i> Slides incluidos</span>
+                    <span class="ed-pill" style="font-size: 0.72rem;"><i class="fa-regular fa-file-pdf me-1" style="color:var(--g-amber-fg);"></i> Material PDF</span>
+                  </div>
+                  
+                </div>
+              </div>
+            </div>
+            
+            
+            
+            
+            
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+            <div class="bento-tile p-0 overflow-hidden" style="border-radius: 14px;">
+              <h3 class="accordion-header mb-0" id="heading-4">
+                <button class="accordion-button collapsed bg-transparent shadow-none px-4 py-3 d-flex align-items-center gap-3" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-4" aria-expanded="false" aria-controls="collapse-4" style="color: var(--tx);">
+                  <span class="font-mono fw-bold px-2 py-1 flex-shrink-0" style="font-size: 0.75rem; border-radius: 8px; background: var(--g-blue-bg); color: var(--g-blue-fg);">
+                    05
+                  </span>
+                  <span class="fw-bold flex-grow-1" style="font-size: 0.96rem; color: var(--tx);">
+                    Docker MCP Gateway: Gobernanza y Seguridad de Herramientas
+                  </span>
+                  <span class="font-mono d-none d-sm-inline-block me-2" style="font-size: 0.72rem; color: var(--tx3);">
+                    4 temas
+                  </span>
+                </button>
+              </h3>
+
+              <div id="collapse-4" class="accordion-collapse collapse" aria-labelledby="heading-4">
+                <div class="px-4 pb-4 pt-2" style="border-top: 1px solid var(--bd);">
+                  
+                  <p class="mb-3" style="font-size: 0.86rem; color: var(--tx2); line-height: 1.55;">
+                    <strong style="color: var(--tx);">Objetivo:</strong> Centralizar el acceso a herramientas MCP mediante un plano de control con autenticación, RBAC y auditoría.
+                  </p>
+                  
+
+                  <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Arquitectura del <strong>Docker MCP Gateway</strong> frente a conexiones directas descontroladas</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Registro y descubrimiento dinámico de servidores MCP</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Autenticación OAuth y políticas <strong>RBAC</strong> granulares por herramienta</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Aislamiento de secretos, rate limiting y auditoría de invocaciones</span>
+                    </li>
+                    
+                  </ul>
+
+                  
+                  <div class="d-flex flex-wrap gap-2 mt-3 pt-3" style="border-top: 1px dashed var(--bd);">
+                    <span class="ed-pill" style="font-size: 0.72rem;"><i class="fa-solid fa-display me-1" style="color:var(--g-purple-fg);"></i> Slides incluidos</span>
+                    <span class="ed-pill" style="font-size: 0.72rem;"><i class="fa-regular fa-file-pdf me-1" style="color:var(--g-amber-fg);"></i> Material PDF</span>
+                  </div>
+                  
+                </div>
+              </div>
+            </div>
+            
+            
+            
+            
+            
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+            <div class="bento-tile p-0 overflow-hidden" style="border-radius: 14px;">
+              <h3 class="accordion-header mb-0" id="heading-5">
+                <button class="accordion-button collapsed bg-transparent shadow-none px-4 py-3 d-flex align-items-center gap-3" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-5" aria-expanded="false" aria-controls="collapse-5" style="color: var(--tx);">
+                  <span class="font-mono fw-bold px-2 py-1 flex-shrink-0" style="font-size: 0.75rem; border-radius: 8px; background: var(--g-blue-bg); color: var(--g-blue-fg);">
+                    06
+                  </span>
+                  <span class="fw-bold flex-grow-1" style="font-size: 0.96rem; color: var(--tx);">
+                    Docker Agent (`cagent`): Agentes Declarativos y Portables
+                  </span>
+                  <span class="font-mono d-none d-sm-inline-block me-2" style="font-size: 0.72rem; color: var(--tx3);">
+                    4 temas
+                  </span>
+                </button>
+              </h3>
+
+              <div id="collapse-5" class="accordion-collapse collapse" aria-labelledby="heading-5">
+                <div class="px-4 pb-4 pt-2" style="border-top: 1px solid var(--bd);">
+                  
+                  <p class="mb-3" style="font-size: 0.86rem; color: var(--tx2); line-height: 1.55;">
+                    <strong style="color: var(--tx);">Objetivo:</strong> Construir agentes de IA ligeros y portables mediante definiciones YAML declarativas listas para distribuir en registros OCI.
+                  </p>
+                  
+
+                  <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Enfoque <em>configuration-first</em> con <strong><code>cagent</code></strong> frente a frameworks imperativos pesados</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Definición en YAML de persona, instrucciones, modelo y toolsets MCP</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Conexión nativa con <strong>Docker Model Runner</strong> y proveedores cloud (OpenAI, Anthropic, Gemini)</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Empaquetado, versionado y distribución de agentes en registros OCI</span>
+                    </li>
+                    
+                  </ul>
+
+                  
+                  <div class="d-flex flex-wrap gap-2 mt-3 pt-3" style="border-top: 1px dashed var(--bd);">
+                    <span class="ed-pill" style="font-size: 0.72rem;"><i class="fa-solid fa-display me-1" style="color:var(--g-purple-fg);"></i> Slides incluidos</span>
+                    <span class="ed-pill" style="font-size: 0.72rem;"><i class="fa-regular fa-file-pdf me-1" style="color:var(--g-amber-fg);"></i> Material PDF</span>
+                  </div>
+                  
+                </div>
+              </div>
+            </div>
+            
+            
+            
+            
+            
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+            <div class="bento-tile p-0 overflow-hidden" style="border-radius: 14px;">
+              <h3 class="accordion-header mb-0" id="heading-6">
+                <button class="accordion-button collapsed bg-transparent shadow-none px-4 py-3 d-flex align-items-center gap-3" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-6" aria-expanded="false" aria-controls="collapse-6" style="color: var(--tx);">
+                  <span class="font-mono fw-bold px-2 py-1 flex-shrink-0" style="font-size: 0.75rem; border-radius: 8px; background: var(--g-blue-bg); color: var(--g-blue-fg);">
+                    07
+                  </span>
+                  <span class="fw-bold flex-grow-1" style="font-size: 0.96rem; color: var(--tx);">
+                    Arquitecturas Multi-Agente con `cagent`
+                  </span>
+                  <span class="font-mono d-none d-sm-inline-block me-2" style="font-size: 0.72rem; color: var(--tx3);">
+                    4 temas
+                  </span>
+                </button>
+              </h3>
+
+              <div id="collapse-6" class="accordion-collapse collapse" aria-labelledby="heading-6">
+                <div class="px-4 pb-4 pt-2" style="border-top: 1px solid var(--bd);">
+                  
+                  <p class="mb-3" style="font-size: 0.86rem; color: var(--tx2); line-height: 1.55;">
+                    <strong style="color: var(--tx);">Objetivo:</strong> Diseñar equipos de agentes especializados que colaboran, delegan subtareas y mantienen límites claros de responsabilidad.
+                  </p>
+                  
+
+                  <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Declaración de subagentes especializados y enrutamiento de tareas en YAML</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Patrones de coordinación: planificador, ejecutor y verificador</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Gestión de contexto compartido y memoria entre agentes</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Pruebas reproducibles y evaluación de flujos agénticos</span>
+                    </li>
+                    
+                  </ul>
+
+                  
+                  <div class="d-flex flex-wrap gap-2 mt-3 pt-3" style="border-top: 1px dashed var(--bd);">
+                    <span class="ed-pill" style="font-size: 0.72rem;"><i class="fa-solid fa-display me-1" style="color:var(--g-purple-fg);"></i> Slides incluidos</span>
+                    <span class="ed-pill" style="font-size: 0.72rem;"><i class="fa-regular fa-file-pdf me-1" style="color:var(--g-amber-fg);"></i> Material PDF</span>
+                  </div>
+                  
+                </div>
+              </div>
+            </div>
+            
+            
+            
+            
+            
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+            <div class="bento-tile p-0 overflow-hidden" style="border-radius: 14px;">
+              <h3 class="accordion-header mb-0" id="heading-7">
+                <button class="accordion-button collapsed bg-transparent shadow-none px-4 py-3 d-flex align-items-center gap-3" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-7" aria-expanded="false" aria-controls="collapse-7" style="color: var(--tx);">
+                  <span class="font-mono fw-bold px-2 py-1 flex-shrink-0" style="font-size: 0.75rem; border-radius: 8px; background: var(--g-blue-bg); color: var(--g-blue-fg);">
+                    08
+                  </span>
+                  <span class="fw-bold flex-grow-1" style="font-size: 0.96rem; color: var(--tx);">
+                    Docker Sandboxes (`sbx`): Ejecución Segura de Agentes Autónomos
+                  </span>
+                  <span class="font-mono d-none d-sm-inline-block me-2" style="font-size: 0.72rem; color: var(--tx3);">
+                    5 temas
+                  </span>
+                </button>
+              </h3>
+
+              <div id="collapse-7" class="accordion-collapse collapse" aria-labelledby="heading-7">
+                <div class="px-4 pb-4 pt-2" style="border-top: 1px solid var(--bd);">
+                  
+                  <p class="mb-3" style="font-size: 0.86rem; color: var(--tx2); line-height: 1.55;">
+                    <strong style="color: var(--tx);">Objetivo:</strong> Aislar la ejecución de código no confiable y agentes de programación usando microVMs con la CLI `sbx`.
+                  </p>
+                  
+
+                  <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Riesgos de ejecutar código generado por agentes directamente en el host</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Arquitectura de <strong>Docker Sandboxes</strong> basada en microVMs</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Gestión del ciclo de vida de sandboxes con la CLI <code>sbx</code></span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span><strong>Sandbox Kits</strong>: definición portable en YAML de dependencias, red y credenciales</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Integración de Docker Sandboxes con <strong>MCP Gateway</strong> para limitar el alcance de herramientas</span>
+                    </li>
+                    
+                  </ul>
+
+                  
+                  <div class="d-flex flex-wrap gap-2 mt-3 pt-3" style="border-top: 1px dashed var(--bd);">
+                    <span class="ed-pill" style="font-size: 0.72rem;"><i class="fa-solid fa-display me-1" style="color:var(--g-purple-fg);"></i> Slides incluidos</span>
+                    <span class="ed-pill" style="font-size: 0.72rem;"><i class="fa-regular fa-file-pdf me-1" style="color:var(--g-amber-fg);"></i> Material PDF</span>
+                  </div>
+                  
+                </div>
+              </div>
+            </div>
+            
+            
+            
+            
+            
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+            <div class="bento-tile p-0 overflow-hidden" style="border-radius: 14px;">
+              <h3 class="accordion-header mb-0" id="heading-8">
+                <button class="accordion-button collapsed bg-transparent shadow-none px-4 py-3 d-flex align-items-center gap-3" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-8" aria-expanded="false" aria-controls="collapse-8" style="color: var(--tx);">
+                  <span class="font-mono fw-bold px-2 py-1 flex-shrink-0" style="font-size: 0.75rem; border-radius: 8px; background: var(--g-blue-bg); color: var(--g-blue-fg);">
+                    09
+                  </span>
+                  <span class="fw-bold flex-grow-1" style="font-size: 0.96rem; color: var(--tx);">
+                    AI SRE: Observabilidad, Guardrails y FinOps para IA
+                  </span>
+                  <span class="font-mono d-none d-sm-inline-block me-2" style="font-size: 0.72rem; color: var(--tx3);">
+                    5 temas
+                  </span>
+                </button>
+              </h3>
+
+              <div id="collapse-8" class="accordion-collapse collapse" aria-labelledby="heading-8">
+                <div class="px-4 pb-4 pt-2" style="border-top: 1px solid var(--bd);">
+                  
+                  <p class="mb-3" style="font-size: 0.86rem; color: var(--tx2); line-height: 1.55;">
+                    <strong style="color: var(--tx);">Objetivo:</strong> Operar sistemas y agentes de IA en producción con métricas específicas, guardrails de ejecución y control de costos.
+                  </p>
+                  
+
+                  <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Métricas clave para cargas LLM: <strong>TTFT</strong> (Time to First Token), tokens/s y tasa de error</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Trazabilidad distribuida de llamadas a modelos y tools con <strong>OpenTelemetry GenAI</strong></span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Dashboards y alertas de Error Budget con <strong>Prometheus</strong> y <strong>Grafana</strong></span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Principios de <strong>AI SRE</strong>: guardrails de ejecución y control de autonomía para agentes</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>FinOps para IA: control de cuotas por token, caché semántica y fallback entre modelos</span>
+                    </li>
+                    
+                  </ul>
+
+                  
+                  <div class="d-flex flex-wrap gap-2 mt-3 pt-3" style="border-top: 1px dashed var(--bd);">
+                    <span class="ed-pill" style="font-size: 0.72rem;"><i class="fa-solid fa-display me-1" style="color:var(--g-purple-fg);"></i> Slides incluidos</span>
+                    <span class="ed-pill" style="font-size: 0.72rem;"><i class="fa-regular fa-file-pdf me-1" style="color:var(--g-amber-fg);"></i> Material PDF</span>
+                  </div>
+                  
+                </div>
+              </div>
+            </div>
+            
+            
+            
+            
+            
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+            <div class="bento-tile p-0 overflow-hidden" style="border-radius: 14px;">
+              <h3 class="accordion-header mb-0" id="heading-9">
+                <button class="accordion-button collapsed bg-transparent shadow-none px-4 py-3 d-flex align-items-center gap-3" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-9" aria-expanded="false" aria-controls="collapse-9" style="color: var(--tx);">
+                  <span class="font-mono fw-bold px-2 py-1 flex-shrink-0" style="font-size: 0.75rem; border-radius: 8px; background: var(--g-blue-bg); color: var(--g-blue-fg);">
+                    10
+                  </span>
+                  <span class="fw-bold flex-grow-1" style="font-size: 0.96rem; color: var(--tx);">
+                    Proyecto Final: Plataforma Agéntica End-to-End
+                  </span>
+                  <span class="font-mono d-none d-sm-inline-block me-2" style="font-size: 0.72rem; color: var(--tx3);">
+                    5 temas
+                  </span>
+                </button>
+              </h3>
+
+              <div id="collapse-9" class="accordion-collapse collapse" aria-labelledby="heading-9">
+                <div class="px-4 pb-4 pt-2" style="border-top: 1px solid var(--bd);">
+                  
+                  <p class="mb-3" style="font-size: 0.86rem; color: var(--tx2); line-height: 1.55;">
+                    <strong style="color: var(--tx);">Objetivo:</strong> Integrar todo el ecosistema Docker para IA en una solución funcional, observable y lista para entornos de producción.
+                  </p>
+                  
+
+                  <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Despliegue de un modelo local con <strong>Docker Model Runner</strong> y Compose</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Exposición segura de herramientas internas a través de <strong>Docker MCP Gateway</strong></span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Implementación de un flujo multi-agente con <strong>Docker Agent (<code>cagent</code>)</strong></span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Ejecución aislada de tareas autónomas dentro de <strong>Docker Sandboxes (<code>sbx</code>)</strong></span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Instrumentación completa con OpenTelemetry GenAI y revisión de arquitectura</span>
+                    </li>
+                    
+                  </ul>
+
+                  
+                  <div class="d-flex flex-wrap gap-2 mt-3 pt-3" style="border-top: 1px dashed var(--bd);">
+                    <span class="ed-pill" style="font-size: 0.72rem;"><i class="fa-solid fa-display me-1" style="color:var(--g-purple-fg);"></i> Slides incluidos</span>
+                    <span class="ed-pill" style="font-size: 0.72rem;"><i class="fa-regular fa-file-pdf me-1" style="color:var(--g-amber-fg);"></i> Material PDF</span>
+                  </div>
+                  
+                </div>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+        
+      </div>
+
+      
+      <div class="col-lg-4">
+        <div class="ed-card" style="position: sticky; top: 92px; background: var(--bg2);">
+          <span class="slbl mb-2">Detalles</span>
+          <h3 class="h5 fw-bold mb-3" style="color: var(--tx);">Este curso incluye</h3>
+
+          <div class="d-flex flex-column" style="font-size: 0.88rem;">
+            
+            <div class="d-flex justify-content-between align-items-center py-2" style="border-bottom: 1px solid var(--bd);">
+              <span style="color: var(--tx2);"><i class="fa-solid fa-user-tie fa-fw me-2" style="color: var(--g-blue-fg);"></i>Instructor</span>
+              <span class="fw-semibold" style="color: var(--tx);">Víctor S. Recio</span>
+            </div>
+            
+            
+            <div class="d-flex justify-content-between align-items-center py-2" style="border-bottom: 1px solid var(--bd);">
+              <span style="color: var(--tx2);"><i class="fa-solid fa-layer-group fa-fw me-2" style="color: var(--g-green-fg);"></i>Contenido</span>
+              <span class="fw-semibold" style="color: var(--tx);">10 Módulos (&#43;50 Tópicos)</span>
+            </div>
+            
+            
+            <div class="d-flex justify-content-between align-items-center py-2" style="border-bottom: 1px solid var(--bd);">
+              <span style="color: var(--tx2);"><i class="fa-regular fa-clock fa-fw me-2" style="color: var(--g-purple-fg);"></i>Duración</span>
+              <span class="fw-semibold" style="color: var(--tx);">30&#43; horas</span>
+            </div>
+            
+            
+            <div class="d-flex justify-content-between align-items-center py-2" style="border-bottom: 1px solid var(--bd);">
+              <span style="color: var(--tx2);"><i class="fa-solid fa-flask fa-fw me-2" style="color: var(--g-amber-fg);"></i>Laboratorios</span>
+              <span class="fw-semibold" style="color: var(--tx);">Sí, 100% prácticos</span>
+            </div>
+            
+            
+            <div class="d-flex justify-content-between align-items-center py-2" style="border-bottom: 1px solid var(--bd);">
+              <span style="color: var(--tx2);"><i class="fa-solid fa-signal fa-fw me-2" style="color: var(--g-blue-fg);"></i>Nivel</span>
+              <span class="fw-semibold" style="color: var(--tx);">Intermedio a Avanzado</span>
+            </div>
+            
+            
+            <div class="d-flex justify-content-between align-items-center py-2" style="border-bottom: 1px solid var(--bd);">
+              <span style="color: var(--tx2);"><i class="fa-solid fa-globe fa-fw me-2" style="color: var(--g-green-fg);"></i>Idioma</span>
+              <span class="fw-semibold" style="color: var(--tx);">Español</span>
+            </div>
+            
+            
+            <div class="d-flex justify-content-between align-items-center py-2" style="border-bottom: 1px solid var(--bd);">
+              <span style="color: var(--tx2);"><i class="fa-regular fa-circle-question fa-fw me-2" style="color: var(--g-purple-fg);"></i>Evaluaciones</span>
+              <span class="fw-semibold" style="color: var(--tx);">Sí, por módulo</span>
+            </div>
+            
+            
+            <div class="d-flex justify-content-between align-items-center py-2">
+              <span style="color: var(--tx2);"><i class="fa-solid fa-medal fa-fw me-2" style="color: var(--g-amber-fg);"></i>Certificado</span>
+              <span class="fw-semibold" style="color: var(--tx);">Sí, de Especialista en Docker &amp; IA</span>
+            </div>
+            
+          </div>
+
+          <div class="d-grid gap-2 mt-4">
+            <a href="mailto:hola@vsr.lat?subject=Informaci%C3%B3n%20del%20curso%20Docker&#43;para&#43;IA%3A&#43;Modelos%2C&#43;Agentes&#43;y&#43;Sandboxes" class="bgrd btn py-2 text-center">
+              <i class="fa-regular fa-envelope me-2"></i>Solicitar información
+            </a>
+            <a href="/cursos/" class="boc btn py-2 text-center">
+              Ver logística In-Company
+            </a>
+          </div>
+          <p class="text-center mt-3 mb-0" style="font-size: 0.78rem; color: var(--tx3);">
+            Disponible en formato presencial o remoto para equipos e individuos.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const toggleBtn = document.getElementById('toggleAllModules');
+  if (!toggleBtn) return;
+  let expanded = false;
+  toggleBtn.addEventListener('click', function() {
+    const collapses = document.querySelectorAll('#accordionTemario .accordion-collapse');
+    expanded = !expanded;
+    collapses.forEach(function(el) {
+      const instance = bootstrap.Collapse.getOrCreateInstance(el, { toggle: false });
+      if (expanded) instance.show(); else instance.hide();
+    });
+    toggleBtn.textContent = expanded ? 'Colapsar todos' : 'Expandir todos';
+  });
+});
+</script>
+
+
+    </div>
+<footer id="foot" style="border-top: 1px solid var(--bd); padding: 64px 0 36px; background: var(--bg);">
+   <div class="container">
+      <div class="row g-5">
+         
+         <div class="col-lg-4">
+            <a class="d-flex align-items-center gap-2 mb-3" href="/" style="font-size: 1.1rem; font-weight: 700; color: var(--tx);">
+               <img src="/images/logo-white.png" alt="Logo" width="28" height="28" class="logo-dark-theme">
+               <img src="/images/logo-original.png" alt="Logo" width="28" height="28" class="logo-light-theme" style="display:none;">
+               <span>Víctor S. Recio</span>
+            </a>
+            <p style="font-size: .875rem; color: var(--tx2); line-height: 1.65; max-width: 340px; margin-bottom: 20px;">
+               Senior AI SRE y Cloud Architect. Plataformas en Azure y Kubernetes, observabilidad AI SRE y arquitecturas para IA.
+            </p>
+            <div class="d-flex gap-2">
+               <a href="https://github.com/vsrecio" target="_blank" rel="noopener noreferrer" aria-label="GitHub" style="width: 34px; height: 34px; border-radius: 6px; border: 1px solid var(--bd); background: var(--sf); display: flex; align-items: center; justify-content: center; color: var(--tx2);"><i class="fa-brands fa-github"></i></a>
+               <a href="https://www.linkedin.com/in/vsrecio/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" style="width: 34px; height: 34px; border-radius: 6px; border: 1px solid var(--bd); background: var(--sf); display: flex; align-items: center; justify-content: center; color: var(--tx2);"><i class="fa-brands fa-linkedin-in"></i></a>
+               <a href="https://www.docker.com/contributors/victor-s-recio/" target="_blank" rel="noopener noreferrer" aria-label="Docker" style="width: 34px; height: 34px; border-radius: 6px; border: 1px solid var(--bd); background: var(--sf); display: flex; align-items: center; justify-content: center; color: var(--tx2);"><i class="fa-brands fa-docker"></i></a>
+            </div>
+         </div>
+
+         
+         <div class="col-6 col-md-3 col-lg-2 fcol" style="display:flex; flex-direction:column; gap:10px;">
+            <h5 style="font-family: var(--font-mono); font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--tx3); margin-bottom: 8px;">Áreas</h5>
+            <a href="/#areas" style="font-size: .85rem; color: var(--tx2);">Cloud y Kubernetes</a>
+            <a href="/#sre" style="font-size: .85rem; color: var(--tx2);">AI SRE y Confiabilidad</a>
+            <a href="/#ai-architecture" style="font-size: .85rem; color: var(--tx2);">Arquitectura para IA</a>
+            <a href="/#ai-architecture" style="font-size: .85rem; color: var(--tx2);">API · AI · MCP Gateway</a>
+         </div>
+
+         
+         <div class="col-6 col-md-3 col-lg-2 fcol" style="display:flex; flex-direction:column; gap:10px;">
+            <h5 style="font-family: var(--font-mono); font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--tx3); margin-bottom: 8px;">Contenido</h5>
+            <a href="/writing/" style="font-size: .85rem; color: var(--tx2);">Artículos Técnicos</a>
+            <a href="/cursos/" style="font-size: .85rem; color: var(--tx2);">Cursos y Talleres</a>
+            <a href="/resources/" style="font-size: .85rem; color: var(--tx2);">E-books y Slides</a>
+            <a href="/#conferencias" style="font-size: .85rem; color: var(--tx2);">Conferencias</a>
+         </div>
+
+         
+         <div class="col-6 col-md-3 col-lg-2 fcol" style="display:flex; flex-direction:column; gap:10px;">
+            <h5 style="font-family: var(--font-mono); font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--tx3); margin-bottom: 8px;">Credenciales</h5>
+            <a href="https://www.cncf.io/training/kubestronaut/?_sft_lf-country=do&p=victor-s-recio&_sf_s=victor+s+recio" target="_blank" rel="noopener noreferrer" style="font-size: .85rem; color: var(--tx2);">CNCF Kubestronaut</a>
+            <a href="https://www.docker.com/contributors/victor-s-recio/" target="_blank" rel="noopener noreferrer" style="font-size: .85rem; color: var(--tx2);">Docker Captain</a>
+            <a href="https://www.linkedin.com/in/vsrecio/" target="_blank" rel="noopener noreferrer" style="font-size: .85rem; color: var(--tx2);">LinkedIn</a>
+            <a href="mailto:hola@vsr.lat" style="font-size: .85rem; color: var(--tx2);">hola@vsr.lat</a>
+         </div>
+
+         
+         <div class="col-6 col-md-3 col-lg-2 fcol" style="display:flex; flex-direction:column; gap:10px;">
+            <h5 style="font-family: var(--font-mono); font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--tx3); margin-bottom: 8px;">Legal</h5>
+            <a href="/privacy-policy/" style="font-size: .85rem; color: var(--tx2);">Privacidad</a>
+            <a href="/code-of-conduct/" style="font-size: .85rem; color: var(--tx2);">Código de Conducta</a>
+            <a href="https://github.com/vsrecio/vsrsite.github.io/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" style="font-size: .85rem; color: var(--tx2);">Licencia MIT</a>
+         </div>
+      </div>
+
+      <hr style="border-top: 1px solid var(--bd); opacity: 1; margin: 40px 0 24px;">
+
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+         <p style="font-size:.8rem; color:var(--tx3); margin:0;">
+            &copy; 2026 Víctor S. Recio · Santo Domingo, RD · <a href="mailto:hola@vsr.lat" style="color:var(--tx2)">hola@vsr.lat</a>
+         </p>
+         <span class="font-mono" style="font-size: .72rem; color: var(--tx3);">vsr.lat</span>
+      </div>
+   </div>
+</footer>
+
+    <script src="/js/jquery-3.7.1.min.js"></script>
+    <script src="/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/aos.js"></script>
+    <script src="/js/chart.umd.min.js"></script>
+    <script src="/js/jquery.magnific-popup.min.js"></script>
+    
+    
+    <script src="/js/sre-dashboard.js"></script>
+    
+    <script>
+      
+      AOS.init({
+        duration: 800,
+        once: true
+      });
+    </script>
+</body>
+</html>

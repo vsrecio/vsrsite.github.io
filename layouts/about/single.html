@@ -1,0 +1,91 @@
+{{ define "main" }}
+{{ $p := .Site.Data.profile }}
+
+<section style="padding-top:calc(var(--nav) + 56px);padding-bottom:72px;">
+  <div class="container ed-container">
+    <div class="row g-5 align-items-start">
+      <div class="col-lg-8">
+        <span class="slbl">Bio</span>
+        <h1 class="stitle mb-3" style="color:var(--tx);">Víctor S. Recio</h1>
+        <p class="mb-4" style="font-size:1.08rem;color:var(--tx2);line-height:1.7;">
+          Senior Site Reliability Engineer y Cloud Architect. Ex Cloud Solution Architect de Microsoft, Docker Captain, CNCF Kubestronaut y Microsoft MVP.
+        </p>
+
+        <div class="mb-5" style="font-size:0.95rem;color:var(--tx2);line-height:1.75;">
+          <p>
+            Trabajo en el diseño, modernización y operación de plataformas en Microsoft Azure y Kubernetes, combinando prácticas de Site Reliability Engineering (SLIs/SLOs, observabilidad con OpenTelemetry y automatización) con gobierno de costos (FinOps) y arquitecturas para sistemas con IA.
+          </p>
+          <p class="mb-0">
+            Además de mi trabajo en producción, comparto guías técnicas, cursos y charlas en comunidades y eventos de ingeniería. Soy autor del libro <a href="{{ $p.book.url }}" target="_blank" rel="noopener noreferrer" style="color:var(--pur);font-weight:600;">{{ $p.book.title }}: {{ $p.book.subtitle }} ↗</a> en Leanpub.
+          </p>
+        </div>
+
+        <!-- Speaker Kit para organizadores de eventos -->
+        <div class="ed-card mb-5" style="background:var(--bg2);">
+          <span class="slbl mb-2">Speaker Kit</span>
+          <h2 class="h5 fw-bold mb-3" style="color:var(--tx);">Biografía corta para eventos</h2>
+          <p style="font-size:0.9rem;color:var(--tx2);line-height:1.65;" class="mb-3">
+            "Víctor S. Recio es Senior AI SRE y Cloud Architect, ex Cloud Solution Architect de Microsoft, Docker Captain, CNCF Kubestronaut (CKA, CKAD, CKS, KCNA, KCSA) y Microsoft MVP. Se especializa en plataformas en Azure y Kubernetes, observabilidad AI SRE y arquitecturas de producción para sistemas con IA mediante API, AI y MCP Gateways."
+          </p>
+          <div class="pt-3" style="border-top:1px solid var(--bd);font-size:0.84rem;color:var(--tx2);">
+            <strong style="color:var(--tx);">Temas de charlas y talleres:</strong> Kubernetes en producción · AI SRE y Error Budgets · API, AI y MCP Gateways · FinOps en la nube.
+          </div>
+        </div>
+
+        <!-- Credenciales -->
+        <div>
+          <span class="slbl mb-2">Credenciales</span>
+          <h2 class="h5 fw-bold mb-3" style="color:var(--tx);">Reconocimientos y certificaciones</h2>
+          <div class="d-flex flex-wrap gap-3 mb-3">
+            {{ range $p.recognitions }}
+              {{ $recName := .name }}
+              {{ if .url }}
+              <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="bento-tile py-2 px-3 d-inline-flex align-items-center gap-2 text-decoration-none" style="border-radius:14px;">
+                {{ with .image }}<img src="{{ . | relURL }}" alt="{{ $recName }}" style="height:40px;width:auto;object-fit:contain;">{{ end }}
+                <div>
+                  <div class="fw-bold" style="font-size:0.84rem;color:var(--tx);line-height:1.2;">{{ .name }} ↗</div>
+                  {{ with .subtitle }}<div class="font-mono" style="font-size:0.68rem;color:var(--tx3);">{{ . }}</div>{{ end }}
+                </div>
+              </a>
+              {{ else }}
+              <div class="bento-tile py-2 px-3 d-inline-flex align-items-center gap-2" style="border-radius:14px;">
+                {{ with .image }}<img src="{{ . | relURL }}" alt="{{ $recName }}" style="height:40px;width:auto;object-fit:contain;">{{ end }}
+                <div>
+                  <div class="fw-bold" style="font-size:0.84rem;color:var(--tx);line-height:1.2;">{{ .name }}</div>
+                  {{ with .subtitle }}<div class="font-mono" style="font-size:0.68rem;color:var(--tx3);">{{ . }}</div>{{ end }}
+                </div>
+              </div>
+              {{ end }}
+            {{ end }}
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            {{ range $p.certifications }}
+            <span class="ed-pill">{{ . }}</span>
+            {{ end }}
+          </div>
+        </div>
+      </div>
+
+      <!-- Columna derecha: Foto (si existe) + Contacto -->
+      <div class="col-lg-4">
+        <div class="ed-card">
+          {{ if fileExists "static/images/victor.jpg" }}
+          <div class="mb-3 overflow-hidden" style="border-radius:6px;border:1px solid var(--bd);">
+            <img src="{{ "images/victor.jpg" | relURL }}" alt="Víctor S. Recio" class="w-100" style="aspect-ratio:1/1;object-fit:cover;object-position:center 20%;">
+          </div>
+          {{ end }}
+          <div class="font-mono mb-1" style="font-size:0.72rem;color:var(--tx3);text-transform:uppercase;letter-spacing:0.06em;">Contacto</div>
+          <p class="mb-3" style="font-size:0.9rem;color:var(--tx2);">
+            Disponible para capacitaciones corporativas, consultoría AI SRE/Cloud y conferencias técnicas.
+          </p>
+          <div class="d-grid gap-2">
+            <a href="mailto:{{ $p.email }}" class="bgrd btn py-2 text-center">{{ $p.email }}</a>
+            <a href="{{ $p.linkedin }}" target="_blank" rel="noopener noreferrer" class="boc btn py-2 text-center">LinkedIn ↗</a>
+            <a href="{{ $p.github }}" target="_blank" rel="noopener noreferrer" class="boc btn py-2 text-center">GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{{ end }}

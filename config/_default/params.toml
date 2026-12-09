@@ -5,7 +5,7 @@
 # https://gohugo.io/templates/internal/#twitter-cards
 # https://schema.org/Thing
 # https://schema.org/Article
-description = "Mi nombre es Victor S. Recio. Soy arquitecto de software, líder técnico y KubeAstronaut certificado, especializado en Microsoft Azure, DevOps, SRE y el ecosistema cloud-native. Mi enfoque es ayudar a equipos a crear sistemas escalables, resilientes y seguros a través de la automatización, contenedores y las mejores prácticas de la arquitectura de software."
+description = "Mi nombre es Victor S. Recio. Soy arquitecto de software, líder técnico y KubeAstronaut certificado, especializado en Microsoft Azure, DevOps, AI SRE y el ecosistema cloud-native. Mi enfoque es ayudar a equipos a crear sistemas escalables, resilientes y seguros a través de la automatización, contenedores y las mejores prácticas de la arquitectura de software."
 images = ['images/logo.svg','images/site-feature-image.png']
 mainMenuLogo = "images/logo.svg"
 

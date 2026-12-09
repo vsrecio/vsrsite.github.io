@@ -1,155 +1,372 @@
 {{ define "main" }}
-<div id="blog-single" class="position-relative overflow-hidden" style="min-height: 100vh; padding-bottom: 60px;">
-   <!-- Background Auroras -->
-   <div class="aur aur-a" style="top:-100px; left:-120px; opacity: 0.25;"></div>
-   <div class="aur aur-b" style="bottom:100px; right:-180px; opacity: 0.15;"></div>
-   
-   <article class="sp position-relative" style="z-index: 2;">
-      <div class="container">
-         <div class="row justify-content-center">
-            <div class="col-lg-8">
-               
-               <!-- Volver a Artículos Button -->
-               <a href="/writing/" class="boc btn px-3 py-2 mb-4 d-inline-flex align-items-center gap-2" style="font-size: 0.85rem;">
-                  <i class="fa-solid fa-arrow-left"></i> Volver a Artículos
-               </a>
-               
-               <!-- Post Header -->
-               <header class="mb-4">
-                  <div class="d-flex flex-wrap gap-2 mb-3">
-                     {{ range .Params.tags }}
-                     <span style="font-size: 0.68rem; font-weight: 600; background: rgba(139, 92, 246, 0.12); color: #a78bfa; padding: 2px 8px; border-radius: 100px; border: 1px solid rgba(139, 92, 246, 0.2);">{{ . }}</span>
-                     {{ end }}
-                  </div>
-                  
-                  <h1 class="display-5 fw-bold mb-3" style="color: var(--tx); line-height: 1.15;">{{ .Title }}</h1>
-                  
-                  <div class="d-flex align-items-center gap-3 py-3 border-top border-bottom" style="border-color: var(--bd) !important;">
-                     <div class="db-avatar" style="width:40px; height:40px; font-size:0.9rem; border-radius:10px; background:var(--pur); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700;">
-                        {{ substr .Params.author 0 1 }}
-                     </div>
-                     <div>
-                        <div style="font-weight:600; font-size:0.9rem; color: var(--tx);">{{ .Params.author }}</div>
-                        <div style="font-size:0.75rem; color:var(--tx3);" class="d-flex align-items-center gap-2 flex-wrap">
-                           <span><i class="far fa-calendar me-1"></i> {{ .Date | time.Format ":date_long" }}</span>
-                           <span>·</span>
-                           <span><i class="far fa-clock me-1"></i> {{ .ReadingTime }} min de lectura</span>
-                           <span>·</span>
-                           <span><i class="far fa-eye me-1"></i> {{ len .Content | mul 3 | add 124 }} vistas</span>
-                        </div>
-                     </div>
-                  </div>
-               </header>
-               
-               <!-- Featured Image -->
-               {{ with .Params.image }}
-               <figure class="mb-5 rounded-4 overflow-hidden" style="border: 1px solid var(--bd);">
-                  <img class="img-fluid w-100" style="max-height: 480px; object-fit: cover;" src="{{ . | relURL }}" alt="Portada de {{ $.Title }}">
-               </figure>
-               {{ end }}
-               
-               <!-- Post Content -->
-               <section class="post-content" style="color: var(--tx); font-size: 1.05rem; line-height: 1.75;">
-                  {{ .Content }}
-               </section>
-               
-               <!-- Post Footer -->
-               <footer class="mt-5 pt-4 border-top" style="border-color: var(--bd) !important;">
-                  <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
-                     <div class="d-flex align-items-center gap-2">
-                        <span style="font-size: 0.85rem; color: var(--tx3);">Compartir en:</span>
-                        <a href="https://twitter.com/intent/tweet?text={{ .Title }}&url={{ .Permalink }}" target="_blank" rel="noopener noreferrer" class="boc btn p-2 d-inline-flex align-items-center justify-content-center" style="width: 32px; height: 32px; border-radius: 8px;" title="Compartir en Twitter/X">
-                           <i class="fa-brands fa-x-twitter"></i>
-                        </a>
-                        <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ .Permalink }}" target="_blank" rel="noopener noreferrer" class="boc btn p-2 d-inline-flex align-items-center justify-content-center" style="width: 32px; height: 32px; border-radius: 8px;" title="Compartir en LinkedIn">
-                           <i class="fa-brands fa-linkedin-in"></i>
-                        </a>
-                     </div>
-                     <a href="/writing/" class="boc btn px-3 py-2" style="font-size: 0.85rem;">
-                        <i class="fa-solid fa-chevron-left me-1"></i> Todos los Artículos
-                     </a>
-                  </div>
-               </footer>
-               
-            </div>
-         </div>
-      </div>
-   </article>
-</div>
+{{ $p := .Site.Data.profile }}
 
-<!-- Custom Post Content Styling overrides -->
+<!-- Barra de progreso de lectura -->
+<div id="readProgress" style="position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: var(--g-blue-fg); z-index: 1050; transition: width 0.1s linear;"></div>
+
+<section class="ed-section" style="background: var(--bg); padding-top: 2.5rem;">
+  <div class="container ed-container">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-4">
+      <ol class="breadcrumb mb-0 font-mono" style="font-size: 0.78rem; color: var(--tx3);">
+        <li class="breadcrumb-item"><a href="/" style="color: var(--tx2); text-decoration: none;">Inicio</a></li>
+        <li class="breadcrumb-item"><a href="/writing/" style="color: var(--tx2); text-decoration: none;">Artículos</a></li>
+        <li class="breadcrumb-item active text-truncate" aria-current="page" style="color: var(--tx3); max-width: 320px;">{{ .Title }}</li>
+      </ol>
+    </nav>
+
+    <!-- Header del Artículo -->
+    <header class="mb-4 pb-4" style="border-bottom: 1px solid var(--bd); max-width: 860px;">
+      {{ with .Params.tags }}
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        {{ range . }}
+        <span class="ed-pill" style="font-size: 0.74rem;">{{ . }}</span>
+        {{ end }}
+      </div>
+      {{ end }}
+
+      <h1 class="fw-bold mb-3" style="font-size: clamp(2rem, 4vw, 2.85rem); letter-spacing: -0.025em; line-height: 1.14; color: var(--tx);">
+        {{ .Title }}
+      </h1>
+
+      {{ with .Params.description }}
+      <p class="mb-3" style="font-size: 1.05rem; line-height: 1.65; color: var(--tx2);">
+        {{ . }}
+      </p>
+      {{ end }}
+
+      <div class="d-flex align-items-center gap-3 pt-2">
+        {{ if fileExists "static/images/victor.jpg" }}
+        <img src="{{ "images/victor.jpg" | relURL }}" alt="{{ .Params.author | default $p.name }}" style="width: 44px; height: 44px; border-radius: 12px; object-fit: cover; object-position: center 20%; border: 1px solid var(--bd);">
+        {{ else }}
+        <div style="width: 44px; height: 44px; border-radius: 12px; background: var(--g-blue-bg); color: var(--g-blue-fg); display: flex; align-items: center; justify-content: center; font-weight: 700;">
+          {{ substr (.Params.author | default $p.name) 0 1 }}
+        </div>
+        {{ end }}
+        <div>
+          <div class="fw-semibold" style="font-size: 0.92rem; color: var(--tx);">
+            {{ .Params.author | default $p.name }}
+          </div>
+          <div class="font-mono d-flex align-items-center gap-2 flex-wrap" style="font-size: 0.76rem; color: var(--tx3);">
+            <span><i class="fa-regular fa-calendar me-1"></i>{{ .Date | time.Format ":date_long" }}</span>
+            <span>·</span>
+            <span><i class="fa-regular fa-clock me-1"></i>{{ .ReadingTime }} min de lectura</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="row g-4 align-items-start">
+      <!-- Columna Principal -->
+      <div class="col-lg-8">
+        {{ with .Params.image }}
+        <figure class="mb-4 overflow-hidden" style="border-radius: 16px; border: 1px solid var(--bd); background: var(--bg2);">
+          <img class="img-fluid w-100" style="max-height: 440px; object-fit: cover;" src="{{ . | relURL }}" alt="Portada de {{ $.Title }}">
+        </figure>
+        {{ end }}
+
+        <!-- Contenido -->
+        <article class="ed-prose">
+          {{ .Content }}
+        </article>
+
+        <!-- Formulario Newsletter (Kit.com) -->
+        <div class="ed-card mt-5" style="background: var(--bg2);">
+          <script async data-uid="ad61af790c" src="https://victor-s-recio.kit.com/ad61af790c/index.js"></script>
+        </div>
+
+        <!-- Compartir y Navegación -->
+        <div class="mt-5 pt-4 d-flex align-items-center justify-content-between flex-wrap gap-3" style="border-top: 1px solid var(--bd);">
+          <div class="d-flex align-items-center flex-wrap gap-2">
+            <span class="font-mono me-1" style="font-size: 0.78rem; color: var(--tx3);">Compartir:</span>
+            <a href="https://twitter.com/intent/tweet?text={{ .Title | urlquery }}&url={{ .Permalink | urlquery }}" target="_blank" rel="noopener noreferrer" class="boc btn px-3 py-1 d-inline-flex align-items-center gap-2" style="height: 36px; border-radius: 100px; font-size: 0.8rem;" title="Compartir en X">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              <span>Compartir en X</span>
+            </a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ .Permalink | urlquery }}" target="_blank" rel="noopener noreferrer" class="boc btn px-3 py-1 d-inline-flex align-items-center gap-2" style="height: 36px; border-radius: 100px; font-size: 0.8rem;" title="Compartir en LinkedIn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+              <span>LinkedIn</span>
+            </a>
+            <button type="button" id="copyArticleUrl" class="boc btn px-3 py-1 d-inline-flex align-items-center gap-2 font-mono" style="height: 36px; border-radius: 100px; font-size: 0.76rem;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              <span>Copiar enlace</span>
+            </button>
+          </div>
+          <a href="/writing/" class="boc btn px-3 py-2" style="font-size: 0.85rem;">
+            <i class="fa-solid fa-arrow-left me-1"></i> Todos los artículos
+          </a>
+        </div>
+
+        <!-- Tarjeta de Autor -->
+        <div class="bento-tile mt-4 d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3" style="background: var(--bg2);">
+          <div class="d-flex align-items-center gap-3">
+            {{ if fileExists "static/images/victor.jpg" }}
+            <img src="{{ "images/victor.jpg" | relURL }}" alt="{{ $p.name }}" style="width: 56px; height: 56px; border-radius: 14px; object-fit: cover; object-position: center 20%; border: 1px solid var(--bd); flex-shrink: 0;">
+            {{ end }}
+            <div>
+              <div class="fw-bold" style="color: var(--tx); font-size: 0.98rem;">{{ $p.name }}</div>
+              <div style="font-size: 0.84rem; color: var(--tx2); line-height: 1.5;">
+                {{ $p.role }} · Ex-Microsoft CSA · Docker Captain · CNCF Kubestronaut · Microsoft MVP.
+              </div>
+            </div>
+          </div>
+          <div class="d-flex gap-2 flex-shrink-0">
+            <a href="/about/" class="boc btn btn-sm px-3 py-2">Sobre mí</a>
+            <a href="/cursos/" class="bgrd btn btn-sm px-3 py-2">Cursos</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar Sticky -->
+      <aside class="col-lg-4">
+        <div class="d-flex flex-column gap-3" style="position: sticky; top: 92px;">
+          {{ if gt (len .TableOfContents) 45 }}
+          <div class="ed-card" style="background: var(--bg2);">
+            <span class="slbl mb-2">Índice</span>
+            <h3 class="h6 fw-bold mb-3" style="color: var(--tx);">En este artículo</h3>
+            <div class="ed-toc">
+              {{ .TableOfContents }}
+            </div>
+          </div>
+          {{ end }}
+
+          <!-- Card de Cursos / Ebook -->
+          <div class="ed-card">
+            <span class="slbl mb-2" style="background: var(--g-green-bg); color: var(--g-green-fg);">Formación</span>
+            <h3 class="h6 fw-bold mb-2" style="color: var(--tx);">Lleva esto a producción</h3>
+            <p class="mb-3" style="font-size: 0.84rem; color: var(--tx2); line-height: 1.55;">
+              Explora los programas prácticos en Kubernetes, Docker para IA y arquitectura Cloud Native.
+            </p>
+            <div class="d-grid gap-2">
+              <a href="/cursos/" class="bgrd btn btn-sm py-2 text-center">Ver cursos y talleres</a>
+              {{ with $p.book }}
+              <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="boc btn btn-sm py-2 text-center">
+                Ebook: {{ .title }} ↗
+              </a>
+              {{ end }}
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Más artículos -->
+    {{ $related := where .Site.RegularPages "Section" "writing" }}
+    {{ $others := slice }}
+    {{ range $related }}
+      {{ if ne .Permalink $.Permalink }}
+        {{ $others = $others | append . }}
+      {{ end }}
+    {{ end }}
+    {{ with first 3 $others }}
+    <div class="mt-5 pt-5" style="border-top: 1px solid var(--bd);">
+      <div class="d-flex align-items-end justify-content-between flex-wrap gap-2 mb-4">
+        <div>
+          <span class="slbl mb-1">Seguir leyendo</span>
+          <h2 class="h4 fw-bold mb-0" style="color: var(--tx);">Otros artículos técnicos</h2>
+        </div>
+        <a href="/writing/" class="boc btn btn-sm px-3 py-1">Ver todos →</a>
+      </div>
+      <div class="row g-3">
+        {{ range . }}
+        <div class="col-md-4">
+          <a href="{{ .RelPermalink }}" class="bento-tile h-100 d-flex flex-column justify-content-between text-decoration-none">
+            <div>
+              <div class="font-mono mb-2" style="font-size: 0.72rem; color: var(--tx3);">
+                {{ .Date | time.Format "02 Jan 2006" }} · {{ .ReadingTime }} min
+              </div>
+              <h3 class="h6 fw-bold mb-2" style="color: var(--tx); line-height: 1.35;">{{ .Title }}</h3>
+            </div>
+            <span class="font-mono mt-2" style="font-size: 0.76rem; color: var(--g-blue-fg);">Leer artículo →</span>
+          </a>
+        </div>
+        {{ end }}
+      </div>
+    </div>
+    {{ end }}
+  </div>
+</section>
+
 <style>
-   .post-content h2, .post-content h3, .post-content h4 {
-      color: var(--tx);
-      font-weight: 700;
-      margin-top: 2rem;
-      margin-bottom: 1rem;
-   }
-   .post-content h2 { font-size: 1.6rem; }
-   .post-content h3 { font-size: 1.35rem; }
-   .post-content p {
-      margin-bottom: 1.5rem;
-      color: var(--tx);
-   }
-   .post-content strong {
-      color: var(--tx);
-   }
-   .post-content a {
-      color: var(--pur);
-      text-decoration: none;
-      border-bottom: 1px dashed var(--pur);
-      transition: color 0.2s, border-color 0.2s;
-   }
-   .post-content a:hover {
-      color: #a78bfa;
-      border-bottom-style: solid;
-   }
-   .post-content ul, .post-content ol {
-      margin-bottom: 1.5rem;
-      padding-left: 1.5rem;
-   }
-   .post-content li {
-      margin-bottom: 0.5rem;
-   }
-   .post-content blockquote {
-      border-left: 4px solid var(--pur);
-      padding: 10px 20px;
-      margin: 1.5rem 0;
-      background: rgba(139, 92, 246, 0.05);
-      border-radius: 0 12px 12px 0;
-      font-style: italic;
-   }
-   .post-content blockquote p {
-      margin-bottom: 0;
-   }
-   .post-content pre {
-      background: var(--bg3) !important;
-      border: 1px solid var(--bd) !important;
-      border-radius: 12px;
-      padding: 16px;
-      margin: 1.5rem 0;
-      overflow-x: auto;
-   }
-   .post-content code {
-      font-family: 'Space Grotesk', monospace;
-      font-size: 0.9rem;
-      color: var(--tx);
-      background: rgba(255, 255, 255, 0.06);
-      padding: 2px 6px;
-      border-radius: 4px;
-   }
-   .post-content pre code {
-      background: transparent;
-      padding: 0;
-      border-radius: 0;
-      color: inherit;
-   }
-   .post-content img {
-      max-width: 100%;
-      height: auto;
-      border-radius: 12px;
-      border: 1px solid var(--bd);
-      margin: 1.5rem 0;
-   }
+  .ed-prose {
+    color: var(--tx2);
+    font-size: 1.03rem;
+    line-height: 1.78;
+  }
+  .ed-prose h2, .ed-prose h3, .ed-prose h4 {
+    color: var(--tx);
+    font-weight: 700;
+    margin-top: 2.25rem;
+    margin-bottom: 0.9rem;
+    scroll-margin-top: 90px;
+    letter-spacing: -0.015em;
+  }
+  .ed-prose h2 {
+    font-size: 1.5rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid var(--bd);
+  }
+  .ed-prose h3 { font-size: 1.22rem; }
+  .ed-prose h4 { font-size: 1.05rem; }
+  .ed-prose p {
+    margin-bottom: 1.35rem;
+    color: var(--tx2);
+  }
+  .ed-prose strong { color: var(--tx); }
+  .ed-prose a {
+    color: var(--g-blue-fg);
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    text-underline-offset: 3px;
+  }
+  .ed-prose a:hover { text-decoration-style: solid; }
+  .ed-prose ul, .ed-prose ol {
+    margin-bottom: 1.35rem;
+    padding-left: 1.4rem;
+  }
+  .ed-prose li { margin-bottom: 0.45rem; }
+  .ed-prose blockquote {
+    background: var(--g-blue-bg);
+    border-left: 4px solid var(--g-blue-fg);
+    border-radius: 0 12px 12px 0;
+    padding: 14px 20px;
+    margin: 1.5rem 0;
+    color: var(--tx);
+  }
+  .ed-prose blockquote p:last-child { margin-bottom: 0; }
+  .ed-prose code {
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+    background: var(--g-blue-bg);
+    color: var(--g-blue-fg);
+    padding: 2px 7px;
+    border-radius: 6px;
+  }
+  .ed-prose pre {
+    position: relative;
+    background: #1e293b !important;
+    color: #e2e8f0;
+    border: 1px solid var(--bd);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin: 1.5rem 0;
+    overflow-x: auto;
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+  .ed-prose pre code {
+    background: transparent !important;
+    color: inherit !important;
+    padding: 0;
+    border-radius: 0;
+    font-size: inherit;
+  }
+  .ed-prose .copy-code-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #e2e8f0;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 8px;
+    padding: 3px 10px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  .ed-prose .copy-code-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+  .ed-prose img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+    border: 1px solid var(--bd);
+    margin: 1.25rem 0;
+  }
+  .ed-prose table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    font-size: 0.9rem;
+  }
+  .ed-prose th, .ed-prose td {
+    border: 1px solid var(--bd);
+    padding: 10px 14px;
+    text-align: left;
+  }
+  .ed-prose th {
+    background: var(--bg2);
+    color: var(--tx);
+    font-weight: 600;
+  }
+  .ed-toc ul {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 0;
+  }
+  .ed-toc ul ul {
+    padding-left: 0.9rem;
+    margin-top: 0.25rem;
+  }
+  .ed-toc li {
+    margin-bottom: 0.35rem;
+  }
+  .ed-toc a {
+    font-size: 0.84rem;
+    color: var(--tx2);
+    text-decoration: none;
+    line-height: 1.4;
+    display: inline-block;
+  }
+  .ed-toc a:hover {
+    color: var(--g-blue-fg);
+  }
 </style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Barra de progreso de lectura
+  const bar = document.getElementById('readProgress');
+  if (bar) {
+    window.addEventListener('scroll', function() {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+      bar.style.width = pct + '%';
+    }, { passive: true });
+  }
+
+  // Botón copiar en bloques de código
+  document.querySelectorAll('.ed-prose pre').forEach(function(pre) {
+    const code = pre.querySelector('code');
+    if (!code) return;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'copy-code-btn';
+    btn.textContent = 'Copiar';
+    btn.addEventListener('click', function() {
+      navigator.clipboard.writeText(code.innerText).then(function() {
+        btn.textContent = 'Copiado';
+        setTimeout(function() { btn.textContent = 'Copiar'; }, 1600);
+      });
+    });
+    pre.appendChild(btn);
+  });
+
+  // Botón copiar enlace del artículo
+  const copyUrlBtn = document.getElementById('copyArticleUrl');
+  if (copyUrlBtn) {
+    const defaultHtml = copyUrlBtn.innerHTML;
+    copyUrlBtn.addEventListener('click', function() {
+      navigator.clipboard.writeText(window.location.href).then(function() {
+        copyUrlBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Enlace copiado</span>';
+        setTimeout(function() {
+          copyUrlBtn.innerHTML = defaultHtml;
+        }, 1800);
+      });
+    });
+  }
+});
+</script>
 {{ end }}

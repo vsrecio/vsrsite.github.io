@@ -1,69 +1,67 @@
 <!-- FOOTER -->
-<footer id="foot" style="border-top: 1px solid var(--bd); padding: 80px 0 40px; background: var(--bg);">
+<footer id="foot" style="border-top: 1px solid var(--bd); padding: 64px 0 36px; background: var(--bg);">
    <div class="container">
       <div class="row g-5">
-         <!-- Brand / Column 1 -->
+         <!-- Brand -->
          <div class="col-lg-4">
-            <a class="d-flex align-items-center gap-2 mb-3" href="/" style="font-size: 1.25rem; font-weight: 700; color: var(--tx);">
-               <img src="{{ "images/logo-white.png" | relURL }}" alt="Logo" width="32" height="32" class="logo-dark-theme">
-               <img src="{{ "images/logo-original.png" | relURL }}" alt="Logo" width="32" height="32" class="logo-light-theme" style="display:none;">
+            <a class="d-flex align-items-center gap-2 mb-3" href="/" style="font-size: 1.1rem; font-weight: 700; color: var(--tx);">
+               <img src="{{ "images/logo-white.png" | relURL }}" alt="Logo" width="28" height="28" class="logo-dark-theme">
+               <img src="{{ "images/logo-original.png" | relURL }}" alt="Logo" width="28" height="28" class="logo-light-theme" style="display:none;">
                <span>Víctor S. Recio</span>
             </a>
-            <p style="font-size: .875rem; color: var(--tx2); line-height: 1.65; max-width: 320px; margin-bottom: 24px;">
-               Diseño de sistemas de alta disponibilidad, gobernanza empresarial (TOGAF, BIAN) y compilación de arquitecturas como código (AaC) para equipos de ingeniería de élite.
+            <p style="font-size: .875rem; color: var(--tx2); line-height: 1.65; max-width: 340px; margin-bottom: 20px;">
+               Senior AI SRE y Cloud Architect. Plataformas en Azure y Kubernetes, observabilidad AI SRE y arquitecturas para IA.
             </p>
             <div class="d-flex gap-2">
-               <a href="https://github.com/vsrecio" target="_blank" rel="noopener noreferrer" class="sico" style="width: 36px; height: 36px; border-radius: 8px; background: var(--bg3); display: flex; align-items: center; justify-content: center; color: var(--tx2); transition: .3s;" onmouseover="this.style.background='var(--sf)'; this.style.color='var(--pur)'" onmouseout="this.style.background='var(--bg3)'; this.style.color='var(--tx2)'"><i class="fa-brands fa-github"></i></a>
-               <a href="https://www.linkedin.com/in/vsrecio/" target="_blank" rel="noopener noreferrer" class="sico" style="width: 36px; height: 36px; border-radius: 8px; background: var(--bg3); display: flex; align-items: center; justify-content: center; color: var(--tx2); transition: .3s;" onmouseover="this.style.background='var(--sf)'; this.style.color='var(--pur)'" onmouseout="this.style.background='var(--bg3)'; this.style.color='var(--tx2)'"><i class="fa-brands fa-linkedin-in"></i></a>
-               <a href="https://www.docker.com/contributors/victor-s-recio/" target="_blank" rel="noopener noreferrer" class="sico" style="width: 36px; height: 36px; border-radius: 8px; background: var(--bg3); display: flex; align-items: center; justify-content: center; color: var(--tx2); transition: .3s;" onmouseover="this.style.background='var(--sf)'; this.style.color='var(--pur)'" onmouseout="this.style.background='var(--bg3)'; this.style.color='var(--tx2)'"><i class="fa-brands fa-docker"></i></a>
+               <a href="https://github.com/vsrecio" target="_blank" rel="noopener noreferrer" aria-label="GitHub" style="width: 34px; height: 34px; border-radius: 6px; border: 1px solid var(--bd); background: var(--sf); display: flex; align-items: center; justify-content: center; color: var(--tx2);"><i class="fa-brands fa-github"></i></a>
+               <a href="https://www.linkedin.com/in/vsrecio/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" style="width: 34px; height: 34px; border-radius: 6px; border: 1px solid var(--bd); background: var(--sf); display: flex; align-items: center; justify-content: center; color: var(--tx2);"><i class="fa-brands fa-linkedin-in"></i></a>
+               <a href="https://www.docker.com/contributors/victor-s-recio/" target="_blank" rel="noopener noreferrer" aria-label="Docker" style="width: 34px; height: 34px; border-radius: 6px; border: 1px solid var(--bd); background: var(--sf); display: flex; align-items: center; justify-content: center; color: var(--tx2);"><i class="fa-brands fa-docker"></i></a>
             </div>
          </div>
 
-         <!-- Column 2: Especialidades -->
+         <!-- Especialidades -->
          <div class="col-6 col-md-3 col-lg-2 fcol" style="display:flex; flex-direction:column; gap:10px;">
-            <h5 style="font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--tx3); margin-bottom: 15px;">Especialidades</h5>
-            <a href="/#architecture" style="font-size: .85rem; color: var(--tx2); transition: .2s;" onmouseover="this.style.color='var(--pur)'" onmouseout="this.style.color='var(--tx2)'">TOGAF &amp; Gobernanza</a>
-            <a href="/#architecture" style="font-size: .85rem; color: var(--tx2); transition: .2s;" onmouseover="this.style.color='var(--pur)'" onmouseout="this.style.color='var(--tx2)'">Diseño BIAN (Finanzas)</a>
-            <a href="/#architecture" style="font-size: .85rem; color: var(--tx2); transition: .2s;" onmouseover="this.style.color='var(--pur)'" onmouseout="this.style.color='var(--tx2)'">Modelado C4 as Code</a>
-            <a href="/#architecture" style="font-size: .85rem; color: var(--tx2); transition: .2s;" onmouseover="this.style.color='var(--pur)'" onmouseout="this.style.color='var(--tx2)'">Sistemas Alta Disponibilidad</a>
+            <h5 style="font-family: var(--font-mono); font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--tx3); margin-bottom: 8px;">Áreas</h5>
+            <a href="/#areas" style="font-size: .85rem; color: var(--tx2);">Cloud y Kubernetes</a>
+            <a href="/#sre" style="font-size: .85rem; color: var(--tx2);">AI SRE y Confiabilidad</a>
+            <a href="/#ai-architecture" style="font-size: .85rem; color: var(--tx2);">Arquitectura para IA</a>
+            <a href="/#ai-architecture" style="font-size: .85rem; color: var(--tx2);">API · AI · MCP Gateway</a>
          </div>
 
-         <!-- Column 3: Recursos -->
+         <!-- Recursos -->
          <div class="col-6 col-md-3 col-lg-2 fcol" style="display:flex; flex-direction:column; gap:10px;">
-            <h5 style="font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--tx3); margin-bottom: 15px;">Recursos</h5>
-            <a href="/writing/" style="font-size: .85rem; color: var(--tx2); transition: .2s;" onmouseover="this.style.color='var(--pur)'" onmouseout="this.style.color='var(--tx2)'">Artículos / Blog</a>
-            <a href="/resources/" style="font-size: .85rem; color: var(--tx2); transition: .2s;" onmouseover="this.style.color='var(--pur)'" onmouseout="this.style.color='var(--tx2)'">Cursos y Talleres</a>
-            <a href="/#hero" style="font-size: .85rem; color: var(--tx2); transition: .2s;" onmouseover="this.style.color='var(--pur)'" onmouseout="this.style.color='var(--tx2)'">Arch Studio Portal</a>
-            <a href="https://github.com/vsrecio" target="_blank" rel="noopener noreferrer" style="font-size: .85rem; color: var(--tx2); transition: .2s;" onmouseover="this.style.color='var(--pur)'" onmouseout="this.style.color='var(--tx2)'">Código Libre</a>
+            <h5 style="font-family: var(--font-mono); font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--tx3); margin-bottom: 8px;">Contenido</h5>
+            <a href="/writing/" style="font-size: .85rem; color: var(--tx2);">Artículos Técnicos</a>
+            <a href="/cursos/" style="font-size: .85rem; color: var(--tx2);">Cursos y Talleres</a>
+            <a href="/resources/" style="font-size: .85rem; color: var(--tx2);">E-books y Slides</a>
+            <a href="/#conferencias" style="font-size: .85rem; color: var(--tx2);">Conferencias</a>
          </div>
 
-         <!-- Column 4: Gobernanza -->
+         <!-- Credenciales -->
          <div class="col-6 col-md-3 col-lg-2 fcol" style="display:flex; flex-direction:column; gap:10px;">
-            <h5 style="font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--tx3); margin-bottom: 15px;">Credenciales</h5>
-            <a href="https://www.cncf.io/training/kubestronaut/?_sft_lf-country=do&p=victor-s-recio&_sf_s=victor+s+recio" target="_blank" rel="noopener noreferrer" style="font-size: .85rem; color: var(--tx2); transition: .2s;" onmouseover="this.style.color='var(--pur)'" onmouseout="this.style.color='var(--tx2)'">CNCF Kubestronaut</a>
-            <a href="https://www.docker.com/contributors/victor-s-recio/" target="_blank" rel="noopener noreferrer" style="font-size: .85rem; color: var(--tx2); transition: .2s;" onmouseover="this.style.color='var(--pur)'" onmouseout="this.style.color='var(--tx2)'">Docker Contributor</a>
-            <a href="https://www.linkedin.com/in/vsrecio/" target="_blank" rel="noopener noreferrer" style="font-size: .85rem; color: var(--tx2); transition: .2s;" onmouseover="this.style.color='var(--pur)'" onmouseout="this.style.color='var(--tx2)'">LinkedIn Advisor</a>
-            <a href="mailto:vsrecio@nixversity.com" style="font-size: .85rem; color: var(--tx2); transition: .2s;" onmouseover="this.style.color='var(--pur)'" onmouseout="this.style.color='var(--tx2)'">Contacto Directo</a>
+            <h5 style="font-family: var(--font-mono); font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--tx3); margin-bottom: 8px;">Credenciales</h5>
+            <a href="https://www.cncf.io/training/kubestronaut/?_sft_lf-country=do&p=victor-s-recio&_sf_s=victor+s+recio" target="_blank" rel="noopener noreferrer" style="font-size: .85rem; color: var(--tx2);">CNCF Kubestronaut</a>
+            <a href="https://www.docker.com/contributors/victor-s-recio/" target="_blank" rel="noopener noreferrer" style="font-size: .85rem; color: var(--tx2);">Docker Captain</a>
+            <a href="https://www.linkedin.com/in/vsrecio/" target="_blank" rel="noopener noreferrer" style="font-size: .85rem; color: var(--tx2);">LinkedIn</a>
+            <a href="mailto:hola@vsr.lat" style="font-size: .85rem; color: var(--tx2);">hola@vsr.lat</a>
          </div>
 
-         <!-- Column 5: Legal -->
+         <!-- Legal -->
          <div class="col-6 col-md-3 col-lg-2 fcol" style="display:flex; flex-direction:column; gap:10px;">
-            <h5 style="font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--tx3); margin-bottom: 15px;">Legal</h5>
-            <a href="/privacy-policy/" style="font-size: .85rem; color: var(--tx2); transition: .2s;" onmouseover="this.style.color='var(--pur)'" onmouseout="this.style.color='var(--tx2)'">Privacidad</a>
-            <a href="/code-of-conduct/" style="font-size: .85rem; color: var(--tx2); transition: .2s;" onmouseover="this.style.color='var(--pur)'" onmouseout="this.style.color='var(--tx2)'">Código de Conducta</a>
-            <a href="https://github.com/vsrecio/vsrsite.github.io/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" style="font-size: .85rem; color: var(--tx2); transition: .2s;" onmouseover="this.style.color='var(--pur)'" onmouseout="this.style.color='var(--tx2)'">Licencia MIT</a>
+            <h5 style="font-family: var(--font-mono); font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--tx3); margin-bottom: 8px;">Legal</h5>
+            <a href="/privacy-policy/" style="font-size: .85rem; color: var(--tx2);">Privacidad</a>
+            <a href="/code-of-conduct/" style="font-size: .85rem; color: var(--tx2);">Código de Conducta</a>
+            <a href="https://github.com/vsrecio/vsrsite.github.io/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" style="font-size: .85rem; color: var(--tx2);">Licencia MIT</a>
          </div>
       </div>
 
-      <hr style="border-top: 1px solid var(--bd); opacity: 0.5; margin: 50px 0 30px;">
+      <hr style="border-top: 1px solid var(--bd); opacity: 1; margin: 40px 0 24px;">
 
       <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
          <p style="font-size:.8rem; color:var(--tx3); margin:0;">
-            &copy; 2026 Víctor S. Recio &bull; Cloud Native &amp; Enterprise Architecture. Todos los derechos reservados.
+            &copy; 2026 Víctor S. Recio · Santo Domingo, RD · <a href="mailto:hola@vsr.lat" style="color:var(--tx2)">hola@vsr.lat</a>
          </p>
-         <div class="d-flex align-items-center gap-1" style="font-size: .75rem; color: var(--tx3);">
-            <span>Diseño premium adaptado a sistemas AaC</span>
-         </div>
+         <span class="font-mono" style="font-size: .72rem; color: var(--tx3);">vsr.lat</span>
       </div>
    </div>
 </footer>

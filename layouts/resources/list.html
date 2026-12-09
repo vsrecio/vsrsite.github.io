@@ -1,19 +1,57 @@
 {{ define "main" }}
-<div class="container py-4 position-relative">
+<div class="container ed-container py-5" style="padding-top:calc(var(--nav) + 48px) !important;">
     <!-- Hero / Title -->
-    <div class="text-center py-5 position-relative">
-        <div class="aur aur-a" style="top:-50px; left:15%; opacity:.15; pointer-events: none;"></div>
-        <div class="aur aur-b" style="bottom:-50px; right:15%; opacity:.15; pointer-events: none;"></div>
-        
-        <span class="hbadge mb-3 d-inline-flex"><span class="bdot"></span>Biblioteca Técnica</span>
-        <h1 style="font-size:clamp(2.2rem, 5vw, 3.8rem); font-weight:800; letter-spacing:-.025em; line-height:1.1; margin-bottom:18px; color: var(--tx);">
-           Recursos de <span class="gt">Descarga</span>
-        </h1>
-        <p class="mx-auto" style="max-width: 680px; font-size:1.1rem; color:var(--tx2); margin-bottom:30px;">
-           Descarga mis libros, guías y presentaciones completas sobre Kubernetes, Arquitectura Cloud Native, seguridad y automatización avanzada.
+    <div class="mb-5">
+        <span class="slbl">Biblioteca Técnica</span>
+        <h1 class="stitle mb-2" style="color:var(--tx);">Recursos, Slides y Charlas</h1>
+        <p class="ssub mb-0">
+           Libro publicado, presentaciones de conferencias en PDF y grabaciones de charlas técnicas.
         </p>
     </div>
-    
+
     {{ partial "recursos-descargables" . }}
+
+    <!-- Videos de Charlas y Conferencias -->
+    {{ with .Site.Data.conferencias }}
+    <div id="charlas" class="py-5 mt-4" style="border-top:1px solid var(--bd);">
+        <div class="mb-4">
+            <span class="slbl" style="background:var(--g-amber-bg);color:var(--g-amber-fg);">Conferencias</span>
+            <h2 class="stitle mb-1" style="color:var(--tx);">Videos de Charlas</h2>
+            <p class="ssub mb-0">Grabaciones de presentaciones en eventos y comunidades técnicas.</p>
+        </div>
+
+        <div class="row g-4">
+            {{ range . }}
+            <div class="col-lg-4 col-md-6 d-flex">
+                <div class="ed-blog-card w-100 d-flex flex-column justify-content-between">
+                    <div>
+                        <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="d-block">
+                            <div style="aspect-ratio:16/9;overflow:hidden;background:var(--bg3);position:relative;">
+                                <img src="{{ .thumbnail }}" class="w-100 h-100" style="object-fit:cover;" alt="{{ .title | default "Charla técnica" }}">
+                            </div>
+                        </a>
+                        {{ if or .event .title }}
+                        <div class="p-3 pb-2">
+                            {{ with .event }}<span class="ed-pill mb-1" style="background:var(--g-amber-bg);color:var(--g-amber-fg);border:none;">{{ . }}</span>{{ end }}
+                            {{ with .title }}<h3 class="h6 fw-bold mb-0 mt-1" style="color:var(--tx);line-height:1.4;">{{ . }}</h3>{{ end }}
+                        </div>
+                        {{ end }}
+                    </div>
+                    <div class="p-3 d-flex align-items-center justify-content-between gap-2" style="border-top:1px solid var(--bd);">
+                        <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="font-mono" style="font-size:0.76rem;color:var(--pur);font-weight:600;">
+                            <i class="fa-solid fa-play me-1"></i>Ver charla ↗
+                        </a>
+                        {{ with .slides }}
+                        <a href="{{ . | relURL }}" target="_blank" rel="noopener noreferrer" class="ed-pill" style="text-decoration:none;">
+                            <i class="fa-regular fa-file-pdf"></i> Slides PDF
+                        </a>
+                        {{ end }}
+                    </div>
+                </div>
+            </div>
+            {{ end }}
+        </div>
+    </div>
+    {{ end }}
 </div>
 {{ end }}

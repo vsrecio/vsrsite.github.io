@@ -16,9 +16,9 @@ weight = 30
 [[main]]
 name = "Recursos"
 url = "/resources/"
-weight = 35
+weight = 50
 
 [[main]]
-name = "Conferencias"
-url = "/#conferencias"
-weight = 40
+name = "Sobre mí"
+url = "/about/"
+weight = 60

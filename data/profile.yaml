@@ -1,0 +1,97 @@
+name: "Víctor S. Recio"
+role: "AI SRE · Cloud · IA"
+email: "hola@vsr.lat"
+linkedin: "https://www.linkedin.com/in/vsrecio/"
+github: "https://github.com/vsrecio"
+docker_profile: "https://www.docker.com/contributors/victor-s-recio/"
+kubestronaut_url: "https://www.cncf.io/training/kubestronaut/?_sft_lf-country=do&p=victor-s-recio&_sf_s=victor+s+recio"
+skool: "https://www.skool.com/cloud-native-architecture-5401"
+
+book:
+  title: "Docker Agent"
+  subtitle: "Construcción, ejecución y distribución de agentes de IA"
+  description: "Guía práctica en español para diseñar, ejecutar y distribuir agentes de IA usando los principios del ecosistema Docker y Cloud Native."
+  image: "/images/docker-agent-cover.jpg"
+  url: "https://leanpub.com/dockeragent"
+  platform: "Leanpub"
+
+hero:
+  title: "Víctor S. Recio — AI SRE, Cloud e IA."
+  subtitle: "Ex-Microsoft Cloud Solution Architect · Docker Captain · Kubestronaut · Microsoft MVP."
+
+recognitions:
+  - name: "Microsoft MVP"
+    subtitle: "2026–2027"
+    image: "/images/badges/microsoft-mvp.png"
+  - name: "Kubestronaut"
+    subtitle: "CNCF"
+    image: "/images/badges/kubestronaut.png"
+    url: "https://www.cncf.io/training/kubestronaut/?_sft_lf-country=do&p=victor-s-recio&_sf_s=victor+s+recio"
+  - name: "Docker Captain"
+    subtitle: "Docker"
+    image: "/images/badges/docker-captain.png"
+    url: "https://www.docker.com/contributors/victor-s-recio/"
+
+certifications:
+  - "Azure Solutions Architect Expert"
+  - "CKA"
+  - "CKAD"
+  - "CKS"
+  - "KCNA"
+  - "KCSA"
+  - "FinOps Essentials"
+
+technologies:
+  - name: "Azure"
+    icon: "fa-brands fa-microsoft"
+  - name: "Kubernetes"
+    icon: "fa-solid fa-dharmachakra"
+  - name: "Docker"
+    icon: "fa-brands fa-docker"
+  - name: "Linux"
+    icon: "fa-brands fa-linux"
+  - name: "Golang"
+    icon: "fa-brands fa-golang"
+  - name: "Terraform"
+    icon: "fa-solid fa-layer-group"
+  - name: "OpenTelemetry"
+    icon: "fa-solid fa-wave-square"
+  - name: "Prometheus"
+    icon: "fa-solid fa-chart-line"
+  - name: "AI & MCP Gateways"
+    icon: "fa-solid fa-network-wired"
+
+focus:
+  - title: "Cloud & Kubernetes"
+    summary: "Azure, AKS, Terraform, GitOps, seguridad y FinOps."
+  - title: "AI SRE"
+    summary: "SLIs/SLOs, error budgets dinámicos, guardrails para agentes y automatización."
+  - title: "Arquitectura IA"
+    summary: "API Gateway, AI Gateway y MCP Gateway en producción."
+
+sre_principles:
+  - title: "SLIs / SLOs"
+    detail: "Balance medible entre entrega y estabilidad."
+  - title: "Toil"
+    detail: "Automatización en Kubernetes y CI/CD."
+  - title: "Postmortems"
+    detail: "Análisis raíz y runbooks sin culpables."
+  - title: "FinOps"
+    detail: "Control de costos sin perder disponibilidad."
+
+sre_stack:
+  - "OpenTelemetry"
+  - "Prometheus"
+  - "Grafana"
+  - "Azure Monitor"
+  - "Terraform"
+
+ai_architecture:
+  title: "API Gateway · AI Gateway · MCP Gateway"
+  subtitle: "Control de tráfico, costos LLM y permisos de herramientas bajo una capa AI SRE transversal."
+  ecosystem:
+    - "Kong"
+    - "Envoy AI Gateway"
+    - "LiteLLM"
+    - "Docker MCP Gateway"
+    - "OpenTelemetry GenAI"

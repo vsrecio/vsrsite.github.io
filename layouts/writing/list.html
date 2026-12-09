@@ -1,60 +1,178 @@
 {{ define "main" }}
-<div id="blog-list" class="position-relative overflow-hidden" style="min-height: 100vh;">
-   <!-- Background Auroras -->
-   <div class="aur aur-a" style="top:-100px; left:-120px; opacity: 0.3;"></div>
-   <div class="aur aur-b" style="top:300px; right:-180px; opacity: 0.2;"></div>
-   
-   <section class="sp">
-      <div class="container position-relative" style="z-index: 2;">
-         <!-- Header -->
-         <div class="text-center mb-5 rv in">
-            <span class="slbl">Artículos Técnicos</span>
-            <h1 class="stitle" style="font-weight: 800;">Desde el <span class="gt">Blog SRE &amp; Cloud</span></h1>
-            <p class="ssub mx-auto">Comparto tutoriales avanzados, guías prácticas y análisis técnicos profundos sobre DevOps, Kubernetes, SaaS y automatizaciones.</p>
-         </div>
-         
-         <!-- Articles Grid -->
-         <div class="row g-4 justify-content-center">
-            {{ range .Pages }}
-            <div class="col-lg-4 col-md-6 d-flex rv in">
-               <div class="card gc border-0 w-100 rounded-4 overflow-hidden transition-all d-flex flex-column justify-content-between">
-                  <div>
-                     {{ with .Params.thumbnail }}
-                     <div style="overflow:hidden; position:relative; aspect-ratio: 16/9; background:#000;">
-                        <img src="{{ . | relURL }}" class="w-100 h-100" style="object-fit: cover; transition: 0.4s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" alt="{{ $.Title }}">
-                     </div>
-                     {{ end }}
-                     <div class="p-4">
-                        <div class="d-flex flex-wrap gap-2 mb-3">
-                           {{ range .Params.tags }}
-                           <span style="font-size: 0.65rem; font-weight: 600; background: rgba(139, 92, 246, 0.12); color: #a78bfa; padding: 2px 8px; border-radius: 100px; border: 1px solid rgba(139, 92, 246, 0.2);">{{ . }}</span>
-                           {{ end }}
-                        </div>
-                        <h4 style="font-size: 1.15rem; font-weight:700; line-height: 1.35; margin-bottom:12px;">
-                           <a class="stretched-link text-decoration-none" href="{{ .RelPermalink }}" style="color:var(--tx); transition:.2s;" onmouseover="this.style.color='var(--pur)'" onmouseout="this.style.color='var(--tx)'">
-                              {{ .Title }}
-                           </a>
-                        </h4>
-                        <div style="font-size:.85rem; color:var(--tx); margin:0; line-height: 1.5;">
-                           {{ .Summary | plainify | truncate 130 }}
-                        </div>
-                     </div>
-                  </div>
-                  
-                  <div class="p-4 pt-0" style="border-top:1px solid var(--bd);">
-                     <div class="d-flex align-items-center justify-content-between">
-                        <small style="font-size:.78rem; color:var(--tx3);" class="d-flex align-items-center gap-3">
-                           <span><i class="far fa-calendar-alt me-1"></i>{{ .Date | time.Format "02/01/2006" }}</span>
-                           <span><i class="far fa-eye me-1"></i>{{ len .Content | mul 3 | add 124 }}</span>
-                        </small>
-                        <span style="width:28px; height:28px; border-radius:50%; background:var(--bg3); display:inline-flex; align-items:center; justify-content:center; color:var(--tx2); transition:.3s;" class="arrow-ind"><i class="fas fa-arrow-right fa-sm"></i></span>
-                     </div>
-                  </div>
-               </div>
+<section class="ed-section" style="background: var(--bg); padding-top: 2.5rem; min-height: 85vh;">
+  <div class="container ed-container">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-4">
+      <ol class="breadcrumb mb-0 font-mono" style="font-size: 0.78rem; color: var(--tx3);">
+        <li class="breadcrumb-item"><a href="/" style="color: var(--tx2); text-decoration: none;">Inicio</a></li>
+        <li class="breadcrumb-item active" aria-current="page" style="color: var(--tx3);">Artículos</li>
+      </ol>
+    </nav>
+
+    <!-- Header -->
+    <div class="mb-4 pb-4 d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3" style="border-bottom: 1px solid var(--bd);">
+      <div>
+        <span class="slbl mb-3">Artículos Técnicos</span>
+        <h1 class="fw-bold mb-2" style="font-size: clamp(2rem, 4vw, 2.75rem); letter-spacing: -0.025em; line-height: 1.14; color: var(--tx);">
+          Blog de AI SRE, Cloud &amp; Kubernetes
+        </h1>
+        <p class="mb-0" style="font-size: 1rem; line-height: 1.65; color: var(--tx2); max-width: 680px;">
+          Guías prácticas, tutoriales paso a paso y análisis sobre Kubernetes, Helm, Docker, AI SRE y automatización en producción.
+        </p>
+      </div>
+      <div class="flex-shrink-0">
+        <span class="ed-pill font-mono" style="font-size: 0.78rem;">
+          <i class="fa-regular fa-newspaper me-1" style="color: var(--g-blue-fg);"></i>
+          {{ len .Pages }} artículos
+        </span>
+      </div>
+    </div>
+
+    <!-- Buscador y Filtros por Etiqueta -->
+    {{ $allTags := slice }}
+    {{ range .Pages }}
+      {{ range .Params.tags }}
+        {{ if not (in $allTags .) }}
+          {{ $allTags = $allTags | append . }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+
+    <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3 mb-4">
+      <div class="position-relative flex-grow-1" style="max-width: 420px;">
+        <i class="fa-solid fa-magnifying-glass position-absolute" style="left: 14px; top: 50%; transform: translateY(-50%); color: var(--tx3); font-size: 0.85rem;"></i>
+        <input type="search" id="articleSearch" class="form-control" placeholder="Buscar por título, tema o etiqueta..." aria-label="Buscar artículos" style="padding-left: 38px; border-radius: 12px; border: 1px solid var(--bd); background: var(--sf); color: var(--tx); font-size: 0.9rem; height: 42px;">
+      </div>
+
+      {{ if gt (len $allTags) 0 }}
+      <div class="d-flex flex-wrap gap-2 align-items-center" id="tagFilters">
+        <button type="button" class="ed-pill border-0 active-tag" data-tag="all" style="cursor: pointer; background: var(--g-blue-bg); color: var(--g-blue-fg); font-weight: 600;">
+          Todos
+        </button>
+        {{ range first 8 $allTags }}
+        <button type="button" class="ed-pill border-0" data-tag="{{ . | lower }}" style="cursor: pointer;">
+          {{ . }}
+        </button>
+        {{ end }}
+      </div>
+      {{ end }}
+    </div>
+
+    <!-- Grid de Artículos -->
+    <div class="row g-4" id="articlesGrid">
+      {{ range .Pages }}
+      {{ $tagStr := "" }}
+      {{ with .Params.tags }}{{ $tagStr = delimit . "," | lower }}{{ end }}
+      <div class="col-lg-4 col-md-6 article-item" data-title="{{ .Title | lower }}" data-summary="{{ .Summary | plainify | lower }}" data-tags="{{ $tagStr }}">
+        <article class="ed-blog-card h-100 d-flex flex-column justify-content-between position-relative" style="background: var(--sf);">
+          <div>
+            {{ with .Params.thumbnail }}
+            <div class="overflow-hidden" style="aspect-ratio: 16/9; background: var(--bg2); border-bottom: 1px solid var(--bd);">
+              <img src="{{ . | relURL }}" class="w-100 h-100" style="object-fit: cover;" alt="{{ $.Title }}" loading="lazy">
             </div>
             {{ end }}
-         </div>
+
+            <div class="p-4 pb-3">
+              {{ with .Params.tags }}
+              <div class="d-flex flex-wrap gap-1 mb-3">
+                {{ range first 3 . }}
+                <span class="ed-pill" style="font-size: 0.7rem; padding: 2px 9px;">{{ . }}</span>
+                {{ end }}
+              </div>
+              {{ end }}
+
+              <h2 class="h5 fw-bold mb-2" style="line-height: 1.35; color: var(--tx);">
+                <a class="stretched-link text-decoration-none" href="{{ .RelPermalink }}" style="color: var(--tx);">
+                  {{ .Title }}
+                </a>
+              </h2>
+
+              <p class="mb-0" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.6;">
+                {{ .Summary | plainify | truncate 125 }}
+              </p>
+            </div>
+          </div>
+
+          <div class="px-4 py-3 d-flex align-items-center justify-content-between" style="border-top: 1px solid var(--bd);">
+            <div class="font-mono d-flex align-items-center gap-2" style="font-size: 0.74rem; color: var(--tx3);">
+              <span><i class="fa-regular fa-calendar me-1"></i>{{ .Date | time.Format "02 Jan 2006" }}</span>
+              <span>·</span>
+              <span><i class="fa-regular fa-clock me-1"></i>{{ .ReadingTime }} min</span>
+            </div>
+            <span class="font-mono" style="font-size: 0.78rem; color: var(--g-blue-fg); font-weight: 600;">Leer →</span>
+          </div>
+        </article>
       </div>
-   </section>
-</div>
+      {{ end }}
+    </div>
+
+    <!-- Estado vacío al filtrar -->
+    <div id="noArticlesMsg" class="ed-card text-center py-5 d-none" style="background: var(--bg2);">
+      <p class="mb-2 fw-semibold" style="color: var(--tx);">No se encontraron artículos con ese filtro.</p>
+      <button type="button" id="resetFiltersBtn" class="boc btn btn-sm px-3 py-1">Mostrar todos los artículos</button>
+    </div>
+  </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const searchInput = document.getElementById('articleSearch');
+  const tagButtons = document.querySelectorAll('#tagFilters button');
+  const items = document.querySelectorAll('#articlesGrid .article-item');
+  const emptyMsg = document.getElementById('noArticlesMsg');
+  const resetBtn = document.getElementById('resetFiltersBtn');
+  let activeTag = 'all';
+
+  function applyFilters() {
+    const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+    let visibleCount = 0;
+
+    items.forEach(function(item) {
+      const title = item.dataset.title || '';
+      const summary = item.dataset.summary || '';
+      const tags = item.dataset.tags || '';
+      const matchesTag = activeTag === 'all' || tags.split(',').includes(activeTag);
+      const matchesQuery = !query || title.includes(query) || summary.includes(query) || tags.includes(query);
+
+      if (matchesTag && matchesQuery) {
+        item.classList.remove('d-none');
+        visibleCount++;
+      } else {
+        item.classList.add('d-none');
+      }
+    });
+
+    if (emptyMsg) {
+      emptyMsg.classList.toggle('d-none', visibleCount > 0);
+    }
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener('input', applyFilters);
+  }
+
+  tagButtons.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      activeTag = btn.dataset.tag || 'all';
+      tagButtons.forEach(function(b) {
+        b.style.background = '';
+        b.style.color = '';
+        b.style.fontWeight = '';
+      });
+      btn.style.background = 'var(--g-blue-bg)';
+      btn.style.color = 'var(--g-blue-fg)';
+      btn.style.fontWeight = '600';
+      applyFilters();
+    });
+  });
+
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function() {
+      if (searchInput) searchInput.value = '';
+      const allBtn = document.querySelector('#tagFilters button[data-tag="all"]');
+      if (allBtn) allBtn.click(); else applyFilters();
+    });
+  }
+});
+</script>
 {{ end }}

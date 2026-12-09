@@ -1,0 +1,72 @@
+{{ define "main" }}
+{{ $p := .Site.Data.profile }}
+
+<section style="padding-top:calc(var(--nav) + 56px);padding-bottom:72px;">
+  <div class="container ed-container">
+    <div class="mb-4">
+      <span class="slbl">Arquitectura de Referencia</span>
+      <h1 class="stitle mb-2" style="color:var(--tx);">{{ $p.ai_architecture.title }}</h1>
+      <p class="ssub mb-0">{{ $p.ai_architecture.subtitle }}</p>
+    </div>
+
+    <div class="mb-5">
+      {{ partial "ai-architecture-diagram.html" . }}
+    </div>
+
+    <!-- Explicación de las 3 capas -->
+    <div class="row g-4 mb-5">
+      <div class="col-md-4 d-flex">
+        <div class="ed-card w-100">
+          <div class="font-mono mb-2" style="font-size:0.72rem;color:var(--tx3);">01 / EDGE &amp; INGRESS</div>
+          <h2 class="h5 fw-bold mb-2" style="color:var(--tx);">API Gateway</h2>
+          <p style="font-size:0.88rem;color:var(--tx2);line-height:1.6;" class="mb-0">
+            Puerta de entrada única para clientes y agentes. Resuelve TLS/mTLS, OIDC/JWT, rate limiting y enrutamiento hacia servicios core o hacia los planos de IA.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-4 d-flex">
+        <div class="ed-card w-100">
+          <div class="font-mono mb-2" style="font-size:0.72rem;color:var(--pur);">02 / LLM PLANE</div>
+          <h2 class="h5 fw-bold mb-2" style="color:var(--tx);">AI Gateway</h2>
+          <p style="font-size:0.88rem;color:var(--tx2);line-height:1.6;" class="mb-0">
+            Plano de control para modelos de lenguaje: ruteo y fallback entre proveedores, cuotas por token, caché semántica, redacción de PII y control FinOps.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-4 d-flex">
+        <div class="ed-card w-100">
+          <div class="font-mono mb-2" style="font-size:0.72rem;color:var(--pur);">03 / TOOLS &amp; AGENTS</div>
+          <h2 class="h5 fw-bold mb-2" style="color:var(--tx);">MCP Gateway</h2>
+          <p style="font-size:0.88rem;color:var(--tx2);line-height:1.6;" class="mb-0">
+            Registro unificado de servidores MCP con OAuth, permisos granulares por herramienta (RBAC), guardrails y auditoría de cada acción ejecutada por agentes.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Capa AI SRE Transversal -->
+    <div class="ed-card mb-4" style="background:var(--bg2);">
+      <span class="slbl mb-2">Capa AI SRE Transversal</span>
+      <h2 class="h5 fw-bold mb-2" style="color:var(--tx);">SLOs, guardrails y observabilidad para sistemas con IA</h2>
+      <p style="font-size:0.9rem;color:var(--tx2);line-height:1.65;" class="mb-3">
+        A diferencia de los servicios tradicionales, las cargas LLM requieren medir <strong>Time to First Token (TTFT)</strong>, <strong>tokens/segundo</strong>, tasa de error por proveedor y costo por petición mediante trazas <strong>OpenTelemetry GenAI</strong>, Prometheus y Grafana.
+      </p>
+      <div class="d-flex flex-wrap gap-2">
+        {{ range $p.ai_architecture.ecosystem }}
+        <span class="ed-pill" style="background:var(--sf);">{{ . }}</span>
+        {{ end }}
+        {{ range $p.sre_stack }}
+        <span class="ed-pill ed-pill-accent">{{ . }}</span>
+        {{ end }}
+      </div>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2">
+      <a href="/cursos/" class="bgrd btn px-4 py-2">Ver cursos y workshops</a>
+      <a href="mailto:{{ $p.email }}?subject=Consulta%20Arquitectura%20IA%20y%20AI%20SRE" class="boc btn px-4 py-2">Consultar sobre esta arquitectura</a>
+    </div>
+  </div>
+</section>
+{{ end }}

@@ -1,10 +1,30 @@
+- title: "Untrusted Code & Autonomous Minds: Hardening AI Agent Runtimes with Sandboxes"
+  event: "KCD New York 2026"
+  thumbnail: "https://i.ytimg.com/vi/OytSFF9eis8/hqdefault.jpg"
+  url: "https://youtu.be/OytSFF9eis8?si=HewFNZ_95IVJTjBM"
+  slides: "/slides/kcd-ny-2026-ai-agent-sandboxes.pdf"
+
+- title: "Deployment Strategies in Real Life!"
+  event: "DevFest Santo Domingo"
+  thumbnail: "https://i.ytimg.com/vi/MhTFKuBfnwQ/hqdefault.jpg"
+  url: "https://www.youtube.com/watch?v=MhTFKuBfnwQ"
+  slides: "/slides/deployment-strategies-in-real-life.pdf"
+
+- title: "Zero-Downtime Architectures: Beyond the Theory of Deployment Strategies"
+  event: "Conferencia Técnica"
+  thumbnail: "https://i.ytimg.com/vi/LQYIFUroCqY/hqdefault.jpg"
+  url: "https://www.youtube.com/watch?v=LQYIFUroCqY"
+  slides: "/slides/zero-downtime-architectures.pdf"
+
 - title: ""
   thumbnail: "https://i.ytimg.com/vi/cILU6BJ79-M/hqdefault.jpg"
   url: "https://www.youtube.com/watch?v=cILU6BJ79-M&t=1s"
 
-- title: ""
+- title: "Container Security"
+  event: "Charla Técnica"
   thumbnail: "https://i.ytimg.com/vi/TK8_b7LN0oA/hqdefault.jpg"
   url: "https://www.youtube.com/watch?v=TK8_b7LN0oA"
+  slides: "/slides/container-security.pdf"
 
 - title: ""
   thumbnail: "https://i.ytimg.com/vi/ii2PA2liRcI/hqdefault.jpg"

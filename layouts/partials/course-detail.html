@@ -1,0 +1,214 @@
+{{ $p := .Site.Data.profile }}
+<section class="ed-section" style="background: var(--bg); padding-top: 2.5rem;">
+  <div class="container ed-container">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-4">
+      <ol class="breadcrumb mb-0 font-mono" style="font-size: 0.78rem; color: var(--tx3);">
+        <li class="breadcrumb-item"><a href="/" style="color: var(--tx2); text-decoration: none;">Inicio</a></li>
+        <li class="breadcrumb-item"><a href="/cursos/" style="color: var(--tx2); text-decoration: none;">Cursos</a></li>
+        <li class="breadcrumb-item active" aria-current="page" style="color: var(--tx3);">{{ .Title }}</li>
+      </ol>
+    </nav>
+
+    <!-- Header -->
+    <div class="mb-4 pb-4" style="border-bottom: 1px solid var(--bd);">
+      <span class="slbl mb-3">Programa Técnico</span>
+      <h1 class="fw-bold mb-3" style="font-size: clamp(2rem, 4vw, 2.85rem); letter-spacing: -0.025em; line-height: 1.12; color: var(--tx);">
+        {{ .Title }}
+      </h1>
+      {{ with .Params.Summary }}
+      <p class="mb-3" style="font-size: 1.05rem; line-height: 1.65; color: var(--tx2); max-width: 780px;">
+        {{ . | markdownify }}
+      </p>
+      {{ end }}
+      <div class="d-flex flex-wrap gap-2">
+        {{ with .Params.lectures }}<span class="ed-pill"><i class="fa-solid fa-layer-group me-1" style="color:var(--g-blue-fg);"></i> {{ . }}</span>{{ end }}
+        {{ with .Params.duration }}<span class="ed-pill"><i class="fa-regular fa-clock me-1" style="color:var(--g-green-fg);"></i> {{ . }}</span>{{ end }}
+        {{ with .Params.skill_level }}<span class="ed-pill"><i class="fa-solid fa-signal me-1" style="color:var(--g-purple-fg);"></i> {{ . }}</span>{{ end }}
+        {{ with .Params.language }}<span class="ed-pill"><i class="fa-solid fa-globe me-1" style="color:var(--g-amber-fg);"></i> {{ . }}</span>{{ end }}
+      </div>
+    </div>
+
+    <div class="row g-4 align-items-start">
+      <!-- Columna Principal -->
+      <div class="col-lg-8">
+        {{ with .Params.image }}
+        <figure class="mb-4 overflow-hidden" style="border-radius: 16px; border: 1px solid var(--bd); background: var(--bg2);">
+          <img class="img-fluid w-100" src="{{ . | relURL }}" alt="Imagen del curso {{ $.Title }}" style="max-height: 380px; object-fit: cover;">
+        </figure>
+        {{ end }}
+
+        <!-- Descripción -->
+        <div class="ed-card mb-4">
+          <span class="slbl mb-2">Visión General</span>
+          <h2 class="h5 fw-bold mb-3" style="color: var(--tx);">Acerca de este programa</h2>
+          <div style="font-size: 0.95rem; line-height: 1.75; color: var(--tx2);">
+            {{ .Content }}
+          </div>
+        </div>
+
+        <!-- Temario -->
+        {{ with .Params.modules }}
+        <div class="mt-4">
+          <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+            <div>
+              <span class="slbl mb-1">Currículo</span>
+              <h2 class="h4 fw-bold mb-0" style="color: var(--tx);">Temario completo ({{ len . }} módulos)</h2>
+            </div>
+            <button type="button" id="toggleAllModules" class="boc btn btn-sm px-3 py-1 font-mono" style="font-size: 0.76rem;">
+              Expandir todos
+            </button>
+          </div>
+
+          <div class="accordion d-flex flex-column gap-2" id="accordionTemario">
+            {{ range $index, $module := . }}
+            {{ $modNum := add $index 1 }}
+            {{ $realTopics := slice }}
+            {{ $hasSlides := false }}
+            {{ $hasPdf := false }}
+            {{ range $module.topics }}
+              {{ if eq . "Slides" }}
+                {{ $hasSlides = true }}
+              {{ else if eq . "PDF" }}
+                {{ $hasPdf = true }}
+              {{ else }}
+                {{ $realTopics = $realTopics | append . }}
+              {{ end }}
+            {{ end }}
+            <div class="bento-tile p-0 overflow-hidden" style="border-radius: 14px;">
+              <h3 class="accordion-header mb-0" id="heading-{{ $index }}">
+                <button class="accordion-button collapsed bg-transparent shadow-none px-4 py-3 d-flex align-items-center gap-3" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-{{ $index }}" aria-expanded="false" aria-controls="collapse-{{ $index }}" style="color: var(--tx);">
+                  <span class="font-mono fw-bold px-2 py-1 flex-shrink-0" style="font-size: 0.75rem; border-radius: 8px; background: var(--g-blue-bg); color: var(--g-blue-fg);">
+                    {{ printf "%02d" $modNum }}
+                  </span>
+                  <span class="fw-bold flex-grow-1" style="font-size: 0.96rem; color: var(--tx);">
+                    {{ $module.title }}
+                  </span>
+                  <span class="font-mono d-none d-sm-inline-block me-2" style="font-size: 0.72rem; color: var(--tx3);">
+                    {{ len $realTopics }} temas
+                  </span>
+                </button>
+              </h3>
+
+              <div id="collapse-{{ $index }}" class="accordion-collapse collapse" aria-labelledby="heading-{{ $index }}">
+                <div class="px-4 pb-4 pt-2" style="border-top: 1px solid var(--bd);">
+                  {{ with $module.objetivo }}
+                  <p class="mb-3" style="font-size: 0.86rem; color: var(--tx2); line-height: 1.55;">
+                    <strong style="color: var(--tx);">Objetivo:</strong> {{ . }}
+                  </p>
+                  {{ end }}
+
+                  <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+                    {{ range $realTopics }}
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>{{ . | markdownify }}</span>
+                    </li>
+                    {{ end }}
+                  </ul>
+
+                  {{ if or $hasSlides $hasPdf }}
+                  <div class="d-flex flex-wrap gap-2 mt-3 pt-3" style="border-top: 1px dashed var(--bd);">
+                    {{ if $hasSlides }}<span class="ed-pill" style="font-size: 0.72rem;"><i class="fa-solid fa-display me-1" style="color:var(--g-purple-fg);"></i> Slides incluidos</span>{{ end }}
+                    {{ if $hasPdf }}<span class="ed-pill" style="font-size: 0.72rem;"><i class="fa-regular fa-file-pdf me-1" style="color:var(--g-amber-fg);"></i> Material PDF</span>{{ end }}
+                  </div>
+                  {{ end }}
+                </div>
+              </div>
+            </div>
+            {{ end }}
+          </div>
+        </div>
+        {{ end }}
+      </div>
+
+      <!-- Barra Lateral -->
+      <div class="col-lg-4">
+        <div class="ed-card" style="position: sticky; top: 92px; background: var(--bg2);">
+          <span class="slbl mb-2">Detalles</span>
+          <h3 class="h5 fw-bold mb-3" style="color: var(--tx);">Este curso incluye</h3>
+
+          <div class="d-flex flex-column" style="font-size: 0.88rem;">
+            {{ with .Params.instructor }}
+            <div class="d-flex justify-content-between align-items-center py-2" style="border-bottom: 1px solid var(--bd);">
+              <span style="color: var(--tx2);"><i class="fa-solid fa-user-tie fa-fw me-2" style="color: var(--g-blue-fg);"></i>Instructor</span>
+              <span class="fw-semibold" style="color: var(--tx);">{{ . }}</span>
+            </div>
+            {{ end }}
+            {{ with .Params.lectures }}
+            <div class="d-flex justify-content-between align-items-center py-2" style="border-bottom: 1px solid var(--bd);">
+              <span style="color: var(--tx2);"><i class="fa-solid fa-layer-group fa-fw me-2" style="color: var(--g-green-fg);"></i>Contenido</span>
+              <span class="fw-semibold" style="color: var(--tx);">{{ . }}</span>
+            </div>
+            {{ end }}
+            {{ with .Params.duration }}
+            <div class="d-flex justify-content-between align-items-center py-2" style="border-bottom: 1px solid var(--bd);">
+              <span style="color: var(--tx2);"><i class="fa-regular fa-clock fa-fw me-2" style="color: var(--g-purple-fg);"></i>Duración</span>
+              <span class="fw-semibold" style="color: var(--tx);">{{ . }}</span>
+            </div>
+            {{ end }}
+            {{ with .Params.labs }}
+            <div class="d-flex justify-content-between align-items-center py-2" style="border-bottom: 1px solid var(--bd);">
+              <span style="color: var(--tx2);"><i class="fa-solid fa-flask fa-fw me-2" style="color: var(--g-amber-fg);"></i>Laboratorios</span>
+              <span class="fw-semibold" style="color: var(--tx);">{{ . }}</span>
+            </div>
+            {{ end }}
+            {{ with .Params.skill_level }}
+            <div class="d-flex justify-content-between align-items-center py-2" style="border-bottom: 1px solid var(--bd);">
+              <span style="color: var(--tx2);"><i class="fa-solid fa-signal fa-fw me-2" style="color: var(--g-blue-fg);"></i>Nivel</span>
+              <span class="fw-semibold" style="color: var(--tx);">{{ . }}</span>
+            </div>
+            {{ end }}
+            {{ with .Params.language }}
+            <div class="d-flex justify-content-between align-items-center py-2" style="border-bottom: 1px solid var(--bd);">
+              <span style="color: var(--tx2);"><i class="fa-solid fa-globe fa-fw me-2" style="color: var(--g-green-fg);"></i>Idioma</span>
+              <span class="fw-semibold" style="color: var(--tx);">{{ . }}</span>
+            </div>
+            {{ end }}
+            {{ with .Params.quiz }}
+            <div class="d-flex justify-content-between align-items-center py-2" style="border-bottom: 1px solid var(--bd);">
+              <span style="color: var(--tx2);"><i class="fa-regular fa-circle-question fa-fw me-2" style="color: var(--g-purple-fg);"></i>Evaluaciones</span>
+              <span class="fw-semibold" style="color: var(--tx);">{{ . }}</span>
+            </div>
+            {{ end }}
+            {{ with .Params.certificate }}
+            <div class="d-flex justify-content-between align-items-center py-2">
+              <span style="color: var(--tx2);"><i class="fa-solid fa-medal fa-fw me-2" style="color: var(--g-amber-fg);"></i>Certificado</span>
+              <span class="fw-semibold" style="color: var(--tx);">{{ . }}</span>
+            </div>
+            {{ end }}
+          </div>
+
+          <div class="d-grid gap-2 mt-4">
+            <a href="mailto:{{ $p.email | default "hola@vsr.lat" }}?subject=Informaci%C3%B3n%20del%20curso%20{{ .Title | urlquery }}" class="bgrd btn py-2 text-center">
+              <i class="fa-regular fa-envelope me-2"></i>Solicitar información
+            </a>
+            <a href="/cursos/" class="boc btn py-2 text-center">
+              Ver logística In-Company
+            </a>
+          </div>
+          <p class="text-center mt-3 mb-0" style="font-size: 0.78rem; color: var(--tx3);">
+            Disponible en formato presencial o remoto para equipos e individuos.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const toggleBtn = document.getElementById('toggleAllModules');
+  if (!toggleBtn) return;
+  let expanded = false;
+  toggleBtn.addEventListener('click', function() {
+    const collapses = document.querySelectorAll('#accordionTemario .accordion-collapse');
+    expanded = !expanded;
+    collapses.forEach(function(el) {
+      const instance = bootstrap.Collapse.getOrCreateInstance(el, { toggle: false });
+      if (expanded) instance.show(); else instance.hide();
+    });
+    toggleBtn.textContent = expanded ? 'Colapsar todos' : 'Expandir todos';
+  });
+});
+</script>

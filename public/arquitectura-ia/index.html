@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en" id="htmlRoot" class="lm">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <title>Arquitectura para IA y AI SRE</title>
+
+<meta name="description" content="Arquitectura de referencia con API Gateway, AI Gateway y MCP Gateway bajo una capa AI SRE transversal.">
+
+
+
+<link rel="canonical" href="https://vsr.lat/arquitectura-ia/">
+
+
+<link rel="alternate" hreflang="en" href="https://vsr.lat/arquitectura-ia/">
+
+
+
+<link rel="alternate" hreflang="x-default" href="https://vsr.lat/arquitectura-ia/">
+
+
+
+
+
+
+
+
+
+
+
+
+<meta property="og:title" content="Arquitectura para IA y AI SRE">
+<meta property="og:description" content="Arquitectura de referencia con API Gateway, AI Gateway y MCP Gateway bajo una capa AI SRE transversal.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://vsr.lat/arquitectura-ia/">
+    
+      
+        <meta property="og:image" content="https://vsr.lat/images/logo.svg">
+    
+    
+      
+        
+      
+        <meta property="og:image" content="https://vsr.lat/images/site-feature-image_hu_e46422c5f4f06e8f.png">
+    
+  <meta property="article:section" content="">
+  
+  
+    <meta property="article:modified_time" content="2026-12-09T17:59:47-04:00">
+  
+  <meta property="og:site_name" content="Victor S. Recio">
+
+
+
+
+
+
+
+
+
+
+
+    
+      
+      <meta name="twitter:card" content="summary_large_image">
+      <meta name="twitter:image" content="https://vsr.lat/images/logo.svg">
+    <meta name="twitter:title" content="Arquitectura para IA y AI SRE">
+<meta name="twitter:description" content="Arquitectura de referencia con API Gateway, AI Gateway y MCP Gateway bajo una capa AI SRE transversal.">
+
+
+
+
+
+
+  
+
+
+
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Arquitectura para IA y AI SRE",
+  "datePublished": "0001-01-01T00:00:00+00:00",
+  "dateModified": "2026-12-09T17:59:47-04:00",
+  "mainEntityOfPage": "https://vsr.lat/",
+  "publisher": {
+    "@type": "Organization",
+    
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://vsr.lat/images/logo.svg"
+    },
+    "name": "Victor S. Recio"
+  },
+  "wordcount" :  0 ,
+  "description": "Arquitectura de referencia con API Gateway, AI Gateway y MCP Gateway bajo una capa AI SRE transversal.",
+  "keywords":  null 
+}
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+    
+<link rel="icon" type="image/svg+xml" href="https://vsr.lat/favicon.svg">
+<link rel="icon" type="image/png" href="https://vsr.lat/favicon.png">
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/aos.css">
+    <link rel="stylesheet" href="/css/swiper-bundle.min.css">
+    <link rel="stylesheet" href="/css/all.min.css">
+    <link rel="stylesheet" href="/css/magnific-popup.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="d-flex flex-column min-vh-100"><style>
+   .logo-dark-theme { display: inline-block; }
+   .logo-light-theme { display: none; }
+   .lm .logo-dark-theme { display: none !important; }
+   .lm .logo-light-theme { display: inline-block !important; }
+</style>
+
+
+<nav id="nbar">
+   <div class="container">
+      <div class="d-flex align-items-center justify-content-between w-100">
+         
+         <a href="/" class="d-flex align-items-center gap-2" style="font-size:1.05rem;font-weight:700;letter-spacing:-0.02em;color:var(--tx)">
+            <img src="/images/logo-white.png" alt="Logo Víctor S. Recio" width="30" height="30" class="logo-dark-theme">
+            <img src="/images/logo-original.png" alt="Logo Víctor S. Recio" width="30" height="30" class="logo-light-theme" style="display:none;">
+            <span>Victor S. Recio</span>
+         </a>
+
+         
+         <div class="d-none d-lg-flex align-items-center gap-1 mx-auto">
+            <a href="/" class="nav-link">Inicio</a>
+            <a href="/writing/" class="nav-link">Artículos</a>
+            <a href="/cursos/" class="nav-link">Cursos</a>
+            <a href="/resources/" class="nav-link">Recursos</a>
+            <a href="/about/" class="nav-link">Sobre mí</a>
+            </div>
+
+         
+         <div class="d-flex align-items-center gap-2">
+            <button class="boc d-flex align-items-center justify-content-center" id="thbtn" style="width:36px;height:36px;padding:0;border-radius:6px" aria-label="Cambiar tema">
+               <i class="fa-solid fa-sun fa-sm" id="suni"></i>
+               <i class="fa-solid fa-moon fa-sm" id="mooni" style="display:none"></i>
+            </button>
+
+            <a href="https://www.skool.com/cloud-native-architecture-5401" target="_blank" rel="noopener noreferrer" class="boc px-3 py-2 d-none d-sm-flex align-items-center gap-2" style="font-size:0.85rem;">
+               <i class="fa-solid fa-users fa-sm"></i> Skool
+            </a>
+            <a href="mailto:hola@vsr.lat" class="bgrd btn px-3 py-2 d-none d-sm-flex align-items-center gap-2" style="font-size:0.85rem;">
+               <i class="fa-solid fa-envelope fa-sm"></i> Contacto
+            </a>
+
+            
+            <button class="boc d-lg-none px-2 py-2" id="mbtog" style="border-radius:6px" aria-label="Abrir menú">
+               <i class="fa-solid fa-bars" id="barIcon"></i>
+               <i class="fa-solid fa-xmark" id="xIcon" style="display:none"></i>
+            </button>
+         </div>
+      </div>
+   </div>
+</nav>
+
+
+<div id="mbmenu">
+   <a href="/" class="nav-link d-block py-3 border-bottom" style="border-color:var(--bd)!important">Inicio</a>
+   <a href="/writing/" class="nav-link d-block py-3 border-bottom" style="border-color:var(--bd)!important">Artículos</a>
+   <a href="/cursos/" class="nav-link d-block py-3 border-bottom" style="border-color:var(--bd)!important">Cursos</a>
+   <a href="/resources/" class="nav-link d-block py-3 border-bottom" style="border-color:var(--bd)!important">Recursos</a>
+   <a href="/about/" class="nav-link d-block py-3 border-bottom" style="border-color:var(--bd)!important">Sobre mí</a>
+   <div class="d-flex gap-2 mt-3">
+      <a href="https://www.skool.com/cloud-native-architecture-5401" target="_blank" rel="noopener noreferrer" class="boc flex-fill py-2 btn text-center d-flex align-items-center justify-content-center gap-2">
+         <i class="fa-solid fa-users fa-sm"></i> Skool
+      </a>
+      <a href="mailto:hola@vsr.lat" class="bgrd flex-fill py-2 btn d-flex align-items-center justify-content-center gap-2">
+         <i class="fa-solid fa-envelope fa-sm"></i> Contacto
+      </a>
+   </div>
+</div>
+<div id="content" class="flex-grow-1">
+
+
+<section style="padding-top:calc(var(--nav) + 56px);padding-bottom:72px;">
+  <div class="container ed-container">
+    <div class="mb-4">
+      <span class="slbl">Arquitectura de Referencia</span>
+      <h1 class="stitle mb-2" style="color:var(--tx);">API Gateway · AI Gateway · MCP Gateway</h1>
+      <p class="ssub mb-0">Control de tráfico, costos LLM y permisos de herramientas bajo una capa AI SRE transversal.</p>
+    </div>
+
+    <div class="mb-5">
+      <div class="ed-diagram-wrap">
+  <svg viewBox="0 0 860 420" width="100%" style="min-width:660px;display:block;margin:0 auto;" role="img" aria-label="Arquitectura de referencia con API Gateway, AI Gateway, MCP Gateway y capa AI SRE transversal">
+    <defs>
+      <marker id="arrow-w-neutral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--tx3)" />
+      </marker>
+      <marker id="arrow-w-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--g-blue-fg)" />
+      </marker>
+      <marker id="arrow-w-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--g-green-fg)" />
+      </marker>
+      <marker id="arrow-w-coral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--g-purple-fg)" />
+      </marker>
+    </defs>
+
+    
+    <rect x="260" y="10" width="340" height="46" rx="23" fill="var(--bg2)" stroke="var(--bd)" stroke-width="1.2" />
+    <text x="430" y="30" fill="var(--tx)" font-size="12" font-weight="600" text-anchor="middle" font-family="var(--font-display)">Clientes · Aplicaciones · Agentes</text>
+    <text x="430" y="45" fill="var(--tx3)" font-size="10" text-anchor="middle" font-family="var(--font-mono)">HTTPS / REST / SSE / Streamable HTTP</text>
+
+    <line x1="430" y1="56" x2="430" y2="82" stroke="var(--g-blue-fg)" stroke-width="1.4" marker-end="url(#arrow-w-blue)" />
+
+    
+    <rect x="180" y="86" width="500" height="60" rx="14" fill="var(--g-blue-bg)" stroke="var(--g-blue-bd)" stroke-width="1.3" />
+    <text x="202" y="110" fill="var(--g-blue-fg)" font-size="13" font-weight="700" font-family="var(--font-display)">API Gateway</text>
+    <text x="658" y="110" fill="var(--g-blue-fg)" font-size="10" font-weight="600" text-anchor="end" font-family="var(--font-mono)">EDGE / INGRESS</text>
+    <text x="202" y="130" fill="var(--tx2)" font-size="11" font-family="var(--font-sans)">Auth (OIDC / JWT) · mTLS · Rate Limiting · Enrutamiento</text>
+
+    
+    <path d="M 260 146 L 260 164 L 130 164 L 130 184" fill="none" stroke="var(--tx3)" stroke-width="1.2" marker-end="url(#arrow-w-neutral)" />
+    <line x1="430" y1="146" x2="430" y2="184" stroke="var(--g-green-fg)" stroke-width="1.4" marker-end="url(#arrow-w-green)" />
+    <path d="M 600 146 L 600 164 L 730 164 L 730 184" fill="none" stroke="var(--g-purple-fg)" stroke-width="1.4" marker-end="url(#arrow-w-coral)" />
+
+    
+    <rect x="20" y="188" width="220" height="114" rx="14" fill="var(--bg2)" stroke="var(--bd)" stroke-width="1.2" />
+    <text x="36" y="212" fill="var(--tx)" font-size="12.5" font-weight="700" font-family="var(--font-display)">Servicios Core</text>
+    <text x="36" y="228" fill="var(--tx3)" font-size="10" font-family="var(--font-mono)">Kubernetes / APIs</text>
+    <text x="36" y="250" fill="var(--tx2)" font-size="10.5" font-family="var(--font-sans)">• Microservicios de negocio</text>
+    <text x="36" y="268" fill="var(--tx2)" font-size="10.5" font-family="var(--font-sans)">• Bases de datos</text>
+    <text x="36" y="286" fill="var(--tx2)" font-size="10.5" font-family="var(--font-sans)">• Tráfico determinista</text>
+
+    
+    <rect x="265" y="188" width="330" height="114" rx="14" fill="var(--g-green-bg)" stroke="var(--g-green-bd)" stroke-width="1.3" />
+    <text x="283" y="212" fill="var(--g-green-fg)" font-size="12.5" font-weight="700" font-family="var(--font-display)">AI Gateway</text>
+    <text x="577" y="212" fill="var(--g-green-fg)" font-size="10" font-weight="600" text-anchor="end" font-family="var(--font-mono)">LLM PLANE</text>
+    <text x="283" y="233" fill="var(--tx2)" font-size="10.5" font-family="var(--font-sans)">• Ruteo y fallback entre proveedores</text>
+    <text x="283" y="250" fill="var(--tx2)" font-size="10.5" font-family="var(--font-sans)">• Límites por token y FinOps</text>
+    <text x="283" y="267" fill="var(--tx2)" font-size="10.5" font-family="var(--font-sans)">• Caché semántica y redacción PII</text>
+    <text x="283" y="288" fill="var(--g-green-fg)" font-size="10" font-weight="500" font-family="var(--font-mono)">→ OpenAI · Anthropic · Gemini · Azure AI · vLLM</text>
+
+    
+    <rect x="620" y="188" width="220" height="114" rx="14" fill="var(--g-purple-bg)" stroke="var(--g-purple-bd)" stroke-width="1.3" />
+    <text x="636" y="212" fill="var(--g-purple-fg)" font-size="12.5" font-weight="700" font-family="var(--font-display)">MCP Gateway</text>
+    <text x="824" y="212" fill="var(--g-purple-fg)" font-size="10" font-weight="600" text-anchor="end" font-family="var(--font-mono)">TOOLS</text>
+    <text x="636" y="233" fill="var(--tx2)" font-size="10.5" font-family="var(--font-sans)">• Registro de herramientas</text>
+    <text x="636" y="250" fill="var(--tx2)" font-size="10.5" font-family="var(--font-sans)">• OAuth y RBAC por tool</text>
+    <text x="636" y="267" fill="var(--tx2)" font-size="10.5" font-family="var(--font-sans)">• Auditoría y guardrails</text>
+    <text x="636" y="288" fill="var(--g-purple-fg)" font-size="10" font-weight="500" font-family="var(--font-mono)">→ GitHub · DBs · APIs internas</text>
+
+    
+    <line x1="130" y1="302" x2="130" y2="332" stroke="var(--bd2)" stroke-width="1.2" stroke-dasharray="3,3" />
+    <line x1="430" y1="302" x2="430" y2="332" stroke="var(--g-green-fg)" stroke-width="1.2" stroke-dasharray="3,3" />
+    <line x1="730" y1="302" x2="730" y2="332" stroke="var(--g-purple-fg)" stroke-width="1.2" stroke-dasharray="3,3" />
+
+    <rect x="20" y="334" width="820" height="72" rx="14" fill="var(--g-amber-bg)" stroke="var(--g-amber-bd)" stroke-width="1.3" />
+    <text x="38" y="357" fill="var(--g-amber-fg)" font-size="11" font-weight="700" font-family="var(--font-mono)">CAPA AI SRE TRANSVERSAL — OBSERVABILIDAD, GUARDRAILS Y FINOPS</text>
+    <text x="38" y="378" fill="var(--tx)" font-size="11.5" font-weight="500" font-family="var(--font-sans)">SLOs de IA: latencia al primer token (TTFT) · tokens/s · tasa de error · costo por request</text>
+    <text x="38" y="395" fill="var(--tx2)" font-size="10" font-family="var(--font-mono)">OpenTelemetry GenAI · Prometheus · Grafana · Alertas de Error Budget</text>
+  </svg>
+</div>
+
+    </div>
+
+    
+    <div class="row g-4 mb-5">
+      <div class="col-md-4 d-flex">
+        <div class="ed-card w-100">
+          <div class="font-mono mb-2" style="font-size:0.72rem;color:var(--tx3);">01 / EDGE &amp; INGRESS</div>
+          <h2 class="h5 fw-bold mb-2" style="color:var(--tx);">API Gateway</h2>
+          <p style="font-size:0.88rem;color:var(--tx2);line-height:1.6;" class="mb-0">
+            Puerta de entrada única para clientes y agentes. Resuelve TLS/mTLS, OIDC/JWT, rate limiting y enrutamiento hacia servicios core o hacia los planos de IA.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-4 d-flex">
+        <div class="ed-card w-100">
+          <div class="font-mono mb-2" style="font-size:0.72rem;color:var(--pur);">02 / LLM PLANE</div>
+          <h2 class="h5 fw-bold mb-2" style="color:var(--tx);">AI Gateway</h2>
+          <p style="font-size:0.88rem;color:var(--tx2);line-height:1.6;" class="mb-0">
+            Plano de control para modelos de lenguaje: ruteo y fallback entre proveedores, cuotas por token, caché semántica, redacción de PII y control FinOps.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-4 d-flex">
+        <div class="ed-card w-100">
+          <div class="font-mono mb-2" style="font-size:0.72rem;color:var(--pur);">03 / TOOLS &amp; AGENTS</div>
+          <h2 class="h5 fw-bold mb-2" style="color:var(--tx);">MCP Gateway</h2>
+          <p style="font-size:0.88rem;color:var(--tx2);line-height:1.6;" class="mb-0">
+            Registro unificado de servidores MCP con OAuth, permisos granulares por herramienta (RBAC), guardrails y auditoría de cada acción ejecutada por agentes.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="ed-card mb-4" style="background:var(--bg2);">
+      <span class="slbl mb-2">Capa AI SRE Transversal</span>
+      <h2 class="h5 fw-bold mb-2" style="color:var(--tx);">SLOs, guardrails y observabilidad para sistemas con IA</h2>
+      <p style="font-size:0.9rem;color:var(--tx2);line-height:1.65;" class="mb-3">
+        A diferencia de los servicios tradicionales, las cargas LLM requieren medir <strong>Time to First Token (TTFT)</strong>, <strong>tokens/segundo</strong>, tasa de error por proveedor y costo por petición mediante trazas <strong>OpenTelemetry GenAI</strong>, Prometheus y Grafana.
+      </p>
+      <div class="d-flex flex-wrap gap-2">
+        
+        <span class="ed-pill" style="background:var(--sf);">Kong</span>
+        
+        <span class="ed-pill" style="background:var(--sf);">Envoy AI Gateway</span>
+        
+        <span class="ed-pill" style="background:var(--sf);">LiteLLM</span>
+        
+        <span class="ed-pill" style="background:var(--sf);">Docker MCP Gateway</span>
+        
+        <span class="ed-pill" style="background:var(--sf);">OpenTelemetry GenAI</span>
+        
+        
+        <span class="ed-pill ed-pill-accent">OpenTelemetry</span>
+        
+        <span class="ed-pill ed-pill-accent">Prometheus</span>
+        
+        <span class="ed-pill ed-pill-accent">Grafana</span>
+        
+        <span class="ed-pill ed-pill-accent">Azure Monitor</span>
+        
+        <span class="ed-pill ed-pill-accent">Terraform</span>
+        
+      </div>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2">
+      <a href="/cursos/" class="bgrd btn px-4 py-2">Ver cursos y workshops</a>
+      <a href="mailto:hola@vsr.lat?subject=Consulta%20Arquitectura%20IA%20y%20AI%20SRE" class="boc btn px-4 py-2">Consultar sobre esta arquitectura</a>
+    </div>
+  </div>
+</section>
+
+    </div>
+<footer id="foot" style="border-top: 1px solid var(--bd); padding: 64px 0 36px; background: var(--bg);">
+   <div class="container">
+      <div class="row g-5">
+         
+         <div class="col-lg-4">
+            <a class="d-flex align-items-center gap-2 mb-3" href="/" style="font-size: 1.1rem; font-weight: 700; color: var(--tx);">
+               <img src="/images/logo-white.png" alt="Logo" width="28" height="28" class="logo-dark-theme">
+               <img src="/images/logo-original.png" alt="Logo" width="28" height="28" class="logo-light-theme" style="display:none;">
+               <span>Víctor S. Recio</span>
+            </a>
+            <p style="font-size: .875rem; color: var(--tx2); line-height: 1.65; max-width: 340px; margin-bottom: 20px;">
+               Senior AI SRE y Cloud Architect. Plataformas en Azure y Kubernetes, observabilidad AI SRE y arquitecturas para IA.
+            </p>
+            <div class="d-flex gap-2">
+               <a href="https://github.com/vsrecio" target="_blank" rel="noopener noreferrer" aria-label="GitHub" style="width: 34px; height: 34px; border-radius: 6px; border: 1px solid var(--bd); background: var(--sf); display: flex; align-items: center; justify-content: center; color: var(--tx2);"><i class="fa-brands fa-github"></i></a>
+               <a href="https://www.linkedin.com/in/vsrecio/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" style="width: 34px; height: 34px; border-radius: 6px; border: 1px solid var(--bd); background: var(--sf); display: flex; align-items: center; justify-content: center; color: var(--tx2);"><i class="fa-brands fa-linkedin-in"></i></a>
+               <a href="https://www.docker.com/contributors/victor-s-recio/" target="_blank" rel="noopener noreferrer" aria-label="Docker" style="width: 34px; height: 34px; border-radius: 6px; border: 1px solid var(--bd); background: var(--sf); display: flex; align-items: center; justify-content: center; color: var(--tx2);"><i class="fa-brands fa-docker"></i></a>
+            </div>
+         </div>
+
+         
+         <div class="col-6 col-md-3 col-lg-2 fcol" style="display:flex; flex-direction:column; gap:10px;">
+            <h5 style="font-family: var(--font-mono); font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--tx3); margin-bottom: 8px;">Áreas</h5>
+            <a href="/#areas" style="font-size: .85rem; color: var(--tx2);">Cloud y Kubernetes</a>
+            <a href="/#sre" style="font-size: .85rem; color: var(--tx2);">AI SRE y Confiabilidad</a>
+            <a href="/#ai-architecture" style="font-size: .85rem; color: var(--tx2);">Arquitectura para IA</a>
+            <a href="/#ai-architecture" style="font-size: .85rem; color: var(--tx2);">API · AI · MCP Gateway</a>
+         </div>
+
+         
+         <div class="col-6 col-md-3 col-lg-2 fcol" style="display:flex; flex-direction:column; gap:10px;">
+            <h5 style="font-family: var(--font-mono); font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--tx3); margin-bottom: 8px;">Contenido</h5>
+            <a href="/writing/" style="font-size: .85rem; color: var(--tx2);">Artículos Técnicos</a>
+            <a href="/cursos/" style="font-size: .85rem; color: var(--tx2);">Cursos y Talleres</a>
+            <a href="/resources/" style="font-size: .85rem; color: var(--tx2);">E-books y Slides</a>
+            <a href="/#conferencias" style="font-size: .85rem; color: var(--tx2);">Conferencias</a>
+         </div>
+
+         
+         <div class="col-6 col-md-3 col-lg-2 fcol" style="display:flex; flex-direction:column; gap:10px;">
+            <h5 style="font-family: var(--font-mono); font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--tx3); margin-bottom: 8px;">Credenciales</h5>
+            <a href="https://www.cncf.io/training/kubestronaut/?_sft_lf-country=do&p=victor-s-recio&_sf_s=victor+s+recio" target="_blank" rel="noopener noreferrer" style="font-size: .85rem; color: var(--tx2);">CNCF Kubestronaut</a>
+            <a href="https://www.docker.com/contributors/victor-s-recio/" target="_blank" rel="noopener noreferrer" style="font-size: .85rem; color: var(--tx2);">Docker Captain</a>
+            <a href="https://www.linkedin.com/in/vsrecio/" target="_blank" rel="noopener noreferrer" style="font-size: .85rem; color: var(--tx2);">LinkedIn</a>
+            <a href="mailto:hola@vsr.lat" style="font-size: .85rem; color: var(--tx2);">hola@vsr.lat</a>
+         </div>
+
+         
+         <div class="col-6 col-md-3 col-lg-2 fcol" style="display:flex; flex-direction:column; gap:10px;">
+            <h5 style="font-family: var(--font-mono); font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--tx3); margin-bottom: 8px;">Legal</h5>
+            <a href="/privacy-policy/" style="font-size: .85rem; color: var(--tx2);">Privacidad</a>
+            <a href="/code-of-conduct/" style="font-size: .85rem; color: var(--tx2);">Código de Conducta</a>
+            <a href="https://github.com/vsrecio/vsrsite.github.io/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" style="font-size: .85rem; color: var(--tx2);">Licencia MIT</a>
+         </div>
+      </div>
+
+      <hr style="border-top: 1px solid var(--bd); opacity: 1; margin: 40px 0 24px;">
+
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+         <p style="font-size:.8rem; color:var(--tx3); margin:0;">
+            &copy; 2026 Víctor S. Recio · Santo Domingo, RD · <a href="mailto:hola@vsr.lat" style="color:var(--tx2)">hola@vsr.lat</a>
+         </p>
+         <span class="font-mono" style="font-size: .72rem; color: var(--tx3);">vsr.lat</span>
+      </div>
+   </div>
+</footer>
+
+    <script src="/js/jquery-3.7.1.min.js"></script>
+    <script src="/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/aos.js"></script>
+    <script src="/js/chart.umd.min.js"></script>
+    <script src="/js/jquery.magnific-popup.min.js"></script>
+    
+    
+    <script src="/js/sre-dashboard.js"></script>
+    
+    <script>
+      
+      AOS.init({
+        duration: 800,
+        once: true
+      });
+    </script>
+</body>
+</html>

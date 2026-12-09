@@ -4,7 +4,7 @@
    ========================================================================== */
 
 /* STATE Variables */
-let isDark = true;
+let isDark = false;
 let currentUser = null;
 let chatHistory = [];
 let ovChartInst = null;
