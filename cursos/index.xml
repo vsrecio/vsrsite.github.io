@@ -1,1 +1,33 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Workshops y Cursos on Victor S. Recio</title><link>https://vsr.lat/cursos/</link><description>Recent content in Workshops y Cursos on Victor S. Recio</description><generator>Hugo</generator><language>en</language><copyright>Open-source &lt;a class="text-muted text-decoration-none" href="https://github.com/filipecarneiro/hugo-bootstrap-theme/blob/main/LICENSE"&gt;MIT&lt;/a&gt; Licensed.</copyright><atom:link href="https://vsr.lat/cursos/index.xml" rel="self" type="application/rss+xml"/><item><title>Kubernetes Cloud Native</title><link>https://vsr.lat/cursos/kubernetes/</link><pubDate>Mon, 09 Jun 2025 14:15:00 -0400</pubDate><guid>https://vsr.lat/cursos/kubernetes/</guid><description>Bienvenido al curso &lt;strong&gt;Kubernetes Total&lt;/strong&gt;, el programa definitivo que te convertirá en un experto en orquestación de contenedores y el ecosistema Cloud Native. Este no es solo un curso; es una inmersión profunda en la tecnología que impulsa la nube moderna.</description></item><item><title>Cloud Architecture</title><link>https://vsr.lat/cursos/cloud-architect/</link><pubDate>Mon, 09 Jun 2025 12:12:20 -0400</pubDate><guid>https://vsr.lat/cursos/cloud-architect/</guid><description>Bienvenido al curso definitivo de &lt;strong&gt;Arquitectura de Nube Multi-Cloud&lt;/strong&gt;. En esta formación intensiva y práctica, dominarás los principios, patrones y herramientas para diseñar, implementar y gestionar soluciones robustas en entornos de &lt;strong&gt;AWS, Azure y GCP&lt;/strong&gt;.</description></item></channel></rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Workshops y Cursos on Victor S. Recio</title>
+    <link>https://vsr.lat/cursos/</link>
+    <description>Recent content in Workshops y Cursos on Victor S. Recio</description>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <copyright>Open-source &lt;a class=&#34;text-muted text-decoration-none&#34; href=&#34;https://github.com/filipecarneiro/hugo-bootstrap-theme/blob/main/LICENSE&#34;&gt;MIT&lt;/a&gt; Licensed.</copyright>
+    <atom:link href="https://vsr.lat/cursos/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Docker para IA: Modelos, Agentes y Sandboxes</title>
+      <link>https://vsr.lat/cursos/docker-ai/</link>
+      <pubDate>Wed, 09 Dec 2026 18:10:00 -0400</pubDate>
+      <guid>https://vsr.lat/cursos/docker-ai/</guid>
+      <description>Programa práctico para diseñar, ejecutar, asegurar y distribuir aplicaciones y agentes de IA utilizando el ecosistema moderno de &lt;strong&gt;Docker&lt;/strong&gt;: &lt;strong&gt;Docker Model Runner&lt;/strong&gt;, &lt;strong&gt;Docker MCP Catalog &amp;amp; Gateway&lt;/strong&gt;, &lt;strong&gt;Docker Agent (&lt;code&gt;cagent&lt;/code&gt;)&lt;/strong&gt; y &lt;strong&gt;Docker Sandboxes (&lt;code&gt;sbx&lt;/code&gt;)&lt;/strong&gt;.</description>
+    </item>
+    <item>
+      <title>Kubernetes Cloud Native</title>
+      <link>https://vsr.lat/cursos/kubernetes/</link>
+      <pubDate>Mon, 09 Jun 2025 14:15:00 -0400</pubDate>
+      <guid>https://vsr.lat/cursos/kubernetes/</guid>
+      <description>Bienvenido al curso &lt;strong&gt;Kubernetes Total&lt;/strong&gt;, el programa definitivo que te convertirá en un experto en orquestación de contenedores y el ecosistema Cloud Native. Este no es solo un curso; es una inmersión profunda en la tecnología que impulsa la nube moderna.</description>
+    </item>
+    <item>
+      <title>Cloud Architecture</title>
+      <link>https://vsr.lat/cursos/cloud-architect/</link>
+      <pubDate>Mon, 09 Jun 2025 12:12:20 -0400</pubDate>
+      <guid>https://vsr.lat/cursos/cloud-architect/</guid>
+      <description>Bienvenido al curso definitivo de &lt;strong&gt;Arquitectura de Nube Multi-Cloud&lt;/strong&gt;. En esta formación intensiva y práctica, dominarás los principios, patrones y herramientas para diseñar, implementar y gestionar soluciones robustas en entornos de &lt;strong&gt;AWS, Azure y GCP&lt;/strong&gt;.</description>
+    </item>
+  </channel>
+</rss>

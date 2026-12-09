@@ -1,175 +1,1901 @@
-<!doctype html><html lang=en id=htmlRoot><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Kubernetes Cloud Native</title><meta name=description content="Bienvenido al curso Kubernetes Total, el programa definitivo que te convertirá en un experto en orquestación de contenedores y el ecosistema Cloud Native. Este no es solo un curso; es una inmersión profunda en la tecnología que impulsa la nube moderna."><link rel=canonical href=https://vsr.lat/cursos/kubernetes/><link rel=alternate hreflang=en href=https://vsr.lat/cursos/kubernetes/><link rel=alternate hreflang=x-default href=https://vsr.lat/cursos/kubernetes/><meta property="og:title" content="Kubernetes Cloud Native"><meta property="og:description" content="Bienvenido al curso Kubernetes Total, el programa definitivo que te convertirá en un experto en orquestación de contenedores y el ecosistema Cloud Native. Este no es solo un curso; es una inmersión profunda en la tecnología que impulsa la nube moderna."><meta property="og:type" content="article"><meta property="og:url" content="https://vsr.lat/cursos/kubernetes/"><meta property="og:image" content="https://vsr.lat/images/logo.svg"><meta property="og:image" content="https://vsr.lat/images/site-feature-image_hu_e46422c5f4f06e8f.png"><meta property="article:section" content="cursos"><meta property="article:published_time" content="2025-06-09T14:15:00-04:00"><meta property="article:modified_time" content="2026-05-24T22:46:19-04:00"><meta property="og:site_name" content="Victor S. Recio"><meta name=twitter:card content="summary_large_image"><meta name=twitter:image content="https://vsr.lat/images/logo.svg"><meta name=twitter:title content="Kubernetes Cloud Native"><meta name=twitter:description content="Bienvenido al curso Kubernetes Total, el programa definitivo que te convertirá en un experto en orquestación de contenedores y el ecosistema Cloud Native. Este no es solo un curso; es una inmersión profunda en la tecnología que impulsa la nube moderna."><script type=application/ld+json>{"@context":"https://schema.org","@type":"Article","headline":"Kubernetes Cloud Native","datePublished":"2025-06-09T14:15:00-04:00","dateModified":"2026-05-24T22:46:19-04:00","mainEntityOfPage":"https://vsr.lat/","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://vsr.lat/images/logo.svg"},"name":"Victor S. Recio"},"wordcount":97,"description":"Bienvenido al curso Kubernetes Total, el programa definitivo que te convertirá en un experto en orquestación de contenedores y el ecosistema Cloud Native. Este no es solo un curso; es una inmersión profunda en la tecnología que impulsa la nube moderna.","keywords":null}</script><link rel=icon type=image/svg+xml href=https://vsr.lat/favicon.svg><link rel=icon type=image/png href=https://vsr.lat/favicon.png><link rel=preconnect href=https://fonts.googleapis.com><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel=stylesheet><link rel=stylesheet href=/css/bootstrap.min.css><link rel=stylesheet href=/css/aos.css><link rel=stylesheet href=/css/swiper-bundle.min.css><link rel=stylesheet href=/css/all.min.css><link rel=stylesheet href=/css/magnific-popup.css><link rel=stylesheet href=/css/style.css></head><body class="d-flex flex-column min-vh-100"><style>.logo-dark-theme{display:inline-block}.logo-light-theme{display:none}.lm .logo-dark-theme{display:none!important}.lm .logo-light-theme{display:inline-block!important}</style><nav id=nbar><div class=container><div class="d-flex align-items-center justify-content-between w-100"><a href=/ class="d-flex align-items-center gap-2" style=font-size:1.2rem;font-weight:700;color:var(--tx)><img src=/images/logo-white.png alt="Logo Víctor S. Recio" width=34 height=34 class=logo-dark-theme>
-<img src=/images/logo-original.png alt="Logo Víctor S. Recio" width=34 height=34 class=logo-light-theme style=display:none>
-<span>Victor S. Recio</span></a><div class="d-none d-lg-flex align-items-center gap-1 mx-auto"><a href=/ class=nav-link>Inicio</a>
-<a href=/writing/ class=nav-link>Artículos</a>
-<a href=/cursos/ class=nav-link>Cursos</a>
-<a href=/resources/ class=nav-link>Recursos</a>
-<a href=/#conferencias class=nav-link>Conferencias</a></div><div class="d-flex align-items-center gap-2"><button class="boc d-flex align-items-center justify-content-center" id=thbtn style=width:38px;height:38px;padding:0;border-radius:12px aria-label="Toggle theme">
-<i class="fa-solid fa-sun" id=suni style=display:none></i>
-<i class="fa-solid fa-moon" id=mooni></i>
-</button>
-<a href=https://patreon.com/vsroot target=_blank rel="noopener noreferrer" class="boc px-3 py-2 d-none d-sm-flex align-items-center gap-1" style=text-decoration:none><i class="fa-brands fa-patreon fa-sm"></i> Patreon
-</a><button class="bgrd btn px-3 py-2 d-none d-sm-flex align-items-center gap-1" data-bs-toggle=offcanvas data-bs-target=#lofc onclick='swTab("signup")'>
-Invítame un Café <i class="fa-solid fa-mug-hot fa-sm"></i>
-</button>
-<button class="boc d-lg-none px-2 py-2" id=mbtog style=border-radius:10px>
-<i class="fa-solid fa-bars" id=barIcon></i>
-<i class="fa-solid fa-xmark" id=xIcon style=display:none></i></button></div></div></div></nav><div id=mbmenu><a href=/ class="nav-link d-block py-3 border-bottom" style=border-color:var(--bd)!important>Inicio</a>
-<a href=/writing/ class="nav-link d-block py-3 border-bottom" style=border-color:var(--bd)!important>Artículos</a>
-<a href=/cursos/ class="nav-link d-block py-3 border-bottom" style=border-color:var(--bd)!important>Cursos</a>
-<a href=/resources/ class="nav-link d-block py-3 border-bottom" style=border-color:var(--bd)!important>Recursos</a>
-<a href=/#conferencias class="nav-link d-block py-3 border-bottom" style=border-color:var(--bd)!important>Conferencias</a><div class="d-flex gap-2 mt-3"><a href=https://patreon.com/vsroot target=_blank rel="noopener noreferrer" class="boc flex-fill py-2 btn text-center d-flex align-items-center justify-content-center gap-1" style=text-decoration:none><i class="fa-brands fa-patreon fa-sm"></i> Patreon
-</a><button class="bgrd flex-fill py-2 btn d-flex align-items-center justify-content-center gap-1" data-bs-toggle=offcanvas data-bs-target=#lofc onclick='swTab("signup")'>
-Invítame un Café <i class="fa-solid fa-mug-hot fa-sm"></i></button></div></div><div id=content class=flex-grow-1><div class="container mt-5"><div class=row><div class=col-lg-8><article><figure class=mb-4><img class="img-fluid rounded" src=/images/kubernetes.png alt="Imagen del curso Kubernetes Cloud Native"></figure><div class="card border"><div class="card-header border-bottom"><h3 class=mb-0>Kubernetes Cloud Native</h3></div><div class=card-body><p>Bienvenido al curso <strong>Kubernetes Total</strong>, el programa definitivo que te convertirá en un experto en orquestación de contenedores y el ecosistema Cloud Native. Este no es solo un curso; es una inmersión profunda en la tecnología que impulsa la nube moderna.</p><p>Partiendo de los fundamentos de Docker, construiremos un conocimiento sólido de la arquitectura de Kubernetes. Avanzaremos a través de la gestión de aplicaciones, redes y almacenamiento, enfocándonos en <strong>soluciones open source robustas y listas para producción</strong>. Te sumergirás en el mundo de la seguridad, aprendiendo a blindar tus clústeres con herramientas como <strong>Kyverno, Falco y cert-manager</strong>.</p></div></div></article><div class="tab-content pt-4" id=course-pills-tabContent><div class="tab-pane fade active show" id=course-pills-2 role=tabpanel aria-labelledby=course-pills-tab-2><div class="accordion accordion-icon accordion-bg-light" id=accordionTemario><div class="accordion-item mb-3"><h6 class="accordion-header font-base" id=heading-0><button class="accordion-button fw-bold rounded d-sm-flex d-inline-block collapsed" type=button data-bs-toggle=collapse data-bs-target=#collapse-0 aria-expanded=false aria-controls=collapse-0>
-🔹 Módulo 1: Fundamentos de Contenedores y Orquestación</button></h6><div id=collapse-0 class="accordion-collapse collapse" aria-labelledby=heading-0 data-bs-parent=#accordionTemario><div class="accordion-body mt-3"><ul class=list-unstyled><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>El problema: ¿Por qué necesitamos contenedores?</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Introducción a Docker: Imágenes, Contenedores y Dockerfiles</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Docker Networking y Almacenamiento Básico</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>El siguiente nivel: ¿Por qué necesitamos un orquestador?</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Historia y filosofía de Kubernetes (K8s)</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Slides</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>PDF</span></li><hr></ul></div></div></div><div class="accordion-item mb-3"><h6 class="accordion-header font-base" id=heading-1><button class="accordion-button fw-bold rounded d-sm-flex d-inline-block collapsed" type=button data-bs-toggle=collapse data-bs-target=#collapse-1 aria-expanded=false aria-controls=collapse-1>
-🔹 Módulo 2: Arquitectura y Componentes de Kubernetes</button></h6><div id=collapse-1 class="accordion-collapse collapse" aria-labelledby=heading-1 data-bs-parent=#accordionTemario><div class="accordion-body mt-3"><ul class=list-unstyled><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Visión general: El Control Plane y los Nodos Worker</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Componentes del Control Plane: API Server, etcd, Scheduler, Controller Manager</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Componentes del Nodo: Kubelet, Kube-Proxy, Container Runtime (CRI)</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>El flujo de una petición: de `kubectl` a un Pod corriendo</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Slides</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>PDF</span></li><hr></ul></div></div></div><div class="accordion-item mb-3"><h6 class="accordion-header font-base" id=heading-2><button class="accordion-button fw-bold rounded d-sm-flex d-inline-block collapsed" type=button data-bs-toggle=collapse data-bs-target=#collapse-2 aria-expanded=false aria-controls=collapse-2>
-🔹 Módulo 3: Primeros Pasos Prácticos con Kubernetes</button></h6><div id=collapse-2 class="accordion-collapse collapse" aria-labelledby=heading-2 data-bs-parent=#accordionTemario><div class="accordion-body mt-3"><ul class=list-unstyled><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Instalando `kubectl`: tu navaja suiza para K8s</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Creando un clúster local con `kind`</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>El modelo declarativo: Introducción a los manifiestos YAML</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Comandos esenciales: `get`, `describe`, `apply`, `delete`, `logs`, `exec`</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Namespaces para aislamiento lógico</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Slides</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>PDF</span></li><hr></ul></div></div></div><div class="accordion-item mb-3"><h6 class="accordion-header font-base" id=heading-3><button class="accordion-button fw-bold rounded d-sm-flex d-inline-block collapsed" type=button data-bs-toggle=collapse data-bs-target=#collapse-3 aria-expanded=false aria-controls=collapse-3>
-🔹 Módulo 4: Gestión de Cargas de Trabajo (Workloads)</button></h6><div id=collapse-3 class="accordion-collapse collapse" aria-labelledby=heading-3 data-bs-parent=#accordionTemario><div class="accordion-body mt-3"><ul class=list-unstyled><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Pods: La unidad atómica de K8s</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>ReplicaSets: Asegurando el número de réplicas</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Deployments: Despliegues y actualizaciones sin caídas (Rolling Updates)</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Estrategias de despliegue: Recreate, Blue/Green, Canary</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>StatefulSets: Para aplicaciones con estado (bases de datos, colas)</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>DaemonSets: Desplegando agentes en cada nodo</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Jobs y CronJobs: Para tareas batch y programadas</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Slides</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>PDF</span></li><hr></ul></div></div></div><div class="accordion-item mb-3"><h6 class="accordion-header font-base" id=heading-4><button class="accordion-button fw-bold rounded d-sm-flex d-inline-block collapsed" type=button data-bs-toggle=collapse data-bs-target=#collapse-4 aria-expanded=false aria-controls=collapse-4>
-🔹 Módulo 5: Configuración y Secretos</button></h6><div id=collapse-4 class="accordion-collapse collapse" aria-labelledby=heading-4 data-bs-parent=#accordionTemario><div class="accordion-body mt-3"><ul class=list-unstyled><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>ConfigMaps: Separando la configuración del código</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Secrets: Manejo de información sensible</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Entendiendo la (in)seguridad de los Secrets nativos</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Inyectando ConfigMaps y Secrets en Pods (variables de entorno y volúmenes)</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Slides</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>PDF</span></li><hr></ul></div></div></div><div class="accordion-item mb-3"><h6 class="accordion-header font-base" id=heading-5><button class="accordion-button fw-bold rounded d-sm-flex d-inline-block collapsed" type=button data-bs-toggle=collapse data-bs-target=#collapse-5 aria-expanded=false aria-controls=collapse-5>
-🔹 Módulo 6: Redes (Networking) en Kubernetes</button></h6><div id=collapse-5 class="accordion-collapse collapse" aria-labelledby=heading-5 data-bs-parent=#accordionTemario><div class="accordion-body mt-3"><ul class=list-unstyled><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Modelo de red de K8s: IP-por-Pod</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Services: Abstracción para comunicación entre Pods (ClusterIP, NodePort)</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>LoadBalancers: Exponiendo servicios al exterior</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Ingress y los Ingress Controllers (NGINX, Traefik)</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Network Policies: Firewall para Pods</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Introducción a CNI (Container Network Interface): Calico y Flannel</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>DNS y Service Discovery dentro del clúster</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Slides</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>PDF</span></li><hr></ul></div></div></div><div class="accordion-item mb-3"><h6 class="accordion-header font-base" id=heading-6><button class="accordion-button fw-bold rounded d-sm-flex d-inline-block collapsed" type=button data-bs-toggle=collapse data-bs-target=#collapse-6 aria-expanded=false aria-controls=collapse-6>
-🔹 Módulo 7: Almacenamiento Persistente con Open Source</button></h6><div id=collapse-6 class="accordion-collapse collapse" aria-labelledby=heading-6 data-bs-parent=#accordionTemario><div class="accordion-body mt-3"><ul class=list-unstyled><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>El problema del almacenamiento efímero</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>PersistentVolumes (PVs) y PersistentVolumeClaims (PVCs)</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>StorageClasses y provisionamiento dinámico</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Drivers CSI (Container Storage Interface)</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Solución Open Source 1: **Longhorn** para almacenamiento distribuido simple</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Solución Open Source 2: **Ceph con Rook** para almacenamiento de nivel producción</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Backup y Restore de volúmenes persistentes</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Slides</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>PDF</span></li><hr></ul></div></div></div><div class="accordion-item mb-3"><h6 class="accordion-header font-base" id=heading-7><button class="accordion-button fw-bold rounded d-sm-flex d-inline-block collapsed" type=button data-bs-toggle=collapse data-bs-target=#collapse-7 aria-expanded=false aria-controls=collapse-7>
-🔹 Módulo 8: Permisos y Control de Acceso con RBAC</button></h6><div id=collapse-7 class="accordion-collapse collapse" aria-labelledby=heading-7 data-bs-parent=#accordionTemario><div class="accordion-body mt-3"><ul class=list-unstyled><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Principios de autenticación y autorización en K8s</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Usuarios vs. ServiceAccounts</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Roles y ClusterRoles: Definiendo permisos</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>RoleBindings y ClusterRoleBindings: Asignando permisos</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Caso práctico: Crear un usuario de solo lectura para un namespace</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Caso práctico: Configurar un ServiceAccount con permisos limitados</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Slides</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>PDF</span></li><hr></ul></div></div></div><div class="accordion-item mb-3"><h6 class="accordion-header font-base" id=heading-8><button class="accordion-button fw-bold rounded d-sm-flex d-inline-block collapsed" type=button data-bs-toggle=collapse data-bs-target=#collapse-8 aria-expanded=false aria-controls=collapse-8>
-🔹 Módulo 9: Seguridad de Clúster y Workloads</button></h6><div id=collapse-8 class="accordion-collapse collapse" aria-labelledby=heading-8 data-bs-parent=#accordionTemario><div class="accordion-body mt-3"><ul class=list-unstyled><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Las 4C de la seguridad Cloud Native: Cloud, Cluster, Container, Code</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Pod Security Standards (PSS) y Pod Security Admission (PSA)</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Security Contexts para Pods y Contenedores</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Análisis estático de manifiestos YAML con `kube-linter`</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Slides</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>PDF</span></li><hr></ul></div></div></div><div class="accordion-item mb-3"><h6 class="accordion-header font-base" id=heading-9><button class="accordion-button fw-bold rounded d-sm-flex d-inline-block collapsed" type=button data-bs-toggle=collapse data-bs-target=#collapse-9 aria-expanded=false aria-controls=collapse-9>
-🔹 Módulo 10: Seguridad Avanzada con Herramientas Open Source</button></h6><div id=collapse-9 class="accordion-collapse collapse" aria-labelledby=heading-9 data-bs-parent=#accordionTemario><div class="accordion-body mt-3"><ul class=list-unstyled><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Policy Enforcement con **Kyverno**: Mutating y Validating Webhooks</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Runtime Security con **Falco**: Detección de comportamiento anómalo</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Análisis de vulnerabilidades de imágenes con **Trivy**</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Gestión de certificados TLS con **cert-manager**</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Gestión de secretos segura con **HashiCorp Vault** y el inyector de Secrets</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Slides</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>PDF</span></li><hr></ul></div></div></div><div class="accordion-item mb-3"><h6 class="accordion-header font-base" id=heading-10><button class="accordion-button fw-bold rounded d-sm-flex d-inline-block collapsed" type=button data-bs-toggle=collapse data-bs-target=#collapse-10 aria-expanded=false aria-controls=collapse-10>
-🔹 Módulo 11: Observabilidad y Monitoreo</button></h6><div id=collapse-10 class="accordion-collapse collapse" aria-labelledby=heading-10 data-bs-parent=#accordionTemario><div class="accordion-body mt-3"><ul class=list-unstyled><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Métricas con **Prometheus**: Arquitectura y PromQL</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Visualización con **Grafana**: Creando dashboards para K8s</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Logging centralizado con el stack **Loki, Promtail y Grafana** (PLG)</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Trazabilidad distribuida con **Jaeger** y OpenTelemetry</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Alerting con Alertmanager</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Slides</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>PDF</span></li><hr></ul></div></div></div><div class="accordion-item mb-3"><h6 class="accordion-header font-base" id=heading-11><button class="accordion-button fw-bold rounded d-sm-flex d-inline-block collapsed" type=button data-bs-toggle=collapse data-bs-target=#collapse-11 aria-expanded=false aria-controls=collapse-11>
-🔹 Módulo 12: Gestión Avanzada y GitOps</button></h6><div id=collapse-11 class="accordion-collapse collapse" aria-labelledby=heading-11 data-bs-parent=#accordionTemario><div class="accordion-body mt-3"><ul class=list-unstyled><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Resource Requests y Limits: Gestión de recursos</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Probes: Liveness, Readiness y Startup</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Horizontal Pod Autoscaler (HPA)</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Cluster Autoscaler</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Filosofía GitOps: Git como única fuente de la verdad</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>CI/CD con **ArgoCD**: Despliegue continuo declarativo</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Backup y migración de clústeres con **Velero**</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Slides</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>PDF</span></li><hr></ul></div></div></div><div class="accordion-item mb-3"><h6 class="accordion-header font-base" id=heading-12><button class="accordion-button fw-bold rounded d-sm-flex d-inline-block collapsed" type=button data-bs-toggle=collapse data-bs-target=#collapse-12 aria-expanded=false aria-controls=collapse-12>
-🔹 Módulo 13: Extendiendo Kubernetes (Nivel Experto)</button></h6><div id=collapse-12 class="accordion-collapse collapse" aria-labelledby=heading-12 data-bs-parent=#accordionTemario><div class="accordion-body mt-3"><ul class=list-unstyled><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Custom Resource Definitions (CRDs): Definiendo tus propios recursos</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>El patrón Operator: Automatización de aplicaciones complejas</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Webhook Admission Controllers: Interceptando peticiones a la API</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Escribiendo plugins para `kubectl`</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Slides</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>PDF</span></li><hr></ul></div></div></div><div class="accordion-item mb-3"><h6 class="accordion-header font-base" id=heading-13><button class="accordion-button fw-bold rounded d-sm-flex d-inline-block collapsed" type=button data-bs-toggle=collapse data-bs-target=#collapse-13 aria-expanded=false aria-controls=collapse-13>
-🔹 Módulo 14: Desarrollo de Operadores con Golang</button></h6><div id=collapse-13 class="accordion-collapse collapse" aria-labelledby=heading-13 data-bs-parent=#accordionTemario><div class="accordion-body mt-3"><ul class=list-unstyled><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Introducción a **Go** para desarrolladores de Kubernetes</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>El ecosistema: **Kubebuilder** vs. Operator SDK</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Scaffolding de un nuevo proyecto con Kubebuilder</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Definiendo la API (CRD) con structs de Go</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Implementando el Controller y el **Reconcile Loop**</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Caso práctico: Crear un operador simple desde cero</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Testing, build y despliegue del operador en el clúster</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Slides</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>PDF</span></li><hr></ul></div></div></div><div class="accordion-item mb-3"><h6 class="accordion-header font-base" id=heading-14><button class="accordion-button fw-bold rounded d-sm-flex d-inline-block collapsed" type=button data-bs-toggle=collapse data-bs-target=#collapse-14 aria-expanded=false aria-controls=collapse-14>
-🔹 Módulo 15: Proyecto Final - Orquestación de Extremo a Extremo</button></h6><div id=collapse-14 class="accordion-collapse collapse" aria-labelledby=heading-14 data-bs-parent=#accordionTemario><div class="accordion-body mt-3"><ul class=list-unstyled><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Diseño de la arquitectura de una aplicación multi-servicio</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Despliegue de la aplicación usando GitOps con ArgoCD</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Implementación de almacenamiento persistente con Longhorn/Rook</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Aseguramiento del clúster con Kyverno y Falco</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Creación de un operador básico para gestionar un componente de la aplicación</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Configuración de monitoreo y alertas con Prometheus y Grafana</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Defensa del proyecto final</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>Slides</span></li><hr><li class="d-flex align-items-center mb-2"><i class="fas fa-video text-primary me-2"></i>
-<span>PDF</span></li><hr></ul></div></div></div></div></div></div></div><div class=col-lg-4><div class="card card-body shadow p-4 mb-4"><h4 class=mb-3>Este curso incluye</h4><ul class="list-group list-group-borderless"><li class="list-group-item d-flex justify-content-between align-items-center"><span class="h6 fw-light mb-0"><i class="fas fa-fw fa-user-tie text-primary"></i>Instructor</span>
-<span>Victor S. Recio</span></li><li class="list-group-item d-flex justify-content-between align-items-center"><span class="h6 fw-light mb-0"><i class="fas fa-fw fa-video text-primary"></i>Lectures</span>
-<span>15 Módulos (+100 Tópicos)</span></li><li class="list-group-item d-flex justify-content-between align-items-center"><span class="h6 fw-light mb-0"><i class="fas fa-fw fa-clock text-primary"></i>Duración</span>
-<span>80+ horas</span></li><li class="list-group-item d-flex justify-content-between align-items-center"><span class="h6 fw-light mb-0"><i class="fas fa-fw fa-flask text-primary"></i>Labs</span>
-<span>Sí, intensivos</span></li><li class="list-group-item d-flex justify-content-between align-items-center"><span class="h6 fw-light mb-0"><i class="fas fa-fw fa-signal text-primary"></i>Nivel</span>
-<span>Básico a Experto</span></li><li class="list-group-item d-flex justify-content-between align-items-center"><span class="h6 fw-light mb-0"><i class="fas fa-fw fa-globe text-primary"></i>Idioma</span>
-<span>Español</span></li><li class="list-group-item d-flex justify-content-between align-items-center"><span class="h6 fw-light mb-0"><i class="fas fa-fw fa-question-circle text-primary"></i>Quiz</span>
-<span>Sí, por módulo</span></li><li class="list-group-item d-flex justify-content-between align-items-center"><span class="h6 fw-light mb-0"><i class="fas fa-fw fa-medal text-primary"></i>Certificado</span>
-<span>Sí, de Experto en Kubernetes</span></li></ul><div class="text-center mt-4"><a href=mailto:starlyn.recio@gmail.com class="btn btn-primary btn-lg px-5"><i class="fas fa-envelope me-2"></i>Enviar un Correo</a><p class="text-muted mt-2 mb-0">¡Asegura tu cupo, son limitados!</p></div></div></div></div></div><br></div><footer id=foot style="border-top:1px solid var(--bd);padding:80px 0 40px;background:var(--bg)"><div class=container><div class="row g-5"><div class=col-lg-4><a class="d-flex align-items-center gap-2 mb-3" href=/ style=font-size:1.25rem;font-weight:700;color:var(--tx)><img src=/images/logo-white.png alt=Logo width=32 height=32 class=logo-dark-theme>
-<img src=/images/logo-original.png alt=Logo width=32 height=32 class=logo-light-theme style=display:none>
-<span>Víctor S. Recio</span></a><p style=font-size:.875rem;color:var(--tx2);line-height:1.65;max-width:320px;margin-bottom:24px>Diseño de sistemas de alta disponibilidad, gobernanza empresarial (TOGAF, BIAN) y compilación de arquitecturas como código (AaC) para equipos de ingeniería de élite.</p><div class="d-flex gap-2"><a href=https://github.com/vsrecio target=_blank rel="noopener noreferrer" class=sico style=width:36px;height:36px;border-radius:8px;background:var(--bg3);display:flex;align-items:center;justify-content:center;color:var(--tx2);transition:.3s onmouseover='this.style.background="var(--sf)",this.style.color="var(--pur)"' onmouseout='this.style.background="var(--bg3)",this.style.color="var(--tx2)"'><i class="fa-brands fa-github"></i></a>
-<a href=https://www.linkedin.com/in/vsrecio/ target=_blank rel="noopener noreferrer" class=sico style=width:36px;height:36px;border-radius:8px;background:var(--bg3);display:flex;align-items:center;justify-content:center;color:var(--tx2);transition:.3s onmouseover='this.style.background="var(--sf)",this.style.color="var(--pur)"' onmouseout='this.style.background="var(--bg3)",this.style.color="var(--tx2)"'><i class="fa-brands fa-linkedin-in"></i></a>
-<a href=https://www.docker.com/contributors/victor-s-recio/ target=_blank rel="noopener noreferrer" class=sico style=width:36px;height:36px;border-radius:8px;background:var(--bg3);display:flex;align-items:center;justify-content:center;color:var(--tx2);transition:.3s onmouseover='this.style.background="var(--sf)",this.style.color="var(--pur)"' onmouseout='this.style.background="var(--bg3)",this.style.color="var(--tx2)"'><i class="fa-brands fa-docker"></i></a></div></div><div class="col-6 col-md-3 col-lg-2 fcol" style=display:flex;flex-direction:column;gap:10px><h5 style=font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--tx3);margin-bottom:15px>Especialidades</h5><a href=/#architecture style=font-size:.85rem;color:var(--tx2);transition:.2s onmouseover='this.style.color="var(--pur)"' onmouseout='this.style.color="var(--tx2)"'>TOGAF & Gobernanza</a>
-<a href=/#architecture style=font-size:.85rem;color:var(--tx2);transition:.2s onmouseover='this.style.color="var(--pur)"' onmouseout='this.style.color="var(--tx2)"'>Diseño BIAN (Finanzas)</a>
-<a href=/#architecture style=font-size:.85rem;color:var(--tx2);transition:.2s onmouseover='this.style.color="var(--pur)"' onmouseout='this.style.color="var(--tx2)"'>Modelado C4 as Code</a>
-<a href=/#architecture style=font-size:.85rem;color:var(--tx2);transition:.2s onmouseover='this.style.color="var(--pur)"' onmouseout='this.style.color="var(--tx2)"'>Sistemas Alta Disponibilidad</a></div><div class="col-6 col-md-3 col-lg-2 fcol" style=display:flex;flex-direction:column;gap:10px><h5 style=font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--tx3);margin-bottom:15px>Recursos</h5><a href=/writing/ style=font-size:.85rem;color:var(--tx2);transition:.2s onmouseover='this.style.color="var(--pur)"' onmouseout='this.style.color="var(--tx2)"'>Artículos / Blog</a>
-<a href=/resources/ style=font-size:.85rem;color:var(--tx2);transition:.2s onmouseover='this.style.color="var(--pur)"' onmouseout='this.style.color="var(--tx2)"'>Cursos y Talleres</a>
-<a href=/#hero style=font-size:.85rem;color:var(--tx2);transition:.2s onmouseover='this.style.color="var(--pur)"' onmouseout='this.style.color="var(--tx2)"'>Arch Studio Portal</a>
-<a href=https://github.com/vsrecio target=_blank rel="noopener noreferrer" style=font-size:.85rem;color:var(--tx2);transition:.2s onmouseover='this.style.color="var(--pur)"' onmouseout='this.style.color="var(--tx2)"'>Código Libre</a></div><div class="col-6 col-md-3 col-lg-2 fcol" style=display:flex;flex-direction:column;gap:10px><h5 style=font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--tx3);margin-bottom:15px>Credenciales</h5><a href="https://www.cncf.io/training/kubestronaut/?_sft_lf-country=do&p=victor-s-recio&_sf_s=victor+s+recio" target=_blank rel="noopener noreferrer" style=font-size:.85rem;color:var(--tx2);transition:.2s onmouseover='this.style.color="var(--pur)"' onmouseout='this.style.color="var(--tx2)"'>CNCF Kubestronaut</a>
-<a href=https://www.docker.com/contributors/victor-s-recio/ target=_blank rel="noopener noreferrer" style=font-size:.85rem;color:var(--tx2);transition:.2s onmouseover='this.style.color="var(--pur)"' onmouseout='this.style.color="var(--tx2)"'>Docker Contributor</a>
-<a href=https://www.linkedin.com/in/vsrecio/ target=_blank rel="noopener noreferrer" style=font-size:.85rem;color:var(--tx2);transition:.2s onmouseover='this.style.color="var(--pur)"' onmouseout='this.style.color="var(--tx2)"'>LinkedIn Advisor</a>
-<a href=mailto:vsrecio@nixversity.com style=font-size:.85rem;color:var(--tx2);transition:.2s onmouseover='this.style.color="var(--pur)"' onmouseout='this.style.color="var(--tx2)"'>Contacto Directo</a></div><div class="col-6 col-md-3 col-lg-2 fcol" style=display:flex;flex-direction:column;gap:10px><h5 style=font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--tx3);margin-bottom:15px>Legal</h5><a href=/privacy-policy/ style=font-size:.85rem;color:var(--tx2);transition:.2s onmouseover='this.style.color="var(--pur)"' onmouseout='this.style.color="var(--tx2)"'>Privacidad</a>
-<a href=/code-of-conduct/ style=font-size:.85rem;color:var(--tx2);transition:.2s onmouseover='this.style.color="var(--pur)"' onmouseout='this.style.color="var(--tx2)"'>Código de Conducta</a>
-<a href=https://github.com/vsrecio/vsrsite.github.io/blob/main/LICENSE target=_blank rel="noopener noreferrer" style=font-size:.85rem;color:var(--tx2);transition:.2s onmouseover='this.style.color="var(--pur)"' onmouseout='this.style.color="var(--tx2)"'>Licencia MIT</a></div></div><hr style="border-top:1px solid var(--bd);opacity:.5;margin:50px 0 30px"><div class="d-flex align-items-center justify-content-between flex-wrap gap-3"><p style=font-size:.8rem;color:var(--tx3);margin:0>&copy; 2026 Víctor S. Recio &bull; Cloud Native & Enterprise Architecture. Todos los derechos reservados.</p><div class="d-flex align-items-center gap-1" style=font-size:.75rem;color:var(--tx3)><span>Diseño premium adaptado a sistemas AaC</span></div></div></div></footer><script src=/js/jquery-3.7.1.min.js></script><script src=/js/bootstrap.bundle.min.js></script><script src=/js/aos.js></script><script src=/js/chart.umd.min.js></script><script src=/js/jquery.magnific-popup.min.js></script><script src=/js/sre-dashboard.js></script><script>AOS.init({duration:800,once:!0})</script></body></html>
+<!doctype html>
+<html lang="en" id="htmlRoot" class="lm">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <title>Kubernetes Cloud Native</title>
+
+<meta name="description" content="Bienvenido al curso Kubernetes Total, el programa definitivo que te convertirá en un experto en orquestación de contenedores y el ecosistema Cloud Native. Este no es solo un curso; es una inmersión profunda en la tecnología que impulsa la nube moderna.">
+  
+
+
+<link rel="canonical" href="https://vsr.lat/cursos/kubernetes/">
+
+
+<link rel="alternate" hreflang="en" href="https://vsr.lat/cursos/kubernetes/">
+
+
+
+<link rel="alternate" hreflang="x-default" href="https://vsr.lat/cursos/kubernetes/">
+
+
+
+
+
+
+
+
+
+
+
+
+<meta property="og:title" content="Kubernetes Cloud Native">
+<meta property="og:description" content="Bienvenido al curso Kubernetes Total, el programa definitivo que te convertirá en un experto en orquestación de contenedores y el ecosistema Cloud Native. Este no es solo un curso; es una inmersión profunda en la tecnología que impulsa la nube moderna.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://vsr.lat/cursos/kubernetes/">
+    
+      
+        <meta property="og:image" content="https://vsr.lat/images/logo.svg">
+    
+    
+      
+        
+      
+        <meta property="og:image" content="https://vsr.lat/images/site-feature-image_hu_e46422c5f4f06e8f.png">
+    
+  <meta property="article:section" content="cursos">
+  
+    <meta property="article:published_time" content="2025-06-09T14:15:00-04:00">
+  
+  
+    <meta property="article:modified_time" content="2026-05-24T22:46:19-04:00">
+  
+  <meta property="og:site_name" content="Victor S. Recio">
+
+
+
+
+
+
+
+
+
+
+
+    
+      
+      <meta name="twitter:card" content="summary_large_image">
+      <meta name="twitter:image" content="https://vsr.lat/images/logo.svg">
+    <meta name="twitter:title" content="Kubernetes Cloud Native">
+<meta name="twitter:description" content="Bienvenido al curso Kubernetes Total, el programa definitivo que te convertirá en un experto en orquestación de contenedores y el ecosistema Cloud Native. Este no es solo un curso; es una inmersión profunda en la tecnología que impulsa la nube moderna.">
+
+
+
+
+
+
+  
+
+
+
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Kubernetes Cloud Native",
+  "datePublished": "2025-06-09T14:15:00-04:00",
+  "dateModified": "2026-05-24T22:46:19-04:00",
+  "mainEntityOfPage": "https://vsr.lat/",
+  "publisher": {
+    "@type": "Organization",
+    
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://vsr.lat/images/logo.svg"
+    },
+    "name": "Victor S. Recio"
+  },
+  "wordcount" :  97 ,
+  "description": "Bienvenido al curso Kubernetes Total, el programa definitivo que te convertirá en un experto en orquestación de contenedores y el ecosistema Cloud Native. Este no es solo un curso; es una inmersión profunda en la tecnología que impulsa la nube moderna.",
+  "keywords":  null 
+}
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+    
+<link rel="icon" type="image/svg+xml" href="https://vsr.lat/favicon.svg">
+<link rel="icon" type="image/png" href="https://vsr.lat/favicon.png">
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/aos.css">
+    <link rel="stylesheet" href="/css/swiper-bundle.min.css">
+    <link rel="stylesheet" href="/css/all.min.css">
+    <link rel="stylesheet" href="/css/magnific-popup.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="d-flex flex-column min-vh-100"><style>
+   .logo-dark-theme { display: inline-block; }
+   .logo-light-theme { display: none; }
+   .lm .logo-dark-theme { display: none !important; }
+   .lm .logo-light-theme { display: inline-block !important; }
+</style>
+
+
+<nav id="nbar">
+   <div class="container">
+      <div class="d-flex align-items-center justify-content-between w-100">
+         
+         <a href="/" class="d-flex align-items-center gap-2" style="font-size:1.05rem;font-weight:700;letter-spacing:-0.02em;color:var(--tx)">
+            <img src="/images/logo-white.png" alt="Logo Víctor S. Recio" width="30" height="30" class="logo-dark-theme">
+            <img src="/images/logo-original.png" alt="Logo Víctor S. Recio" width="30" height="30" class="logo-light-theme" style="display:none;">
+            <span>Victor S. Recio</span>
+         </a>
+
+         
+         <div class="d-none d-lg-flex align-items-center gap-1 mx-auto">
+            <a href="/" class="nav-link">Inicio</a>
+            <a href="/writing/" class="nav-link">Artículos</a>
+            <a href="/cursos/" class="nav-link">Cursos</a>
+            <a href="/resources/" class="nav-link">Recursos</a>
+            <a href="/about/" class="nav-link">Sobre mí</a>
+            </div>
+
+         
+         <div class="d-flex align-items-center gap-2">
+            <button class="boc d-flex align-items-center justify-content-center" id="thbtn" style="width:36px;height:36px;padding:0;border-radius:6px" aria-label="Cambiar tema">
+               <i class="fa-solid fa-sun fa-sm" id="suni"></i>
+               <i class="fa-solid fa-moon fa-sm" id="mooni" style="display:none"></i>
+            </button>
+
+            <a href="https://www.skool.com/cloud-native-architecture-5401" target="_blank" rel="noopener noreferrer" class="boc px-3 py-2 d-none d-sm-flex align-items-center gap-2" style="font-size:0.85rem;">
+               <i class="fa-solid fa-users fa-sm"></i> Skool
+            </a>
+            <a href="mailto:hola@vsr.lat" class="bgrd btn px-3 py-2 d-none d-sm-flex align-items-center gap-2" style="font-size:0.85rem;">
+               <i class="fa-solid fa-envelope fa-sm"></i> Contacto
+            </a>
+
+            
+            <button class="boc d-lg-none px-2 py-2" id="mbtog" style="border-radius:6px" aria-label="Abrir menú">
+               <i class="fa-solid fa-bars" id="barIcon"></i>
+               <i class="fa-solid fa-xmark" id="xIcon" style="display:none"></i>
+            </button>
+         </div>
+      </div>
+   </div>
+</nav>
+
+
+<div id="mbmenu">
+   <a href="/" class="nav-link d-block py-3 border-bottom" style="border-color:var(--bd)!important">Inicio</a>
+   <a href="/writing/" class="nav-link d-block py-3 border-bottom" style="border-color:var(--bd)!important">Artículos</a>
+   <a href="/cursos/" class="nav-link d-block py-3 border-bottom" style="border-color:var(--bd)!important">Cursos</a>
+   <a href="/resources/" class="nav-link d-block py-3 border-bottom" style="border-color:var(--bd)!important">Recursos</a>
+   <a href="/about/" class="nav-link d-block py-3 border-bottom" style="border-color:var(--bd)!important">Sobre mí</a>
+   <div class="d-flex gap-2 mt-3">
+      <a href="https://www.skool.com/cloud-native-architecture-5401" target="_blank" rel="noopener noreferrer" class="boc flex-fill py-2 btn text-center d-flex align-items-center justify-content-center gap-2">
+         <i class="fa-solid fa-users fa-sm"></i> Skool
+      </a>
+      <a href="mailto:hola@vsr.lat" class="bgrd flex-fill py-2 btn d-flex align-items-center justify-content-center gap-2">
+         <i class="fa-solid fa-envelope fa-sm"></i> Contacto
+      </a>
+   </div>
+</div>
+<div id="content" class="flex-grow-1">
+
+<section class="ed-section" style="background: var(--bg); padding-top: 2.5rem;">
+  <div class="container ed-container">
+    
+    <nav aria-label="breadcrumb" class="mb-4">
+      <ol class="breadcrumb mb-0 font-mono" style="font-size: 0.78rem; color: var(--tx3);">
+        <li class="breadcrumb-item"><a href="/" style="color: var(--tx2); text-decoration: none;">Inicio</a></li>
+        <li class="breadcrumb-item"><a href="/cursos/" style="color: var(--tx2); text-decoration: none;">Cursos</a></li>
+        <li class="breadcrumb-item active" aria-current="page" style="color: var(--tx3);">Kubernetes Cloud Native</li>
+      </ol>
+    </nav>
+
+    
+    <div class="mb-4 pb-4" style="border-bottom: 1px solid var(--bd);">
+      <span class="slbl mb-3">Programa Técnico</span>
+      <h1 class="fw-bold mb-3" style="font-size: clamp(2rem, 4vw, 2.85rem); letter-spacing: -0.025em; line-height: 1.12; color: var(--tx);">
+        Kubernetes Cloud Native
+      </h1>
+      
+      <p class="mb-3" style="font-size: 1.05rem; line-height: 1.65; color: var(--tx2); max-width: 780px;">
+        Bienvenido al curso <strong>Kubernetes Total</strong>, el programa definitivo que te convertirá en un experto en orquestación de contenedores y el ecosistema Cloud Native. Este no es solo un curso; es una inmersión profunda en la tecnología que impulsa la nube moderna.
+      </p>
+      
+      <div class="d-flex flex-wrap gap-2">
+        <span class="ed-pill"><i class="fa-solid fa-layer-group me-1" style="color:var(--g-blue-fg);"></i> 15 Módulos (&#43;100 Tópicos)</span>
+        <span class="ed-pill"><i class="fa-regular fa-clock me-1" style="color:var(--g-green-fg);"></i> 80&#43; horas</span>
+        <span class="ed-pill"><i class="fa-solid fa-signal me-1" style="color:var(--g-purple-fg);"></i> Básico a Experto</span>
+        <span class="ed-pill"><i class="fa-solid fa-globe me-1" style="color:var(--g-amber-fg);"></i> Español</span>
+      </div>
+    </div>
+
+    <div class="row g-4 align-items-start">
+      
+      <div class="col-lg-8">
+        
+        <figure class="mb-4 overflow-hidden" style="border-radius: 16px; border: 1px solid var(--bd); background: var(--bg2);">
+          <img class="img-fluid w-100" src="/images/kubernetes.png" alt="Imagen del curso Kubernetes Cloud Native" style="max-height: 380px; object-fit: cover;">
+        </figure>
+        
+
+        
+        <div class="ed-card mb-4">
+          <span class="slbl mb-2">Visión General</span>
+          <h2 class="h5 fw-bold mb-3" style="color: var(--tx);">Acerca de este programa</h2>
+          <div style="font-size: 0.95rem; line-height: 1.75; color: var(--tx2);">
+            <p>Bienvenido al curso <strong>Kubernetes Total</strong>, el programa definitivo que te convertirá en un experto en orquestación de contenedores y el ecosistema Cloud Native. Este no es solo un curso; es una inmersión profunda en la tecnología que impulsa la nube moderna.</p>
+<p>Partiendo de los fundamentos de Docker, construiremos un conocimiento sólido de la arquitectura de Kubernetes. Avanzaremos a través de la gestión de aplicaciones, redes y almacenamiento, enfocándonos en <strong>soluciones open source robustas y listas para producción</strong>. Te sumergirás en el mundo de la seguridad, aprendiendo a blindar tus clústeres con herramientas como <strong>Kyverno, Falco y cert-manager</strong>.</p>
+
+          </div>
+        </div>
+
+        
+        
+        <div class="mt-4">
+          <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+            <div>
+              <span class="slbl mb-1">Currículo</span>
+              <h2 class="h4 fw-bold mb-0" style="color: var(--tx);">Temario completo (15 módulos)</h2>
+            </div>
+            <button type="button" id="toggleAllModules" class="boc btn btn-sm px-3 py-1 font-mono" style="font-size: 0.76rem;">
+              Expandir todos
+            </button>
+          </div>
+
+          <div class="accordion d-flex flex-column gap-2" id="accordionTemario">
+            
+            
+            
+            
+            
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+            <div class="bento-tile p-0 overflow-hidden" style="border-radius: 14px;">
+              <h3 class="accordion-header mb-0" id="heading-0">
+                <button class="accordion-button collapsed bg-transparent shadow-none px-4 py-3 d-flex align-items-center gap-3" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-0" aria-expanded="false" aria-controls="collapse-0" style="color: var(--tx);">
+                  <span class="font-mono fw-bold px-2 py-1 flex-shrink-0" style="font-size: 0.75rem; border-radius: 8px; background: var(--g-blue-bg); color: var(--g-blue-fg);">
+                    01
+                  </span>
+                  <span class="fw-bold flex-grow-1" style="font-size: 0.96rem; color: var(--tx);">
+                    Fundamentos de Contenedores y Orquestación
+                  </span>
+                  <span class="font-mono d-none d-sm-inline-block me-2" style="font-size: 0.72rem; color: var(--tx3);">
+                    5 temas
+                  </span>
+                </button>
+              </h3>
+
+              <div id="collapse-0" class="accordion-collapse collapse" aria-labelledby="heading-0">
+                <div class="px-4 pb-4 pt-2" style="border-top: 1px solid var(--bd);">
+                  
+                  <p class="mb-3" style="font-size: 0.86rem; color: var(--tx2); line-height: 1.55;">
+                    <strong style="color: var(--tx);">Objetivo:</strong> Proporcionar una comprensión clara de la evolución desde la virtualización tradicional a los contenedores, el problema que resuelven, y la necesidad de sistemas de orquestación como Kubernetes.
+                  </p>
+                  
+
+                  <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>El problema: ¿Por qué necesitamos contenedores?</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Introducción a Docker: Imágenes, Contenedores y Dockerfiles</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Docker Networking y Almacenamiento Básico</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>El siguiente nivel: ¿Por qué necesitamos un orquestador?</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Historia y filosofía de Kubernetes (K8s)</span>
+                    </li>
+                    
+                  </ul>
+
+                  
+                  <div class="d-flex flex-wrap gap-2 mt-3 pt-3" style="border-top: 1px dashed var(--bd);">
+                    <span class="ed-pill" style="font-size: 0.72rem;"><i class="fa-solid fa-display me-1" style="color:var(--g-purple-fg);"></i> Slides incluidos</span>
+                    <span class="ed-pill" style="font-size: 0.72rem;"><i class="fa-regular fa-file-pdf me-1" style="color:var(--g-amber-fg);"></i> Material PDF</span>
+                  </div>
+                  
+                </div>
+              </div>
+            </div>
+            
+            
+            
+            
+            
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+            <div class="bento-tile p-0 overflow-hidden" style="border-radius: 14px;">
+              <h3 class="accordion-header mb-0" id="heading-1">
+                <button class="accordion-button collapsed bg-transparent shadow-none px-4 py-3 d-flex align-items-center gap-3" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-1" aria-expanded="false" aria-controls="collapse-1" style="color: var(--tx);">
+                  <span class="font-mono fw-bold px-2 py-1 flex-shrink-0" style="font-size: 0.75rem; border-radius: 8px; background: var(--g-blue-bg); color: var(--g-blue-fg);">
+                    02
+                  </span>
+                  <span class="fw-bold flex-grow-1" style="font-size: 0.96rem; color: var(--tx);">
+                    Arquitectura y Componentes de Kubernetes
+                  </span>
+                  <span class="font-mono d-none d-sm-inline-block me-2" style="font-size: 0.72rem; color: var(--tx3);">
+                    4 temas
+                  </span>
+                </button>
+              </h3>
+
+              <div id="collapse-1" class="accordion-collapse collapse" aria-labelledby="heading-1">
+                <div class="px-4 pb-4 pt-2" style="border-top: 1px solid var(--bd);">
+                  
+
+                  <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Visión general: El Control Plane y los Nodos Worker</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Componentes del Control Plane: API Server, etcd, Scheduler, Controller Manager</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Componentes del Nodo: Kubelet, Kube-Proxy, Container Runtime (CRI)</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>El flujo de una petición: de <code>kubectl</code> a un Pod corriendo</span>
+                    </li>
+                    
+                  </ul>
+
+                  
+                  <div class="d-flex flex-wrap gap-2 mt-3 pt-3" style="border-top: 1px dashed var(--bd);">
+                    <span class="ed-pill" style="font-size: 0.72rem;"><i class="fa-solid fa-display me-1" style="color:var(--g-purple-fg);"></i> Slides incluidos</span>
+                    <span class="ed-pill" style="font-size: 0.72rem;"><i class="fa-regular fa-file-pdf me-1" style="color:var(--g-amber-fg);"></i> Material PDF</span>
+                  </div>
+                  
+                </div>
+              </div>
+            </div>
+            
+            
+            
+            
+            
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+            <div class="bento-tile p-0 overflow-hidden" style="border-radius: 14px;">
+              <h3 class="accordion-header mb-0" id="heading-2">
+                <button class="accordion-button collapsed bg-transparent shadow-none px-4 py-3 d-flex align-items-center gap-3" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-2" aria-expanded="false" aria-controls="collapse-2" style="color: var(--tx);">
+                  <span class="font-mono fw-bold px-2 py-1 flex-shrink-0" style="font-size: 0.75rem; border-radius: 8px; background: var(--g-blue-bg); color: var(--g-blue-fg);">
+                    03
+                  </span>
+                  <span class="fw-bold flex-grow-1" style="font-size: 0.96rem; color: var(--tx);">
+                    Primeros Pasos Prácticos con Kubernetes
+                  </span>
+                  <span class="font-mono d-none d-sm-inline-block me-2" style="font-size: 0.72rem; color: var(--tx3);">
+                    5 temas
+                  </span>
+                </button>
+              </h3>
+
+              <div id="collapse-2" class="accordion-collapse collapse" aria-labelledby="heading-2">
+                <div class="px-4 pb-4 pt-2" style="border-top: 1px solid var(--bd);">
+                  
+
+                  <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Instalando <code>kubectl</code>: tu navaja suiza para K8s</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Creando un clúster local con <code>kind</code></span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>El modelo declarativo: Introducción a los manifiestos YAML</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Comandos esenciales: <code>get</code>, <code>describe</code>, <code>apply</code>, <code>delete</code>, <code>logs</code>, <code>exec</code></span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Namespaces para aislamiento lógico</span>
+                    </li>
+                    
+                  </ul>
+
+                  
+                  <div class="d-flex flex-wrap gap-2 mt-3 pt-3" style="border-top: 1px dashed var(--bd);">
+                    <span class="ed-pill" style="font-size: 0.72rem;"><i class="fa-solid fa-display me-1" style="color:var(--g-purple-fg);"></i> Slides incluidos</span>
+                    <span class="ed-pill" style="font-size: 0.72rem;"><i class="fa-regular fa-file-pdf me-1" style="color:var(--g-amber-fg);"></i> Material PDF</span>
+                  </div>
+                  
+                </div>
+              </div>
+            </div>
+            
+            
+            
+            
+            
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+            <div class="bento-tile p-0 overflow-hidden" style="border-radius: 14px;">
+              <h3 class="accordion-header mb-0" id="heading-3">
+                <button class="accordion-button collapsed bg-transparent shadow-none px-4 py-3 d-flex align-items-center gap-3" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-3" aria-expanded="false" aria-controls="collapse-3" style="color: var(--tx);">
+                  <span class="font-mono fw-bold px-2 py-1 flex-shrink-0" style="font-size: 0.75rem; border-radius: 8px; background: var(--g-blue-bg); color: var(--g-blue-fg);">
+                    04
+                  </span>
+                  <span class="fw-bold flex-grow-1" style="font-size: 0.96rem; color: var(--tx);">
+                    Gestión de Cargas de Trabajo (Workloads)
+                  </span>
+                  <span class="font-mono d-none d-sm-inline-block me-2" style="font-size: 0.72rem; color: var(--tx3);">
+                    7 temas
+                  </span>
+                </button>
+              </h3>
+
+              <div id="collapse-3" class="accordion-collapse collapse" aria-labelledby="heading-3">
+                <div class="px-4 pb-4 pt-2" style="border-top: 1px solid var(--bd);">
+                  
+
+                  <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Pods: La unidad atómica de K8s</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>ReplicaSets: Asegurando el número de réplicas</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Deployments: Despliegues y actualizaciones sin caídas (Rolling Updates)</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Estrategias de despliegue: Recreate, Blue/Green, Canary</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>StatefulSets: Para aplicaciones con estado (bases de datos, colas)</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>DaemonSets: Desplegando agentes en cada nodo</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Jobs y CronJobs: Para tareas batch y programadas</span>
+                    </li>
+                    
+                  </ul>
+
+                  
+                  <div class="d-flex flex-wrap gap-2 mt-3 pt-3" style="border-top: 1px dashed var(--bd);">
+                    <span class="ed-pill" style="font-size: 0.72rem;"><i class="fa-solid fa-display me-1" style="color:var(--g-purple-fg);"></i> Slides incluidos</span>
+                    <span class="ed-pill" style="font-size: 0.72rem;"><i class="fa-regular fa-file-pdf me-1" style="color:var(--g-amber-fg);"></i> Material PDF</span>
+                  </div>
+                  
+                </div>
+              </div>
+            </div>
+            
+            
+            
+            
+            
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+            <div class="bento-tile p-0 overflow-hidden" style="border-radius: 14px;">
+              <h3 class="accordion-header mb-0" id="heading-4">
+                <button class="accordion-button collapsed bg-transparent shadow-none px-4 py-3 d-flex align-items-center gap-3" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-4" aria-expanded="false" aria-controls="collapse-4" style="color: var(--tx);">
+                  <span class="font-mono fw-bold px-2 py-1 flex-shrink-0" style="font-size: 0.75rem; border-radius: 8px; background: var(--g-blue-bg); color: var(--g-blue-fg);">
+                    05
+                  </span>
+                  <span class="fw-bold flex-grow-1" style="font-size: 0.96rem; color: var(--tx);">
+                    Configuración y Secretos
+                  </span>
+                  <span class="font-mono d-none d-sm-inline-block me-2" style="font-size: 0.72rem; color: var(--tx3);">
+                    4 temas
+                  </span>
+                </button>
+              </h3>
+
+              <div id="collapse-4" class="accordion-collapse collapse" aria-labelledby="heading-4">
+                <div class="px-4 pb-4 pt-2" style="border-top: 1px solid var(--bd);">
+                  
+
+                  <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>ConfigMaps: Separando la configuración del código</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Secrets: Manejo de información sensible</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Entendiendo la (in)seguridad de los Secrets nativos</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Inyectando ConfigMaps y Secrets en Pods (variables de entorno y volúmenes)</span>
+                    </li>
+                    
+                  </ul>
+
+                  
+                  <div class="d-flex flex-wrap gap-2 mt-3 pt-3" style="border-top: 1px dashed var(--bd);">
+                    <span class="ed-pill" style="font-size: 0.72rem;"><i class="fa-solid fa-display me-1" style="color:var(--g-purple-fg);"></i> Slides incluidos</span>
+                    <span class="ed-pill" style="font-size: 0.72rem;"><i class="fa-regular fa-file-pdf me-1" style="color:var(--g-amber-fg);"></i> Material PDF</span>
+                  </div>
+                  
+                </div>
+              </div>
+            </div>
+            
+            
+            
+            
+            
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+            <div class="bento-tile p-0 overflow-hidden" style="border-radius: 14px;">
+              <h3 class="accordion-header mb-0" id="heading-5">
+                <button class="accordion-button collapsed bg-transparent shadow-none px-4 py-3 d-flex align-items-center gap-3" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-5" aria-expanded="false" aria-controls="collapse-5" style="color: var(--tx);">
+                  <span class="font-mono fw-bold px-2 py-1 flex-shrink-0" style="font-size: 0.75rem; border-radius: 8px; background: var(--g-blue-bg); color: var(--g-blue-fg);">
+                    06
+                  </span>
+                  <span class="fw-bold flex-grow-1" style="font-size: 0.96rem; color: var(--tx);">
+                    Redes (Networking) en Kubernetes
+                  </span>
+                  <span class="font-mono d-none d-sm-inline-block me-2" style="font-size: 0.72rem; color: var(--tx3);">
+                    7 temas
+                  </span>
+                </button>
+              </h3>
+
+              <div id="collapse-5" class="accordion-collapse collapse" aria-labelledby="heading-5">
+                <div class="px-4 pb-4 pt-2" style="border-top: 1px solid var(--bd);">
+                  
+
+                  <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Modelo de red de K8s: IP-por-Pod</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Services: Abstracción para comunicación entre Pods (ClusterIP, NodePort)</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>LoadBalancers: Exponiendo servicios al exterior</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Ingress y los Ingress Controllers (NGINX, Traefik)</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Network Policies: Firewall para Pods</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Introducción a CNI (Container Network Interface): Calico y Flannel</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>DNS y Service Discovery dentro del clúster</span>
+                    </li>
+                    
+                  </ul>
+
+                  
+                  <div class="d-flex flex-wrap gap-2 mt-3 pt-3" style="border-top: 1px dashed var(--bd);">
+                    <span class="ed-pill" style="font-size: 0.72rem;"><i class="fa-solid fa-display me-1" style="color:var(--g-purple-fg);"></i> Slides incluidos</span>
+                    <span class="ed-pill" style="font-size: 0.72rem;"><i class="fa-regular fa-file-pdf me-1" style="color:var(--g-amber-fg);"></i> Material PDF</span>
+                  </div>
+                  
+                </div>
+              </div>
+            </div>
+            
+            
+            
+            
+            
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+            <div class="bento-tile p-0 overflow-hidden" style="border-radius: 14px;">
+              <h3 class="accordion-header mb-0" id="heading-6">
+                <button class="accordion-button collapsed bg-transparent shadow-none px-4 py-3 d-flex align-items-center gap-3" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-6" aria-expanded="false" aria-controls="collapse-6" style="color: var(--tx);">
+                  <span class="font-mono fw-bold px-2 py-1 flex-shrink-0" style="font-size: 0.75rem; border-radius: 8px; background: var(--g-blue-bg); color: var(--g-blue-fg);">
+                    07
+                  </span>
+                  <span class="fw-bold flex-grow-1" style="font-size: 0.96rem; color: var(--tx);">
+                    Almacenamiento Persistente con Open Source
+                  </span>
+                  <span class="font-mono d-none d-sm-inline-block me-2" style="font-size: 0.72rem; color: var(--tx3);">
+                    7 temas
+                  </span>
+                </button>
+              </h3>
+
+              <div id="collapse-6" class="accordion-collapse collapse" aria-labelledby="heading-6">
+                <div class="px-4 pb-4 pt-2" style="border-top: 1px solid var(--bd);">
+                  
+
+                  <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>El problema del almacenamiento efímero</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>PersistentVolumes (PVs) y PersistentVolumeClaims (PVCs)</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>StorageClasses y provisionamiento dinámico</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Drivers CSI (Container Storage Interface)</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Solución Open Source 1: <strong>Longhorn</strong> para almacenamiento distribuido simple</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Solución Open Source 2: <strong>Ceph con Rook</strong> para almacenamiento de nivel producción</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Backup y Restore de volúmenes persistentes</span>
+                    </li>
+                    
+                  </ul>
+
+                  
+                  <div class="d-flex flex-wrap gap-2 mt-3 pt-3" style="border-top: 1px dashed var(--bd);">
+                    <span class="ed-pill" style="font-size: 0.72rem;"><i class="fa-solid fa-display me-1" style="color:var(--g-purple-fg);"></i> Slides incluidos</span>
+                    <span class="ed-pill" style="font-size: 0.72rem;"><i class="fa-regular fa-file-pdf me-1" style="color:var(--g-amber-fg);"></i> Material PDF</span>
+                  </div>
+                  
+                </div>
+              </div>
+            </div>
+            
+            
+            
+            
+            
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+            <div class="bento-tile p-0 overflow-hidden" style="border-radius: 14px;">
+              <h3 class="accordion-header mb-0" id="heading-7">
+                <button class="accordion-button collapsed bg-transparent shadow-none px-4 py-3 d-flex align-items-center gap-3" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-7" aria-expanded="false" aria-controls="collapse-7" style="color: var(--tx);">
+                  <span class="font-mono fw-bold px-2 py-1 flex-shrink-0" style="font-size: 0.75rem; border-radius: 8px; background: var(--g-blue-bg); color: var(--g-blue-fg);">
+                    08
+                  </span>
+                  <span class="fw-bold flex-grow-1" style="font-size: 0.96rem; color: var(--tx);">
+                    Permisos y Control de Acceso con RBAC
+                  </span>
+                  <span class="font-mono d-none d-sm-inline-block me-2" style="font-size: 0.72rem; color: var(--tx3);">
+                    6 temas
+                  </span>
+                </button>
+              </h3>
+
+              <div id="collapse-7" class="accordion-collapse collapse" aria-labelledby="heading-7">
+                <div class="px-4 pb-4 pt-2" style="border-top: 1px solid var(--bd);">
+                  
+
+                  <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Principios de autenticación y autorización en K8s</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Usuarios vs. ServiceAccounts</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Roles y ClusterRoles: Definiendo permisos</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>RoleBindings y ClusterRoleBindings: Asignando permisos</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Caso práctico: Crear un usuario de solo lectura para un namespace</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Caso práctico: Configurar un ServiceAccount con permisos limitados</span>
+                    </li>
+                    
+                  </ul>
+
+                  
+                  <div class="d-flex flex-wrap gap-2 mt-3 pt-3" style="border-top: 1px dashed var(--bd);">
+                    <span class="ed-pill" style="font-size: 0.72rem;"><i class="fa-solid fa-display me-1" style="color:var(--g-purple-fg);"></i> Slides incluidos</span>
+                    <span class="ed-pill" style="font-size: 0.72rem;"><i class="fa-regular fa-file-pdf me-1" style="color:var(--g-amber-fg);"></i> Material PDF</span>
+                  </div>
+                  
+                </div>
+              </div>
+            </div>
+            
+            
+            
+            
+            
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+            <div class="bento-tile p-0 overflow-hidden" style="border-radius: 14px;">
+              <h3 class="accordion-header mb-0" id="heading-8">
+                <button class="accordion-button collapsed bg-transparent shadow-none px-4 py-3 d-flex align-items-center gap-3" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-8" aria-expanded="false" aria-controls="collapse-8" style="color: var(--tx);">
+                  <span class="font-mono fw-bold px-2 py-1 flex-shrink-0" style="font-size: 0.75rem; border-radius: 8px; background: var(--g-blue-bg); color: var(--g-blue-fg);">
+                    09
+                  </span>
+                  <span class="fw-bold flex-grow-1" style="font-size: 0.96rem; color: var(--tx);">
+                    Seguridad de Clúster y Workloads
+                  </span>
+                  <span class="font-mono d-none d-sm-inline-block me-2" style="font-size: 0.72rem; color: var(--tx3);">
+                    4 temas
+                  </span>
+                </button>
+              </h3>
+
+              <div id="collapse-8" class="accordion-collapse collapse" aria-labelledby="heading-8">
+                <div class="px-4 pb-4 pt-2" style="border-top: 1px solid var(--bd);">
+                  
+
+                  <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Las 4C de la seguridad Cloud Native: Cloud, Cluster, Container, Code</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Pod Security Standards (PSS) y Pod Security Admission (PSA)</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Security Contexts para Pods y Contenedores</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Análisis estático de manifiestos YAML con <code>kube-linter</code></span>
+                    </li>
+                    
+                  </ul>
+
+                  
+                  <div class="d-flex flex-wrap gap-2 mt-3 pt-3" style="border-top: 1px dashed var(--bd);">
+                    <span class="ed-pill" style="font-size: 0.72rem;"><i class="fa-solid fa-display me-1" style="color:var(--g-purple-fg);"></i> Slides incluidos</span>
+                    <span class="ed-pill" style="font-size: 0.72rem;"><i class="fa-regular fa-file-pdf me-1" style="color:var(--g-amber-fg);"></i> Material PDF</span>
+                  </div>
+                  
+                </div>
+              </div>
+            </div>
+            
+            
+            
+            
+            
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+            <div class="bento-tile p-0 overflow-hidden" style="border-radius: 14px;">
+              <h3 class="accordion-header mb-0" id="heading-9">
+                <button class="accordion-button collapsed bg-transparent shadow-none px-4 py-3 d-flex align-items-center gap-3" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-9" aria-expanded="false" aria-controls="collapse-9" style="color: var(--tx);">
+                  <span class="font-mono fw-bold px-2 py-1 flex-shrink-0" style="font-size: 0.75rem; border-radius: 8px; background: var(--g-blue-bg); color: var(--g-blue-fg);">
+                    10
+                  </span>
+                  <span class="fw-bold flex-grow-1" style="font-size: 0.96rem; color: var(--tx);">
+                    Seguridad Avanzada con Herramientas Open Source
+                  </span>
+                  <span class="font-mono d-none d-sm-inline-block me-2" style="font-size: 0.72rem; color: var(--tx3);">
+                    5 temas
+                  </span>
+                </button>
+              </h3>
+
+              <div id="collapse-9" class="accordion-collapse collapse" aria-labelledby="heading-9">
+                <div class="px-4 pb-4 pt-2" style="border-top: 1px solid var(--bd);">
+                  
+
+                  <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Policy Enforcement con <strong>Kyverno</strong>: Mutating y Validating Webhooks</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Runtime Security con <strong>Falco</strong>: Detección de comportamiento anómalo</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Análisis de vulnerabilidades de imágenes con <strong>Trivy</strong></span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Gestión de certificados TLS con <strong>cert-manager</strong></span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Gestión de secretos segura con <strong>HashiCorp Vault</strong> y el inyector de Secrets</span>
+                    </li>
+                    
+                  </ul>
+
+                  
+                  <div class="d-flex flex-wrap gap-2 mt-3 pt-3" style="border-top: 1px dashed var(--bd);">
+                    <span class="ed-pill" style="font-size: 0.72rem;"><i class="fa-solid fa-display me-1" style="color:var(--g-purple-fg);"></i> Slides incluidos</span>
+                    <span class="ed-pill" style="font-size: 0.72rem;"><i class="fa-regular fa-file-pdf me-1" style="color:var(--g-amber-fg);"></i> Material PDF</span>
+                  </div>
+                  
+                </div>
+              </div>
+            </div>
+            
+            
+            
+            
+            
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+            <div class="bento-tile p-0 overflow-hidden" style="border-radius: 14px;">
+              <h3 class="accordion-header mb-0" id="heading-10">
+                <button class="accordion-button collapsed bg-transparent shadow-none px-4 py-3 d-flex align-items-center gap-3" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-10" aria-expanded="false" aria-controls="collapse-10" style="color: var(--tx);">
+                  <span class="font-mono fw-bold px-2 py-1 flex-shrink-0" style="font-size: 0.75rem; border-radius: 8px; background: var(--g-blue-bg); color: var(--g-blue-fg);">
+                    11
+                  </span>
+                  <span class="fw-bold flex-grow-1" style="font-size: 0.96rem; color: var(--tx);">
+                    Observabilidad y Monitoreo
+                  </span>
+                  <span class="font-mono d-none d-sm-inline-block me-2" style="font-size: 0.72rem; color: var(--tx3);">
+                    5 temas
+                  </span>
+                </button>
+              </h3>
+
+              <div id="collapse-10" class="accordion-collapse collapse" aria-labelledby="heading-10">
+                <div class="px-4 pb-4 pt-2" style="border-top: 1px solid var(--bd);">
+                  
+
+                  <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Métricas con <strong>Prometheus</strong>: Arquitectura y PromQL</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Visualización con <strong>Grafana</strong>: Creando dashboards para K8s</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Logging centralizado con el stack <strong>Loki, Promtail y Grafana</strong> (PLG)</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Trazabilidad distribuida con <strong>Jaeger</strong> y OpenTelemetry</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Alerting con Alertmanager</span>
+                    </li>
+                    
+                  </ul>
+
+                  
+                  <div class="d-flex flex-wrap gap-2 mt-3 pt-3" style="border-top: 1px dashed var(--bd);">
+                    <span class="ed-pill" style="font-size: 0.72rem;"><i class="fa-solid fa-display me-1" style="color:var(--g-purple-fg);"></i> Slides incluidos</span>
+                    <span class="ed-pill" style="font-size: 0.72rem;"><i class="fa-regular fa-file-pdf me-1" style="color:var(--g-amber-fg);"></i> Material PDF</span>
+                  </div>
+                  
+                </div>
+              </div>
+            </div>
+            
+            
+            
+            
+            
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+            <div class="bento-tile p-0 overflow-hidden" style="border-radius: 14px;">
+              <h3 class="accordion-header mb-0" id="heading-11">
+                <button class="accordion-button collapsed bg-transparent shadow-none px-4 py-3 d-flex align-items-center gap-3" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-11" aria-expanded="false" aria-controls="collapse-11" style="color: var(--tx);">
+                  <span class="font-mono fw-bold px-2 py-1 flex-shrink-0" style="font-size: 0.75rem; border-radius: 8px; background: var(--g-blue-bg); color: var(--g-blue-fg);">
+                    12
+                  </span>
+                  <span class="fw-bold flex-grow-1" style="font-size: 0.96rem; color: var(--tx);">
+                    Gestión Avanzada y GitOps
+                  </span>
+                  <span class="font-mono d-none d-sm-inline-block me-2" style="font-size: 0.72rem; color: var(--tx3);">
+                    7 temas
+                  </span>
+                </button>
+              </h3>
+
+              <div id="collapse-11" class="accordion-collapse collapse" aria-labelledby="heading-11">
+                <div class="px-4 pb-4 pt-2" style="border-top: 1px solid var(--bd);">
+                  
+
+                  <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Resource Requests y Limits: Gestión de recursos</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Probes: Liveness, Readiness y Startup</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Horizontal Pod Autoscaler (HPA)</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Cluster Autoscaler</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Filosofía GitOps: Git como única fuente de la verdad</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>CI/CD con <strong>ArgoCD</strong>: Despliegue continuo declarativo</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Backup y migración de clústeres con <strong>Velero</strong></span>
+                    </li>
+                    
+                  </ul>
+
+                  
+                  <div class="d-flex flex-wrap gap-2 mt-3 pt-3" style="border-top: 1px dashed var(--bd);">
+                    <span class="ed-pill" style="font-size: 0.72rem;"><i class="fa-solid fa-display me-1" style="color:var(--g-purple-fg);"></i> Slides incluidos</span>
+                    <span class="ed-pill" style="font-size: 0.72rem;"><i class="fa-regular fa-file-pdf me-1" style="color:var(--g-amber-fg);"></i> Material PDF</span>
+                  </div>
+                  
+                </div>
+              </div>
+            </div>
+            
+            
+            
+            
+            
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+            <div class="bento-tile p-0 overflow-hidden" style="border-radius: 14px;">
+              <h3 class="accordion-header mb-0" id="heading-12">
+                <button class="accordion-button collapsed bg-transparent shadow-none px-4 py-3 d-flex align-items-center gap-3" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-12" aria-expanded="false" aria-controls="collapse-12" style="color: var(--tx);">
+                  <span class="font-mono fw-bold px-2 py-1 flex-shrink-0" style="font-size: 0.75rem; border-radius: 8px; background: var(--g-blue-bg); color: var(--g-blue-fg);">
+                    13
+                  </span>
+                  <span class="fw-bold flex-grow-1" style="font-size: 0.96rem; color: var(--tx);">
+                    Extendiendo Kubernetes (Nivel Experto)
+                  </span>
+                  <span class="font-mono d-none d-sm-inline-block me-2" style="font-size: 0.72rem; color: var(--tx3);">
+                    4 temas
+                  </span>
+                </button>
+              </h3>
+
+              <div id="collapse-12" class="accordion-collapse collapse" aria-labelledby="heading-12">
+                <div class="px-4 pb-4 pt-2" style="border-top: 1px solid var(--bd);">
+                  
+
+                  <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Custom Resource Definitions (CRDs): Definiendo tus propios recursos</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>El patrón Operator: Automatización de aplicaciones complejas</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Webhook Admission Controllers: Interceptando peticiones a la API</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Escribiendo plugins para <code>kubectl</code></span>
+                    </li>
+                    
+                  </ul>
+
+                  
+                  <div class="d-flex flex-wrap gap-2 mt-3 pt-3" style="border-top: 1px dashed var(--bd);">
+                    <span class="ed-pill" style="font-size: 0.72rem;"><i class="fa-solid fa-display me-1" style="color:var(--g-purple-fg);"></i> Slides incluidos</span>
+                    <span class="ed-pill" style="font-size: 0.72rem;"><i class="fa-regular fa-file-pdf me-1" style="color:var(--g-amber-fg);"></i> Material PDF</span>
+                  </div>
+                  
+                </div>
+              </div>
+            </div>
+            
+            
+            
+            
+            
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+            <div class="bento-tile p-0 overflow-hidden" style="border-radius: 14px;">
+              <h3 class="accordion-header mb-0" id="heading-13">
+                <button class="accordion-button collapsed bg-transparent shadow-none px-4 py-3 d-flex align-items-center gap-3" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-13" aria-expanded="false" aria-controls="collapse-13" style="color: var(--tx);">
+                  <span class="font-mono fw-bold px-2 py-1 flex-shrink-0" style="font-size: 0.75rem; border-radius: 8px; background: var(--g-blue-bg); color: var(--g-blue-fg);">
+                    14
+                  </span>
+                  <span class="fw-bold flex-grow-1" style="font-size: 0.96rem; color: var(--tx);">
+                    Desarrollo de Operadores con Golang
+                  </span>
+                  <span class="font-mono d-none d-sm-inline-block me-2" style="font-size: 0.72rem; color: var(--tx3);">
+                    7 temas
+                  </span>
+                </button>
+              </h3>
+
+              <div id="collapse-13" class="accordion-collapse collapse" aria-labelledby="heading-13">
+                <div class="px-4 pb-4 pt-2" style="border-top: 1px solid var(--bd);">
+                  
+
+                  <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Introducción a <strong>Go</strong> para desarrolladores de Kubernetes</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>El ecosistema: <strong>Kubebuilder</strong> vs. Operator SDK</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Scaffolding de un nuevo proyecto con Kubebuilder</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Definiendo la API (CRD) con structs de Go</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Implementando el Controller y el <strong>Reconcile Loop</strong></span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Caso práctico: Crear un operador simple desde cero</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Testing, build y despliegue del operador en el clúster</span>
+                    </li>
+                    
+                  </ul>
+
+                  
+                  <div class="d-flex flex-wrap gap-2 mt-3 pt-3" style="border-top: 1px dashed var(--bd);">
+                    <span class="ed-pill" style="font-size: 0.72rem;"><i class="fa-solid fa-display me-1" style="color:var(--g-purple-fg);"></i> Slides incluidos</span>
+                    <span class="ed-pill" style="font-size: 0.72rem;"><i class="fa-regular fa-file-pdf me-1" style="color:var(--g-amber-fg);"></i> Material PDF</span>
+                  </div>
+                  
+                </div>
+              </div>
+            </div>
+            
+            
+            
+            
+            
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+            <div class="bento-tile p-0 overflow-hidden" style="border-radius: 14px;">
+              <h3 class="accordion-header mb-0" id="heading-14">
+                <button class="accordion-button collapsed bg-transparent shadow-none px-4 py-3 d-flex align-items-center gap-3" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-14" aria-expanded="false" aria-controls="collapse-14" style="color: var(--tx);">
+                  <span class="font-mono fw-bold px-2 py-1 flex-shrink-0" style="font-size: 0.75rem; border-radius: 8px; background: var(--g-blue-bg); color: var(--g-blue-fg);">
+                    15
+                  </span>
+                  <span class="fw-bold flex-grow-1" style="font-size: 0.96rem; color: var(--tx);">
+                    Proyecto Final - Orquestación de Extremo a Extremo
+                  </span>
+                  <span class="font-mono d-none d-sm-inline-block me-2" style="font-size: 0.72rem; color: var(--tx3);">
+                    7 temas
+                  </span>
+                </button>
+              </h3>
+
+              <div id="collapse-14" class="accordion-collapse collapse" aria-labelledby="heading-14">
+                <div class="px-4 pb-4 pt-2" style="border-top: 1px solid var(--bd);">
+                  
+
+                  <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Diseño de la arquitectura de una aplicación multi-servicio</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Despliegue de la aplicación usando GitOps con ArgoCD</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Implementación de almacenamiento persistente con Longhorn/Rook</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Aseguramiento del clúster con Kyverno y Falco</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Creación de un operador básico para gestionar un componente de la aplicación</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Configuración de monitoreo y alertas con Prometheus y Grafana</span>
+                    </li>
+                    
+                    <li class="d-flex align-items-start gap-2" style="font-size: 0.88rem; color: var(--tx2); line-height: 1.55;">
+                      <i class="fa-regular fa-circle-check mt-1 flex-shrink-0" style="color: var(--g-green-fg); font-size: 0.82rem;"></i>
+                      <span>Defensa del proyecto final</span>
+                    </li>
+                    
+                  </ul>
+
+                  
+                  <div class="d-flex flex-wrap gap-2 mt-3 pt-3" style="border-top: 1px dashed var(--bd);">
+                    <span class="ed-pill" style="font-size: 0.72rem;"><i class="fa-solid fa-display me-1" style="color:var(--g-purple-fg);"></i> Slides incluidos</span>
+                    <span class="ed-pill" style="font-size: 0.72rem;"><i class="fa-regular fa-file-pdf me-1" style="color:var(--g-amber-fg);"></i> Material PDF</span>
+                  </div>
+                  
+                </div>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+        
+      </div>
+
+      
+      <div class="col-lg-4">
+        <div class="ed-card" style="position: sticky; top: 92px; background: var(--bg2);">
+          <span class="slbl mb-2">Detalles</span>
+          <h3 class="h5 fw-bold mb-3" style="color: var(--tx);">Este curso incluye</h3>
+
+          <div class="d-flex flex-column" style="font-size: 0.88rem;">
+            
+            <div class="d-flex justify-content-between align-items-center py-2" style="border-bottom: 1px solid var(--bd);">
+              <span style="color: var(--tx2);"><i class="fa-solid fa-user-tie fa-fw me-2" style="color: var(--g-blue-fg);"></i>Instructor</span>
+              <span class="fw-semibold" style="color: var(--tx);">Victor S. Recio</span>
+            </div>
+            
+            
+            <div class="d-flex justify-content-between align-items-center py-2" style="border-bottom: 1px solid var(--bd);">
+              <span style="color: var(--tx2);"><i class="fa-solid fa-layer-group fa-fw me-2" style="color: var(--g-green-fg);"></i>Contenido</span>
+              <span class="fw-semibold" style="color: var(--tx);">15 Módulos (&#43;100 Tópicos)</span>
+            </div>
+            
+            
+            <div class="d-flex justify-content-between align-items-center py-2" style="border-bottom: 1px solid var(--bd);">
+              <span style="color: var(--tx2);"><i class="fa-regular fa-clock fa-fw me-2" style="color: var(--g-purple-fg);"></i>Duración</span>
+              <span class="fw-semibold" style="color: var(--tx);">80&#43; horas</span>
+            </div>
+            
+            
+            <div class="d-flex justify-content-between align-items-center py-2" style="border-bottom: 1px solid var(--bd);">
+              <span style="color: var(--tx2);"><i class="fa-solid fa-flask fa-fw me-2" style="color: var(--g-amber-fg);"></i>Laboratorios</span>
+              <span class="fw-semibold" style="color: var(--tx);">Sí, intensivos</span>
+            </div>
+            
+            
+            <div class="d-flex justify-content-between align-items-center py-2" style="border-bottom: 1px solid var(--bd);">
+              <span style="color: var(--tx2);"><i class="fa-solid fa-signal fa-fw me-2" style="color: var(--g-blue-fg);"></i>Nivel</span>
+              <span class="fw-semibold" style="color: var(--tx);">Básico a Experto</span>
+            </div>
+            
+            
+            <div class="d-flex justify-content-between align-items-center py-2" style="border-bottom: 1px solid var(--bd);">
+              <span style="color: var(--tx2);"><i class="fa-solid fa-globe fa-fw me-2" style="color: var(--g-green-fg);"></i>Idioma</span>
+              <span class="fw-semibold" style="color: var(--tx);">Español</span>
+            </div>
+            
+            
+            <div class="d-flex justify-content-between align-items-center py-2" style="border-bottom: 1px solid var(--bd);">
+              <span style="color: var(--tx2);"><i class="fa-regular fa-circle-question fa-fw me-2" style="color: var(--g-purple-fg);"></i>Evaluaciones</span>
+              <span class="fw-semibold" style="color: var(--tx);">Sí, por módulo</span>
+            </div>
+            
+            
+            <div class="d-flex justify-content-between align-items-center py-2">
+              <span style="color: var(--tx2);"><i class="fa-solid fa-medal fa-fw me-2" style="color: var(--g-amber-fg);"></i>Certificado</span>
+              <span class="fw-semibold" style="color: var(--tx);">Sí, de Experto en Kubernetes</span>
+            </div>
+            
+          </div>
+
+          <div class="d-grid gap-2 mt-4">
+            <a href="mailto:hola@vsr.lat?subject=Informaci%C3%B3n%20del%20curso%20Kubernetes&#43;Cloud&#43;Native" class="bgrd btn py-2 text-center">
+              <i class="fa-regular fa-envelope me-2"></i>Solicitar información
+            </a>
+            <a href="/cursos/" class="boc btn py-2 text-center">
+              Ver logística In-Company
+            </a>
+          </div>
+          <p class="text-center mt-3 mb-0" style="font-size: 0.78rem; color: var(--tx3);">
+            Disponible en formato presencial o remoto para equipos e individuos.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const toggleBtn = document.getElementById('toggleAllModules');
+  if (!toggleBtn) return;
+  let expanded = false;
+  toggleBtn.addEventListener('click', function() {
+    const collapses = document.querySelectorAll('#accordionTemario .accordion-collapse');
+    expanded = !expanded;
+    collapses.forEach(function(el) {
+      const instance = bootstrap.Collapse.getOrCreateInstance(el, { toggle: false });
+      if (expanded) instance.show(); else instance.hide();
+    });
+    toggleBtn.textContent = expanded ? 'Colapsar todos' : 'Expandir todos';
+  });
+});
+</script>
+
+
+    </div>
+<footer id="foot" style="border-top: 1px solid var(--bd); padding: 64px 0 36px; background: var(--bg);">
+   <div class="container">
+      <div class="row g-5">
+         
+         <div class="col-lg-4">
+            <a class="d-flex align-items-center gap-2 mb-3" href="/" style="font-size: 1.1rem; font-weight: 700; color: var(--tx);">
+               <img src="/images/logo-white.png" alt="Logo" width="28" height="28" class="logo-dark-theme">
+               <img src="/images/logo-original.png" alt="Logo" width="28" height="28" class="logo-light-theme" style="display:none;">
+               <span>Víctor S. Recio</span>
+            </a>
+            <p style="font-size: .875rem; color: var(--tx2); line-height: 1.65; max-width: 340px; margin-bottom: 20px;">
+               Senior AI SRE y Cloud Architect. Plataformas en Azure y Kubernetes, observabilidad AI SRE y arquitecturas para IA.
+            </p>
+            <div class="d-flex gap-2">
+               <a href="https://github.com/vsrecio" target="_blank" rel="noopener noreferrer" aria-label="GitHub" style="width: 34px; height: 34px; border-radius: 6px; border: 1px solid var(--bd); background: var(--sf); display: flex; align-items: center; justify-content: center; color: var(--tx2);"><i class="fa-brands fa-github"></i></a>
+               <a href="https://www.linkedin.com/in/vsrecio/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" style="width: 34px; height: 34px; border-radius: 6px; border: 1px solid var(--bd); background: var(--sf); display: flex; align-items: center; justify-content: center; color: var(--tx2);"><i class="fa-brands fa-linkedin-in"></i></a>
+               <a href="https://www.docker.com/contributors/victor-s-recio/" target="_blank" rel="noopener noreferrer" aria-label="Docker" style="width: 34px; height: 34px; border-radius: 6px; border: 1px solid var(--bd); background: var(--sf); display: flex; align-items: center; justify-content: center; color: var(--tx2);"><i class="fa-brands fa-docker"></i></a>
+            </div>
+         </div>
+
+         
+         <div class="col-6 col-md-3 col-lg-2 fcol" style="display:flex; flex-direction:column; gap:10px;">
+            <h5 style="font-family: var(--font-mono); font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--tx3); margin-bottom: 8px;">Áreas</h5>
+            <a href="/#areas" style="font-size: .85rem; color: var(--tx2);">Cloud y Kubernetes</a>
+            <a href="/#sre" style="font-size: .85rem; color: var(--tx2);">AI SRE y Confiabilidad</a>
+            <a href="/#ai-architecture" style="font-size: .85rem; color: var(--tx2);">Arquitectura para IA</a>
+            <a href="/#ai-architecture" style="font-size: .85rem; color: var(--tx2);">API · AI · MCP Gateway</a>
+         </div>
+
+         
+         <div class="col-6 col-md-3 col-lg-2 fcol" style="display:flex; flex-direction:column; gap:10px;">
+            <h5 style="font-family: var(--font-mono); font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--tx3); margin-bottom: 8px;">Contenido</h5>
+            <a href="/writing/" style="font-size: .85rem; color: var(--tx2);">Artículos Técnicos</a>
+            <a href="/cursos/" style="font-size: .85rem; color: var(--tx2);">Cursos y Talleres</a>
+            <a href="/resources/" style="font-size: .85rem; color: var(--tx2);">E-books y Slides</a>
+            <a href="/#conferencias" style="font-size: .85rem; color: var(--tx2);">Conferencias</a>
+         </div>
+
+         
+         <div class="col-6 col-md-3 col-lg-2 fcol" style="display:flex; flex-direction:column; gap:10px;">
+            <h5 style="font-family: var(--font-mono); font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--tx3); margin-bottom: 8px;">Credenciales</h5>
+            <a href="https://www.cncf.io/training/kubestronaut/?_sft_lf-country=do&p=victor-s-recio&_sf_s=victor+s+recio" target="_blank" rel="noopener noreferrer" style="font-size: .85rem; color: var(--tx2);">CNCF Kubestronaut</a>
+            <a href="https://www.docker.com/contributors/victor-s-recio/" target="_blank" rel="noopener noreferrer" style="font-size: .85rem; color: var(--tx2);">Docker Captain</a>
+            <a href="https://www.linkedin.com/in/vsrecio/" target="_blank" rel="noopener noreferrer" style="font-size: .85rem; color: var(--tx2);">LinkedIn</a>
+            <a href="mailto:hola@vsr.lat" style="font-size: .85rem; color: var(--tx2);">hola@vsr.lat</a>
+         </div>
+
+         
+         <div class="col-6 col-md-3 col-lg-2 fcol" style="display:flex; flex-direction:column; gap:10px;">
+            <h5 style="font-family: var(--font-mono); font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--tx3); margin-bottom: 8px;">Legal</h5>
+            <a href="/privacy-policy/" style="font-size: .85rem; color: var(--tx2);">Privacidad</a>
+            <a href="/code-of-conduct/" style="font-size: .85rem; color: var(--tx2);">Código de Conducta</a>
+            <a href="https://github.com/vsrecio/vsrsite.github.io/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" style="font-size: .85rem; color: var(--tx2);">Licencia MIT</a>
+         </div>
+      </div>
+
+      <hr style="border-top: 1px solid var(--bd); opacity: 1; margin: 40px 0 24px;">
+
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+         <p style="font-size:.8rem; color:var(--tx3); margin:0;">
+            &copy; 2026 Víctor S. Recio · Santo Domingo, RD · <a href="mailto:hola@vsr.lat" style="color:var(--tx2)">hola@vsr.lat</a>
+         </p>
+         <span class="font-mono" style="font-size: .72rem; color: var(--tx3);">vsr.lat</span>
+      </div>
+   </div>
+</footer>
+
+    <script src="/js/jquery-3.7.1.min.js"></script>
+    <script src="/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/aos.js"></script>
+    <script src="/js/chart.umd.min.js"></script>
+    <script src="/js/jquery.magnific-popup.min.js"></script>
+    
+    
+    <script src="/js/sre-dashboard.js"></script>
+    
+    <script>
+      
+      AOS.init({
+        duration: 800,
+        once: true
+      });
+    </script>
+</body>
+</html>
